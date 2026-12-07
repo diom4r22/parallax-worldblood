@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody2D
 
-## Protagonista 2D (GDD v0.5 págs. 6, 8 y 12).
+## Protagonista 2D (GDD Maestro v1.0, pág. 53).
 ## Conserva velocidad, impulso de salto y fase de ataque al cambiar de plano.
 
 signal health_changed(current: int, max_hp: int)

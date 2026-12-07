@@ -1,6 +1,6 @@
 extends Node2D
 
-## Sala 01 / Llegada — Umbral de las Terrazas (GDD v0.5 págs. 9, 13, 14 y 15).
+## Sala 01 / Llegada — Umbral (GDD Maestro v1.0, pág. 52).
 ## Dirige el paso de física en orden determinista: entrada -> cambio -> movimiento -> peligros -> interfaz.
 
 @export var fall_limit_y: float = 196.0
@@ -14,8 +14,8 @@ var _first_frame_sync: bool = true
 @onready var bg_far: Polygon2D = $Backdrop/FarTerraces
 @onready var bg_mid: Polygon2D = $Backdrop/MidTerraces
 @onready var comun_layer: TileMapLayer = $ComunLayer
-@onready var tierra_layer: TileMapLayer = $TierraLayer
-@onready var agua_layer: TileMapLayer = $AguaLayer
+@onready var manifiesta_layer: TileMapLayer = $ManifiestaLayer
+@onready var oculta_layer: TileMapLayer = $OcultaLayer
 @onready var spawn_point: Marker2D = $SpawnPoint
 @onready var player: Player = $Player
 @onready var reality_controller: RealityController = $RealityController
@@ -28,8 +28,8 @@ func _ready() -> void:
 	player.health_changed.connect(_on_player_health_changed)
 
 	player.respawn_at(spawn_point.global_position)
-	reality_controller.setup(player, Planes.Id.TIERRA)
-	_apply_plane_visuals(Planes.Id.TIERRA, false)
+	reality_controller.setup(player, Planes.Id.MANIFIESTA)
+	_apply_plane_visuals(Planes.Id.MANIFIESTA, false)
 	_on_player_health_changed(player.health, player.max_health)
 
 
@@ -58,8 +58,8 @@ func reset_room(banner_text: String = "") -> void:
 	_arrival_announced = false
 	reality_controller.clear_requests()
 	player.respawn_at(spawn_point.global_position)
-	reality_controller.force_plane(Planes.Id.TIERRA)
-	_apply_plane_visuals(Planes.Id.TIERRA, false)
+	reality_controller.force_plane(Planes.Id.MANIFIESTA)
+	_apply_plane_visuals(Planes.Id.MANIFIESTA, false)
 	if not banner_text.is_empty():
 		hud.show_status(banner_text, Color("f2d16b"), 2.0)
 
@@ -72,8 +72,8 @@ func _check_room_outcomes() -> void:
 			last_failure_reason = "Caída · brecha del Umbral"
 		reality_controller.clear_requests()
 		player.respawn_at(spawn_point.global_position)
-		reality_controller.force_plane(Planes.Id.TIERRA)
-		_apply_plane_visuals(Planes.Id.TIERRA, false)
+		reality_controller.force_plane(Planes.Id.MANIFIESTA)
+		_apply_plane_visuals(Planes.Id.MANIFIESTA, false)
 		hud.show_status(last_failure_reason, Color("f08c7d"), 2.8)
 		return
 
@@ -96,16 +96,16 @@ func _on_player_health_changed(current: int, max_hp: int) -> void:
 
 
 func _apply_plane_visuals(active_plane: Planes.Id, flash: bool) -> void:
-	var is_tierra := active_plane == Planes.Id.TIERRA
-	tierra_layer.modulate = Color(1.0, 1.0, 1.0, 1.0) if is_tierra else Color(1.0, 1.0, 1.0, 0.24)
-	agua_layer.modulate = Color(1.0, 1.0, 1.0, 1.0) if not is_tierra else Color(1.0, 1.0, 1.0, 0.24)
+	var is_manifiesta := active_plane == Planes.Id.MANIFIESTA
+	manifiesta_layer.modulate = Color(1.0, 1.0, 1.0, 1.0) if is_manifiesta else Color(1.0, 1.0, 1.0, 0.24)
+	oculta_layer.modulate = Color(1.0, 1.0, 1.0, 1.0) if not is_manifiesta else Color(1.0, 1.0, 1.0, 0.24)
 
 	if bg_sky != null:
-		bg_sky.color = Color("191618") if is_tierra else Color("0d1c29")
+		bg_sky.color = Color("191618") if is_manifiesta else Color("0d1c29")
 	if bg_far != null:
-		bg_far.color = Color("282124") if is_tierra else Color("142a3d")
+		bg_far.color = Color("282124") if is_manifiesta else Color("142a3d")
 	if bg_mid != null:
-		bg_mid.color = Color("382d2b") if is_tierra else Color("1c3b54")
+		bg_mid.color = Color("382d2b") if is_manifiesta else Color("1c3b54")
 
 	if hud != null:
 		hud.set_plane(active_plane, flash)

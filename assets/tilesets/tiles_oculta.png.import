@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://2b4r2yxgtuvc"
-path="res://.godot/imported/tiles_agua.png-43a0ccfde81d196d69a8bfe908c28532.ctex"
+path="res://.godot/imported/tiles_oculta.png-eb7a2e710905cdce80934e51dfb582ac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilesets/tiles_agua.png"
-dest_files=["res://.godot/imported/tiles_agua.png-43a0ccfde81d196d69a8bfe908c28532.ctex"]
+source_file="res://assets/tilesets/tiles_oculta.png"
+dest_files=["res://.godot/imported/tiles_oculta.png-eb7a2e710905cdce80934e51dfb582ac.ctex"]
 
 [params]
 

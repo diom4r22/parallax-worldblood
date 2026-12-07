@@ -72,18 +72,18 @@ color = Color(0.85098, 0.294118, 0.294118, 1)
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="IconTierra" type="ColorRect" parent="Root/TopLeft/PlaneBadge"]
+[node name="IconManifiesta" type="ColorRect" parent="Root/TopLeft/PlaneBadge"]
 custom_minimum_size = Vector2(8, 8)
 layout_mode = 2
 color = Color(0.784314, 0.607843, 0.356863, 1)
 
-[node name="IconAgua" type="ColorRect" parent="Root/TopLeft/PlaneBadge"]
+[node name="IconOculta" type="ColorRect" parent="Root/TopLeft/PlaneBadge"]
 visible = false
 custom_minimum_size = Vector2(8, 8)
 layout_mode = 2
 color = Color(0.368627, 0.721569, 0.85098, 1)
 
-[node name="WaveAccent" type="ColorRect" parent="Root/TopLeft/PlaneBadge/IconAgua"]
+[node name="WaveAccent" type="ColorRect" parent="Root/TopLeft/PlaneBadge/IconOculta"]
 layout_mode = 0
 offset_left = 1.0
 offset_top = 3.0
@@ -94,7 +94,7 @@ color = Color(0.878431, 0.968627, 1, 1)
 [node name="PlaneLabel" type="Label" parent="Root/TopLeft/PlaneBadge"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 8
-text = "TIERRA"
+text = "MANIFIESTA"
 
 [node name="StatusBanner" type="PanelContainer" parent="Root"]
 visible = false

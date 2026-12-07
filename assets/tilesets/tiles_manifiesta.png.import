@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7qd88tg0ynod"
-path="res://.godot/imported/tiles_tierra.png-4ec404226030bcf6fdd73b90fb193cca.ctex"
+path="res://.godot/imported/tiles_manifiesta.png-ae8093a77acfa2bc283bdd73ec483692.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilesets/tiles_tierra.png"
-dest_files=["res://.godot/imported/tiles_tierra.png-4ec404226030bcf6fdd73b90fb193cca.ctex"]
+source_file="res://assets/tilesets/tiles_manifiesta.png"
+dest_files=["res://.godot/imported/tiles_manifiesta.png-ae8093a77acfa2bc283bdd73ec483692.ctex"]
 
 [params]
 

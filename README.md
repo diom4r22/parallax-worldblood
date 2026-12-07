@@ -7,7 +7,7 @@ Metroidvania 2D de acción y exploración en una América fantástica. Un guerre
 
 ## Estado del prototipo
 
-La rama `main` contiene **Sala 01 — Llegada**, una prueba de movimiento, salto y cambio de realidad con geometría provisional. El código y la interfaz aún usan **Tierra ↔ Agua**, los nombres de la versión inicial. El GDD v1.0 describe la primera prueba con **manifiesta ↔ oculta**. Usar los nombres del código al diagnosticar el prototipo actual y los del GDD al describir el diseño nuevo.
+La rama `main` contiene **Sala 01 — Llegada**, una prueba de movimiento, salto y cambio de realidad con geometría provisional. Usa las realidades **manifiesta ↔ oculta** del GDD v1.0. La geometría de cruce sirve para ensayar el cambio mientras se preparan las escenas narrativas.
 
 - El cambio conserva el impulso, comprueba la colisión en destino y corrige roces de hasta 3 px. Usa un buffer de 80 ms y una cadencia de 180 ms.
 - La sala permite cruzar la brecha, detectar la llegada y reaparecer después de una caída. El corte básico tiene fases y un efecto visual provisional.
@@ -40,7 +40,7 @@ Abre [project.godot](project.godot) en Godot 4.7.2 y pulsa **F6** desde [Sala 01
 | Moverse | `A` / `D` o `←` / `→` | Cruceta / Stick izquierdo |
 | Saltar | `Espacio` | `A` |
 | Atacar (corte) | `J` | `X` |
-| Cambiar de plano (Tierra ↔ Agua) | `L` | `LB` |
+| Cambiar de realidad (Manifiesta ↔ Oculta) | `L` | `LB` |
 | Reiniciar sala | `R` | `Select` / `Back` |
 
 Desde la raíz del repositorio, usa el ejecutable de Godot disponible en tu equipo. En una copia nueva, importa el proyecto antes de ejecutar la suite.

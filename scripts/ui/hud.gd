@@ -1,7 +1,7 @@
 class_name GameHUD
 extends CanvasLayer
 
-## Interfaz mínima para 320x180 (GDD v0.5 págs. 7 y 12).
+## Interfaz mínima para 320x180 (GDD Maestro v1.0).
 ## Muestra vida, plano activo (forma + color), avisos de fallo y recordatorio de controles.
 
 @export var reduced_motion: bool = false
@@ -10,8 +10,8 @@ var _status_timer: float = 0.0
 var _flash_alpha: float = 0.0
 
 @onready var health_box: HBoxContainer = $Root/TopLeft/HealthRow
-@onready var plane_icon_tierra: ColorRect = $Root/TopLeft/PlaneBadge/IconTierra
-@onready var plane_icon_agua: ColorRect = $Root/TopLeft/PlaneBadge/IconAgua
+@onready var plane_icon_manifiesta: ColorRect = $Root/TopLeft/PlaneBadge/IconManifiesta
+@onready var plane_icon_oculta: ColorRect = $Root/TopLeft/PlaneBadge/IconOculta
 @onready var plane_label: Label = $Root/TopLeft/PlaneBadge/PlaneLabel
 @onready var status_panel: PanelContainer = $Root/StatusBanner
 @onready var status_label: Label = $Root/StatusBanner/StatusLabel
@@ -48,11 +48,11 @@ func set_health(current: int, max_hp: int) -> void:
 
 
 func set_plane(plane: Planes.Id, flash: bool = true) -> void:
-	var is_tierra := plane == Planes.Id.TIERRA
-	if plane_icon_tierra != null:
-		plane_icon_tierra.visible = is_tierra
-	if plane_icon_agua != null:
-		plane_icon_agua.visible = not is_tierra
+	var is_manifiesta := plane == Planes.Id.MANIFIESTA
+	if plane_icon_manifiesta != null:
+		plane_icon_manifiesta.visible = is_manifiesta
+	if plane_icon_oculta != null:
+		plane_icon_oculta.visible = not is_manifiesta
 	if plane_label != null:
 		plane_label.text = Planes.get_plane_name(plane)
 		plane_label.modulate = Planes.get_plane_color(plane)

@@ -70,8 +70,8 @@ reset_room={
 [layer_names]
 
 2d_physics/layer_1="Comun"
-2d_physics/layer_2="Tierra"
-2d_physics/layer_3="Agua"
+2d_physics/layer_2="Manifiesta"
+2d_physics/layer_3="Oculta"
 2d_physics/layer_4="Player"
 2d_physics/layer_5="Hazards"
 

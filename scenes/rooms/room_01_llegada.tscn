@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/rooms/room_01_llegada.gd" id="1_2p7vx"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/tiles_comun.png" id="2_fo0bu"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/tiles_tierra.png" id="3_dopw7"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/tiles_agua.png" id="4_sfyis"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/tiles_manifiesta.png" id="3_dopw7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/tiles_oculta.png" id="4_sfyis"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5_wqtkb"]
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="6_y5vcj"]
 [ext_resource type="Script" path="res://scripts/core/reality_controller.gd" id="7_4tgd2"]
@@ -79,14 +79,14 @@ color = Color(0.8509804, 0.29411766, 0.29411766, 1)
 [node name="ArrivalMarker" type="Node2D" parent="." unique_id=401961056]
 z_index = -1
 
-[node name="SuaBeam" type="ColorRect" parent="ArrivalMarker" unique_id=458894107]
+[node name="ArrivalBeam" type="ColorRect" parent="ArrivalMarker" unique_id=458894107]
 offset_left = 256.0
 offset_top = 72.0
 offset_right = 270.0
 offset_bottom = 144.0
 color = Color(0.949, 0.82, 0.42, 0.22)
 
-[node name="SuaGlyph" type="ColorRect" parent="ArrivalMarker" unique_id=1583514388]
+[node name="ArrivalGlyph" type="ColorRect" parent="ArrivalMarker" unique_id=1583514388]
 offset_left = 259.0
 offset_top = 124.0
 offset_right = 267.0
@@ -97,11 +97,11 @@ color = Color(0.9490196, 0.81960785, 0.41960785, 1)
 tile_map_data = PackedByteArray("AAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAABAAsAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAACAAsAAAAAAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAkAAAAAAAAAAAARAAoAAAAAAAAAAAARAAsAAAAAAAAAAAASAAkAAAAAAAAAAAASAAoAAAAAAAAAAAASAAsAAAAAAAAAAAATAAkAAAAAAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAD//wAAAAAAAAAAAAAUAAAAAAAAAAAAAAD//wEAAAAAAAAAAAAUAAEAAAAAAAAAAAD//wIAAAAAAAAAAAAUAAIAAAAAAAAAAAD//wMAAAAAAAAAAAAUAAMAAAAAAAAAAAD//wQAAAAAAAAAAAAUAAQAAAAAAAAAAAD//wUAAAAAAAAAAAAUAAUAAAAAAAAAAAD//wYAAAAAAAAAAAAUAAYAAAAAAAAAAAD//wcAAAAAAAAAAAAUAAcAAAAAAAAAAAD//wgAAAAAAAAAAAAUAAgAAAAAAAAAAAD//wkAAAAAAAAAAAAUAAkAAAAAAAAAAAD//woAAAAAAAAAAAAUAAoAAAAAAAAAAAD//wsAAAAAAAAAAAAUAAsAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_pu56j")
 
-[node name="TierraLayer" type="TileMapLayer" parent="." unique_id=1545153346]
+[node name="ManifiestaLayer" type="TileMapLayer" parent="." unique_id=1545153346]
 tile_map_data = PackedByteArray("AAAFAAkAAAAAAAAAAAARAAgAAAAAAAAAAAASAAgAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_i0pkn")
 
-[node name="AguaLayer" type="TileMapLayer" parent="." unique_id=445907552]
+[node name="OcultaLayer" type="TileMapLayer" parent="." unique_id=445907552]
 tile_map_data = PackedByteArray("AAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_b2riy")
 
