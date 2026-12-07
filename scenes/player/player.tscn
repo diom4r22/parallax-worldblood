@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(12, 20)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 3
+floor_constant_speed = true
+floor_snap_length = 2.0
+script = ExtResource("1_player_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Cloak" type="ColorRect" parent="Visuals"]
+offset_left = -5.0
+offset_top = -3.0
+offset_right = 4.0
+offset_bottom = 10.0
+color = Color(0.556863, 0.231373, 0.231373, 1)
+
+[node name="Tunic" type="ColorRect" parent="Visuals"]
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 4.0
+offset_bottom = 9.0
+color = Color(0.917647, 0.886275, 0.815686, 1)
+
+[node name="Head" type="ColorRect" parent="Visuals"]
+offset_left = -3.0
+offset_top = -10.0
+offset_right = 4.0
+offset_bottom = -3.0
+color = Color(0.909804, 0.721569, 0.541176, 1)
+
+[node name="SlashRect" type="ColorRect" parent="Visuals"]
+visible = false
+offset_left = 5.0
+offset_top = -5.0
+offset_right = 19.0
+offset_bottom = 4.0
+color = Color(0.94902, 0.819608, 0.419608, 0.901961)
