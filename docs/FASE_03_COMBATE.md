@@ -59,4 +59,8 @@ godot --headless --path . --editor --import
 godot --headless --path . --script res://tests/verify_custodio.gd
 ```
 
-La integración aprobó 46 comprobaciones automatizadas (9 de Llegada, 8 de Revelación, 9 de persistencia y 20 del Custodio). La suite del Custodio verifica qué textura corresponde a cada fase y la duración del eco que acompaña el inicio de la apertura. Queda pendiente la revisión visual en movimiento.
+La integración aprobó 46 comprobaciones automatizadas (9 de Llegada, 8 de Revelación, 9 de persistencia y 20 del Custodio). La suite del Custodio verifica qué textura corresponde a cada fase y la duración del eco que acompaña el inicio de la apertura. 
+
+Gemini reportó que revisó la arena en ejecución en `67b1ace` (Godot 4.7.2-stable, OpenGL, 1280 × 720) y volvió a obtener 46/46 comprobaciones. Confirmó que el guerrero se conserva visible a través del barrido, el núcleo se distingue mientras coincide con el eco y después de que este desaparece, y los sprites mantienen sus anclajes sin recortes. El reporte de seis capturas queda referenciado por nombre (`fase03_custodio_validacion_motor.md`).
+
+Queda pendiente la prueba manual de ritmo de Diomar con teclado y mando físico. Durante el aviso, probar un cambio temprano y uno preciso. Comprobar si hay tiempo para distinguir la apertura, acercarse y contraatacar.
