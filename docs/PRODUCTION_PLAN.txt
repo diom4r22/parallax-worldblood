@@ -1,0 +1,2043 @@
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                         PLAN 1.0
+
+
+
+DOCUMENTO OPERATIVO
+
+
+Plan maestro de producción
+Complemento del GDD Maestro v1.0 (70 páginas). 40 etapas · 32 submapas · 8 macrorregiones.
+
+
+Objetivo
+Construir una campaña de fantasía oscura indígena americana, desde la elección del guerrero hasta la guerra
+contra los dioses. Duración abierta: medir partidas, no rellenar horas.
+
+Alcance
+Código, escenas, mapas, puzles, enemigos, 62 encuentros del catálogo de trabajo, fondos animados, cuatro
+realidades, audio, interfaz, narrativa, guardado, pruebas y publicación.
+
+Autoridad
+El GDD conserva la visión y el atlas. Este plan agrega contratos de implementación y propuestas visuales;
+Diomar aprueba cambios de historia, diseños y mecánicas. No representa trabajo ya implementado.
+
+Cómo leerlo
+Páginas 2–6: reglas compartidas. Páginas 7–46: etapas 01–40. Páginas 47–49: coordinación IA, manifest y
+entrega. La etapa territorial N corresponde al submapa N−4.
+
+Producción individual
+Cada etapa puede contener muchas sesiones. No hay obligación de completar el arte final de una zona antes
+de avanzar; sí de validar su geometría, legibilidad y lógica. La alfa conecta la ruta crítica y la beta completa el
+contenido aprobado.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                   01
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                            PLAN 1.0
+
+
+
+CONTRATO TÉCNICO
+
+
+Arquitectura compartida
+Propuesta de implementación sobre Godot 4.x y GDScript; confirmar versión exacta antes de escribir código.
+
+
+Escenas y datos
+Player.tscn (CharacterBody2D), Room.tscn (Node2D), EnemyBase.tscn, BossBase.tscn, HUD.tscn. Recursos
+ZoneData, RoomData, EnemyData, AttackData, PortalData y RealityData. IDs estables A01/R001, enemy_id,
+encounter_id, portal_id.
+
+Sistemas
+WorldGraph registra conexiones; RegionManager carga escenas; RealityController valida cambios;
+CombatResolver resuelve impactos; SaveState persiste progreso; StoryDirector despacha eventos;
+AudioDirector y EnvironmentController coordinan ambiente. Evitar un autoload por cada entidad.
+
+Carpetas propuestas
+res://core/{world,reality,combat,save,story}/; res://actors/{player,enemies,bosses}/;
+res://zones/{a01…h04}/; res://art/{characters,tiles,backgrounds,vfx}/; res://audio/; res://ui/; res://tests/;
+docs/.
+
+Orden físico
+Entrada → avance de reloj de ataques → validar cambio → movimiento → consulta de impactos →
+confirmación del contraataque → HUD. Una autoridad por estado. No depender solo de señales de
+solapamiento en el tick de cambio.
+
+Persistencia y rendimiento
+Guardar versión de formato, ubicación segura, habilidades, eventos, objetos, jefes y portales. Cargar sala
+activa y vecinas solo cuando convenga. Simular amenazas relevantes de planos activos en esa sala; no todo el
+mundo.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                     02
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                    PLAN 1.0
+
+
+
+CONTRATO DE JUGABILIDAD
+
+
+Parallax y combate
+Separar realidad jugable de parallax visual de fondos.
+
+
+Cuatro realidades
+Manifiesta: mundo visible. Oculta: traición y rutas invisibles. Rota: geometría quebrada. Corrompida:
+Worldblood y criaturas alteradas. Quinta primordial: no aprobada. Cada sala declara estados disponibles; no
+generar cuatro mapas completos por obligación.
+
+Cambio
+Visión antes de tránsito. Alternancia rápida con dos destinos; selección directa si hay más. Preservar
+coordenadas, velocidad y fase de ataque. Consultar sólidos del destino; corrección hasta 3 px si el trayecto
+es libre. Buffer 80 ms, cooldown de éxito 180 ms, coyote 80–100 ms: parámetros de prueba.
+
+Combate
+Ataque local o resonante con ID, origen, máscara de realidades, forma, preparación, impacto y recuperación.
+Una aplicación por instancia salvo daño periódico explícito. Aviso de origen visible; no invulnerabilidad
+general al cambiar. Ventana precisa 120 ms, apertura 800 ms; calibrar.
+
+Otros yoes
+El GDD mantiene abierta esta variante: si se activa, registrar exposición por plano y daño al jugador
+compartido, anticipar con ecos visibles y deduplicar por ataque. Validar antes de extenderla a campaña.
+
+Puzles
+Estado por identificador, condición de solución declarada, reinicio seguro y persistencia cuando corresponda.
+Un portón o sello no depende de que una animación termine. Probar cambio rechazado, caída, retorno,
+muerte y carga.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                 03
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                            PLAN 1.0
+
+
+
+CONTRATO VISUAL
+
+
+Escenarios vivos y contraste
+Pixel art 2D; resolución lógica inicial 320 × 180, tiles 16 × 16, héroe cercano a 24 × 24. Validar escala.
+
+
+Capas de fondo
+Cielo 0.05, paisaje lejano 0.15, siluetas 0.35, arquitectura/vegetación 0.65, geometría jugable 1.0, primer
+plano 1.2–1.35: factores iniciales de desplazamiento. Usar capas Parallax2D si la versión elegida las soporta;
+geometría sólida fuera de fondos decorativos.
+
+Ambiente dinámico
+EnvironmentController recibe perfil de zona y realidad: clima, viento, partículas, paleta, iluminación,
+animaciones ambientales y capas sonoras. Usar variantes de textura y parámetros; evitar shaders costosos
+sin medir. No tapar hitboxes, avisos o rutas.
+
+Transformación dimensional
+Mismo encuadre e hitos reconocibles; manifiesta conserva naturaleza; oculta revela estructuras divinas; rota
+rompe siluetas; corrompida modifica materia y movimiento. Definir diferencias de geometría en
+TileMapLayer y máscaras físicas, no en ilustraciones.
+
+Assets
+PNG RGBA, escala 1x, sin texto ni fondos en sprites, celdas uniformes y pivote constante. Tilesets con
+esquinas, bordes, interiores, plataformas y decoración separada. Fondos por capa sin personaje, horizonte
+compatible y bucle solo cuando se solicite.
+
+Accesibilidad
+Reducir destellos, temblor, partículas y movimiento ambiental; iconos y formas además de color. Prueba a
+tamaño real, con sonido apagado y en hardware objetivo.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                     04
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                      PLAN 1.0
+
+
+
+CONTRATO DE INTEGRACIÓN
+
+
+Arte, animación y código
+Un asset no está terminado hasta que pueda usarse dentro de Godot.
+
+
+Animación del jugador
+Reposo, carrera, inicio de salto, ascenso, caída, aterrizaje, corte, daño, muerte, cambio y observación. La
+esquiva sigue pendiente. Prototipo con siluetas; definir FPS y fotogramas por clip tras probar el movimiento.
+
+Enemigos y jefes
+Cada encuentro necesita silueta, locomoción, preparación, impacto, recuperación, daño y muerte; fases extra
+solo si aportan. Ataques usan AttackData y reloj de física; animación representa el estado, no controla daño
+por sí sola.
+
+Contrato del mapa
+Gemini recibe plano de áreas, resolución, capas, cámara, geometría sólida por realidad, rutas críticas, zonas
+de daño y paleta. Devuelve capas separadas, manifest y preview; el integrador valida encaje, colisión y
+visibilidad.
+
+Audio
+Ambiente en bucle por territorio, pistas de tensión y combate, transiciones por realidad y efectos
+distinguibles. No usar grabaciones ceremoniales sin contexto y autorización. Verificar licencias y procedencia
+de todos los recursos.
+
+Prueba de aceptación
+La misma sala se reconoce en capturas de sus realidades. Animaciones sin saltos de pivote; sin huecos de
+tiles; avisos visibles con fondo activo; el código sigue funcionando al sustituir un sprite provisional.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                  05
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                           PLAN 1.0
+
+
+
+MÉTODO
+
+
+Ciclo de cada etapa
+No es una cadena rígida: las dependencias de la historia determinan cuándo se puede cerrar un territorio.
+
+
+1. Especificar
+Extraer ficha GDD; crear mapa de áreas internas y recorrido crítico, conexiones, eventos, enemigos, jefes,
+mecánicas y desvíos. Definir qué realidades usa cada sala; separar decisiones confirmadas de propuestas.
+
+2. Construir
+ChatGPT prepara cambios por archivo y pruebas. Implementar graybox, portales, narrativa provisional y
+colisión. Añadir ataques y puzles con recursos reutilizables; no duplicar motores de combate.
+
+3. Diseñar
+Gemini prepara referencias y paquetes de assets según contrato; integrar primero muestras de escala y
+paleta. Sustituir bloques por tiles, fondos y animaciones sin modificar coordenadas de juego silenciosamente.
+
+4. Integrar y probar
+Conectar al WorldGraph, guardar y recargar, entrar por cada portal, completar ruta y regresar. Probar
+cambios simultáneos, daño, puzles, jefes y rendimiento. Capturar evidencia y registrar defectos.
+
+5. Cerrar o aplazar
+Etapa aprobada cuando la ruta crítica es jugable y no hay bloqueo. Arte y contenido opcional incompletos se
+registran explícitamente. Mantener copia estable y cambios pequeños en Git; no se necesita Azure.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                    06
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                   PLAN 1.0
+
+
+
+ETAPA 01
+
+
+Base del proyecto
+Crear proyecto, InputMap, escala y escena de laboratorio.
+
+
+ChatGPT / implementación
+Player, cámara, movimiento y salto; pruebas de bordes, caída y reinicio.
+
+Gemini / producción visual
+Silueta del guerrero, piso provisional, referencias de proporción.
+
+Integración y aceptación
+Caminar, saltar y aterrizar con teclado y mando; copia estable.
+
+Registro de cierre
+Archivos cambiados, pruebas realizadas, captura o grabación, problemas abiertos, versión estable y siguiente
+tarea. No afirmar pruebas que no se ejecutaron.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                            07
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                   PLAN 1.0
+
+
+
+ETAPA 02
+
+
+Núcleo Parallax
+Probar dos planos antes de extender a cuatro.
+
+
+ChatGPT / implementación
+RealityController, capas físicas, visión, buffer, corrección y cambio; persistencia de estado.
+
+Gemini / producción visual
+Dos versiones del mismo cuarto con hitos alineados, iconos y VFX cortos.
+
+Integración y aceptación
+Cruzar brecha, rechazar muro, conservar impulso y comprobar ausencia de daño duplicado.
+
+Registro de cierre
+Archivos cambiados, pruebas realizadas, captura o grabación, problemas abiertos, versión estable y siguiente
+tarea. No afirmar pruebas que no se ejecutaron.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                            08
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                   PLAN 1.0
+
+
+
+ETAPA 03
+
+
+Combate y herramientas
+Construir entidades reutilizables y sistemas de contenido.
+
+
+ChatGPT / implementación
+CombatResolver, AttackData, EnemyBase, BossBase, salud, señales, puzles, portales, SaveState y
+WorldGraph mínimos.
+
+Gemini / producción visual
+Sprites de prueba, tres avisos distintos, tileset de laboratorio y HUD.
+
+Integración y aceptación
+Corte, ola y descarga con respuestas diferentes; recarga y persistencia verificadas.
+
+Registro de cierre
+Archivos cambiados, pruebas realizadas, captura o grabación, problemas abiertos, versión estable y siguiente
+tarea. No afirmar pruebas que no se ejecutaron.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                            09
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                   PLAN 1.0
+
+
+
+ETAPA 04
+
+
+Sección representativa
+Tres salas del Umbral, prueba antes de campaña.
+
+
+ChatGPT / implementación
+Integrar visión, sello, puerta, Custodio del Tributo, audio, HUD y escena narrativa.
+
+Gemini / producción visual
+Un conjunto visual completo de muestra: fondos en capas, héroe, jefe, VFX, tiles y sonido.
+
+Integración y aceptación
+Ruta exportada jugable; meta inicial 8/10 cruces sin ayuda y 7/10 muertes comprensibles. Medir coste de
+producción.
+
+Registro de cierre
+Archivos cambiados, pruebas realizadas, captura o grabación, problemas abiertos, versión estable y siguiente
+tarea. No afirmar pruebas que no se ejecutaron.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                            10
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                   PLAN 1.0
+
+
+
+ETAPA 05 · A01
+
+
+Aldea de Ceniza
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Infancia en escenas jugables breves; el consejo elige al guerrero tras verlo defender a los sobrevivientes.
+
+Mapa y recorrido
+Casas destruidas, refugio bajo tierra, huertos secos y camino de los exiliados.
+
+Objetivo jugable
+Recorrer el asentamiento, recuperar suministros, defender el refugio y asistir al consejo.
+
+Parallax local
+Manifiesta: ruinas y refugios; Oculta: primeras señales del tributo, visibles pero aún inaccesibles.
+
+Enemigos y encuentros
+Bestias hambrientas, saqueadores ficticios; enfrentamiento con un rastreador del pacto.
+
+Catálogo de jefes (P / O / M)
+M · Rastreador del Pacto / persigue ecos del refugiado
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Umbral de las Terrazas; retorno desde Aldea de los Caminos Secretos. Probar secretos: Patio de la infancia, pozo
+abandonado y memorial que cambia al regresar.
+
+Gemini · instrucciones visuales
+Brasas, humo bajo, tela rota, huertos secos; paleta ceniza y ámbar, refugio cálido. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                              11
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                    PLAN 1.0
+
+
+
+ETAPA 06 · A02
+
+
+Umbral de las Terrazas
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+El guerrero oye a los dioses reír y descubre que sus promesas eran una mentira.
+
+Mapa y recorrido
+Terrazas agrícolas, canales, templo y cámaras de tributo.
+
+Objetivo jugable
+Cruzar el cauce, alcanzar el santuario, aprender visión y tránsito, abrir la cámara y vencer al custodio.
+
+Parallax local
+Manifiesta: canal seco; Oculta: plataforma y conductos divinos. Rota y Corrompida se reservan para retornos.
+
+Enemigos y encuentros
+Guardianes pétreos; Custodio del Tributo: corte, ola y descarga resonante.
+
+Catálogo de jefes (P / O / M)
+P · Custodio del Tributo / corte, ola y descarga resonante
+M · Centinela de las Ofrendas / vigila un sello
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones: Aldea
+de Ceniza, Valle de las Flores, Aldea de los Caminos Secretos. Probar secretos: Terraza superior, cámara cerrada por un
+sello y restos de ofrendas.
+
+Gemini · instrucciones visuales
+Terrazas, canales, estatuas y lluvia; contraluz dorado frente a conductos divinos fríos. Entregar tiles, capas separadas,
+variantes dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                              12
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                 PLAN 1.0
+
+
+
+ETAPA 07 · A03
+
+
+Valle de las Flores
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Una comunidad conserva semillas pese a la enfermedad del suelo.
+
+Mapa y recorrido
+Colinas florales, campos de polen, cuevas y jardines abandonados.
+
+Objetivo jugable
+Buscar el origen del deterioro, cruzar jardines verticales y recuperar el acceso al refugio.
+
+Parallax local
+Manifiesta: flores y pasos naturales; Oculta: conductos; Corrompida: raíces hostiles al retorno.
+
+Enemigos y encuentros
+Insectos, plantas de emboscada, polinizador acorazado opcional.
+
+Catálogo de jefes (P / O / M)
+O · Polinizador Acorazado / alterna caparazón y raíces
+M · Espina Errante / emboscada anunciada
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Umbral, Aldea de los Caminos Secretos; atajo tardío a Raíz del Mundo. Probar secretos: Semillero secreto; gruta con
+memoria de los primeros tributos.
+
+Gemini · instrucciones visuales
+Praderas florales, polen, pétalos y oleadas de viento; verde y magenta contra tierra quemada. Entregar tiles, capas
+separadas, variantes dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                            13
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                   PLAN 1.0
+
+
+
+ETAPA 08 · A04
+
+
+Aldea de los Caminos Secretos
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+La alianza ya existe; aquí se restablece su comunicación y se discute el rumbo de la guerra.
+
+Mapa y recorrido
+Cascadas, barrancos, talleres, consejo y viviendas ocultas.
+
+Objetivo jugable
+Llegar por caminos vigilados, desbloquear el mapa regional, hablar con guías y elegir la siguiente expedición.
+
+Parallax local
+Manifiesta: refugio protegido; Oculta: marcas de vigilancia divina en accesos exteriores.
+
+Enemigos y encuentros
+Rastreadores del pacto fuera del poblado; interior sin combate.
+
+Catálogo de jefes (P / O / M)
+P · Verdugo del Pacto / asedia el acceso exterior, nunca el interior seguro
+O · Vigía sin Rostro / duelo en un santuario lateral
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones: Selva
+de las Copas, Páramos del Viento; viaje a nodos descubiertos. Probar secretos: Taller, archivo de testimonios, miradores,
+encargos y viajeros que cambian por acto.
+
+Gemini · instrucciones visuales
+Linternas, siluetas de aldeanos, puentes y vegetación nocturna; azules y luces cálidas. Entregar tiles, capas separadas,
+variantes dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                             14
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                   PLAN 1.0
+
+
+
+ETAPA 09 · B01
+
+
+Selva de las Copas
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Los pueblos de la selva muestran cómo desaparecen las aguas de sus nacimientos.
+
+Mapa y recorrido
+Dosel, troncos colosales, lianas, ruinas cubiertas y fondo de barranco.
+
+Objetivo jugable
+Ascender desde el sotobosque, abrir pasarelas, perseguir al emisario y llegar a la cabecera del río.
+
+Parallax local
+Manifiesta: árboles y lianas; Oculta: pasarelas divinas; Rota: ramas suspendidas tras desbloqueo.
+
+Enemigos y encuentros
+Felinos espectrales, aves de emboscada y guardián aéreo de persecución.
+
+Catálogo de jefes (P / O / M)
+P · Emisario de las Copas / persecución y duelo en altura
+M · Felino del Dosel / acecho entre ramas
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones: Aldea
+secreta, Río de los Espejos, Pantano del Silencio. Probar secretos: Nidos altos, templo oculto, rutas alternativas entre copas
+y suelo.
+
+Gemini · instrucciones visuales
+Dosel monumental, lianas, aves y cascadas lejanas; verde húmedo y rayos solares. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                             15
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                 PLAN 1.0
+
+
+
+ETAPA 10 · B02
+
+
+Río de los Espejos
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Se demuestra que el agua se desvía hacia el cielo deliberadamente.
+
+Mapa y recorrido
+Rápidos, playas, cascadas, cuevas laterales y esclusas.
+
+Objetivo jugable
+Seguir el cauce, cruzar corrientes, accionar compuertas y liberar un embarcadero.
+
+Parallax local
+Manifiesta: rápidos; Oculta: canales invertidos; Rota: tramos de puente flotante.
+
+Enemigos y encuentros
+Peces de corriente, serpientes y centinelas de compuerta.
+
+Catálogo de jefes (P / O / M)
+M · Centinela de la Compuerta / barrido de corriente
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones: Selva,
+Lago de las Voces, Costa de las Mareas; retorno al Palacio de las Lluvias. Probar secretos: Detrás de cascadas, islote de
+testimonios, atajo fluvial.
+
+Gemini · instrucciones visuales
+Reflejos animados, corriente, bancos de niebla y embarcaciones; turquesa y piedra oscura. Entregar tiles, capas separadas,
+variantes dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                            16
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                     PLAN 1.0
+
+
+
+ETAPA 11 · B03
+
+
+Lago de las Voces
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Las voces de pueblos inundados contradicen las promesas divinas.
+
+Mapa y recorrido
+Orillas, islas, cavernas bajo el lago y poblado sumergido.
+
+Objetivo jugable
+Explorar orillas, alcanzar islas por cambios de estado, recuperar tres testimonios y abrir el paso profundo.
+
+Parallax local
+Manifiesta: lago; Oculta: corredores secos; Rota: orillas discontinuas.
+
+Enemigos y encuentros
+Centinelas anfibios, espíritus del cauce, criatura lacustre opcional.
+
+Catálogo de jefes (P / O / M)
+O · Boca del Lago / embestida desde dos orillas
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones: Río,
+Pantano; acceso tardío a Puerta de los Ancestros. Probar secretos: Casas sumergidas, reliquia de navegación, isla
+escondida.
+
+Gemini · instrucciones visuales
+Islas reflejadas, ondas, luciérnagas y siluetas sumergidas; azul profundo y plata. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                                  17
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                   PLAN 1.0
+
+
+
+ETAPA 12 · B04
+
+
+Pantano del Silencio
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+La corrupción deja de ser una anomalía lejana y amenaza refugios vivos.
+
+Mapa y recorrido
+Humedal, lodo, niebla, raíces y ruinas hundidas.
+
+Objetivo jugable
+Encontrar suelo firme, rastrear señales, descubrir un foco de corrupción y abrir ruta de evacuación.
+
+Parallax local
+Manifiesta: lodo; Oculta: apoyos invisibles; Corrompida: raíces móviles y suelos falsos.
+
+Enemigos y encuentros
+Insectos, cazadores ocultos, criaturas enraizadas; foco viviente opcional.
+
+Catálogo de jefes (P / O / M)
+P · Corazón del Fango / raíces resonantes y refugios móviles
+O · Reina del Foco / nidos corrompidos
+M · Cazador Enraizado / bloquea suelo firme
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones: Selva,
+Lago, Cavernas de los Minerales; retorno tras purgar el foco. Probar secretos: Refugios aislados, corredor seco secreto,
+memoria de una familia.
+
+Gemini · instrucciones visuales
+Juncos, burbujas, niebla rasante y materia orgánica; verde ácido y violeta. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                            18
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                     PLAN 1.0
+
+
+
+ETAPA 13 · C01
+
+
+Páramos del Viento
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Los guías de altura explican el costo de las tormentas retenidas.
+
+Mapa y recorrido
+Laderas, frailejones, nacimientos de agua y desfiladeros.
+
+Objetivo jugable
+Ascender con ráfagas anunciadas, abrir refugios y descubrir un puente roto.
+
+Parallax local
+Manifiesta: laderas; Oculta: corrientes ascendentes; Rota: fragmentos de puente.
+
+Enemigos y encuentros
+Aves de ráfaga, guardianes de altura y bestias de embestida.
+
+Catálogo de jefes (P / O / M)
+O · Ave del Ventisquero Alto / ráfagas y picados
+M · Bestia de la Cumbre / embestida anunciada
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones: Aldea
+secreta, Montañas del Trueno, Ciudad de las Escalinatas. Probar secretos: Mirador, laguna alta, ruta de ascenso opcional.
+
+Gemini · instrucciones visuales
+Frailejones como referencia de paisaje, nubes bajas, hierbas al viento; ocres y gris frío. Entregar tiles, capas separadas,
+variantes dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                                19
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                     PLAN 1.0
+
+
+
+ETAPA 14 · C02
+
+
+Montañas del Trueno
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Un custodio convierte las tormentas en instrumentos de dominio.
+
+Mapa y recorrido
+Crestas, cavernas de tormenta, riscos y torres de conducción.
+
+Objetivo jugable
+Escalar por rutas alternativas, desactivar torres y enfrentar al custodio en una cresta.
+
+Parallax local
+Manifiesta: roca; Oculta: conductores; Rota: escalones suspendidos.
+
+Enemigos y encuentros
+Bestias de roca, emisarios eléctricos; Custodio del Trueno con rayos locales y resonantes.
+
+Catálogo de jefes (P / O / M)
+P · Custodio del Trueno / torres de rayos y cambio preciso
+M · Emisario de la Tormenta / descarga lineal
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Páramos, Ciudad, Escaleras del Cielo tras desbloqueo. Probar secretos: Cueva protegida, ascenso secreto, acceso alto al
+cielo.
+
+Gemini · instrucciones visuales
+Cordilleras en capas, relámpagos, lluvia oblicua y rocas; pizarra y blanco eléctrico. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                               20
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                   PLAN 1.0
+
+
+
+ETAPA 15 · C03
+
+
+Ciudad de las Escalinatas
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Los registros revelan la magnitud de las vidas entregadas.
+
+Mapa y recorrido
+Barrios, plazas, andenes, edificios y depósitos de tributo.
+
+Objetivo jugable
+Cruzar barrios, abrir puertas desde ambas realidades, recuperar registros y liberar una plaza.
+
+Parallax local
+Manifiesta: ciudad ocupada; Oculta: archivos y corredores; Corrompida: depósitos deformados.
+
+Enemigos y encuentros
+Estatuas móviles, centinelas, recaudador acorazado.
+
+Catálogo de jefes (P / O / M)
+P · Recaudador Acorazado / escudos por realidad y plaza escalonada
+M · Capitán de las Escalinatas / patrulla de altura
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Montañas, Cavernas, Páramos; enlace al consejo. Probar secretos: Barrio oculto, archivos secundarios, mercado
+recuperado.
+
+Gemini · instrucciones visuales
+Escalinatas, plazas, mercados y luces distantes; piedra cálida y sombras azules. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                                21
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                      PLAN 1.0
+
+
+
+ETAPA 16 · C04
+
+
+Cavernas de los Minerales
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+El Worldblood no es mineral natural: atraviesa la roca desde otra realidad.
+
+Mapa y recorrido
+Túneles, cristales, pozos verticales, lagunas y salas de extracción.
+
+Objetivo jugable
+Descender, leer pulsos de resonancia, abrir un elevador y seguir un conducto.
+
+Parallax local
+Manifiesta: túneles; Oculta: redes de extracción; Rota: cristales suspendidos; Corrompida: vetas activas.
+
+Enemigos y encuentros
+Excavadores, constructos y resonadores; guardián de la veta opcional.
+
+Catálogo de jefes (P / O / M)
+P · Señor de la Veta / pulsos minerales y plataformas quebradas
+O · Guardián de la Veta / núcleo oculto
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Ciudad, Desierto, Puerta de los Ancestros, Pantano. Probar secretos: Geoda, pozo lateral, mina clausurada.
+
+Gemini · instrucciones visuales
+Cristales, destellos, polvo mineral y cavernas profundas; índigo y cobre. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                               22
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                 PLAN 1.0
+
+
+
+ETAPA 17 · D01
+
+
+Costa de las Mareas
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+El guerrero devuelve a la alianza una vía marítima.
+
+Mapa y recorrido
+Acantilados, playas, cuevas, puerto y canales.
+
+Objetivo jugable
+Cruzar mareas mediante cambios, abrir el puerto y localizar cartas de navegación.
+
+Parallax local
+Manifiesta: mareas; Oculta: muelles y rutas sumergidas; Rota: acantilados quebrados.
+
+Enemigos y encuentros
+Crustáceos acorazados, guardianes de sal, aves costeras.
+
+Catálogo de jefes (P / O / M)
+M · Guardián de Sal / golpe de marea
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones: Río,
+Archipiélago, Arrecife; viaje a puertos conocidos. Probar secretos: Cueva de marea, puerto menor, mirador con carta
+náutica.
+
+Gemini · instrucciones visuales
+Olas, espuma, aves, barcos lejanos y marea; azul y arena luminosa. Entregar tiles, capas separadas, variantes dimensionales,
+sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                            23
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                 PLAN 1.0
+
+
+
+ETAPA 18 · D02
+
+
+Archipiélago de los Náufragos
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Los pueblos isleños reclaman voz propia en la ofensiva.
+
+Mapa y recorrido
+Islas de tamaños distintos, aldeas, faros ficticios y ruinas.
+
+Objetivo jugable
+Navegar entre destinos descubiertos, reparar señales de paso y proteger una aldea.
+
+Parallax local
+Manifiesta: islas; Oculta: rutas divinas sobre el mar; Rota: puentes discontinuos.
+
+Enemigos y encuentros
+Aves, criaturas de arrecife y custodios de faro.
+
+Catálogo de jefes (P / O / M)
+P · Custodio del Faro / señales y embestidas entre islas
+O · Náufrago de la Tormenta / duelo en cubierta
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones: Costa,
+Arrecife, Bosques del Sur por navegación. Probar secretos: Isla no marcada, refugio de navegantes, ruina opcional.
+
+Gemini · instrucciones visuales
+Faros, tormentas marinas, velas y costas recortadas; azul noche y ámbar. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                            24
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                    PLAN 1.0
+
+
+
+ETAPA 19 · D03
+
+
+Arrecife de los Susurros
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Se descubre una red de tributo que atraviesa el océano.
+
+Mapa y recorrido
+Corales, túneles inundados, cuevas de aire y restos de embarcaciones.
+
+Objetivo jugable
+Descender por corredores alternos, localizar cámaras de aire y seguir el conducto profundo.
+
+Parallax local
+Manifiesta: agua; Oculta: pasajes secos; Corrompida: coral agresivo.
+
+Enemigos y encuentros
+Depredadores, espectros y criaturas de coral.
+
+Catálogo de jefes (P / O / M)
+O · Coloso de Coral / brazos que cierran corredores
+M · Depredador del Arrecife / persecución breve
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones: Costa,
+Archipiélago, Abismo de la Marea Negra. Probar secretos: Caverna luminosa, restos con testimonios, paso corto de
+regreso.
+
+Gemini · instrucciones visuales
+Cardúmenes, partículas suspendidas y caústicas; coral, turquesa y azul. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                             25
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                  PLAN 1.0
+
+
+
+ETAPA 20 · D04
+
+
+Abismo de la Marea Negra
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+La alianza corta una fuente de poder del firmamento.
+
+Mapa y recorrido
+Fosas, columnas bioluminiscentes y corrientes oscuras.
+
+Objetivo jugable
+Descender con refugios, romper anclajes del conducto y derrotar al guardián abisal.
+
+Parallax local
+Manifiesta: roca abisal; Oculta: tuberías divinas; Corrompida: corrientes de daño anunciado.
+
+Enemigos y encuentros
+Criaturas abisales, guardianes pesados; Guardián de las Aguas.
+
+Catálogo de jefes (P / O / M)
+P · Guardián de las Aguas / anclajes, corrientes y golpes entre planos
+M · Custodio del Conducto / protege refugio
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Arrecife; enlace tardío a Palacio de las Lluvias y Raíz del Mundo. Probar secretos: Fosa lateral, cámara de presión, memoria
+de la primera extracción.
+
+Gemini · instrucciones visuales
+Abismo negro, bioluminiscencia, fauna lejana y corrientes; negro azulado y cian. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                            26
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                   PLAN 1.0
+
+
+
+ETAPA 21 · E01
+
+
+Desierto de los Huesos
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Se revela una ruta histórica ficticia de transporte del tributo.
+
+Mapa y recorrido
+Dunas, salares, cañones, ruinas y caravanas.
+
+Objetivo jugable
+Atravesar cañones, encontrar refugios, seguir caravanas y abrir un paso enterrado.
+
+Parallax local
+Manifiesta: arena; Oculta: caminos enterrados; Rota: puentes de sal; Corrompida: remolinos señalados.
+
+Enemigos y encuentros
+Excavadores, espectros de arena y constructos.
+
+Catálogo de jefes (P / O / M)
+P · Custodio de la Sed / arena móvil y refugios por realidad
+M · Excavador de Hueso / emerge con aviso
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Cavernas, Oasis, Puerta de los Ancestros. Probar secretos: Ruina bajo duna, campamento perdido, desafío de viento.
+
+Gemini · instrucciones visuales
+Dunas móviles, polvo, espejismos y ruinas al horizonte; naranja, marfil y sombras violetas. Entregar tiles, capas separadas,
+variantes dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                             27
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                        PLAN 1.0
+
+
+
+ETAPA 22 · E02
+
+
+Oasis de la Luna
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Los habitantes custodian pruebas de que los dioses pueden ser contradichos.
+
+Mapa y recorrido
+Manantiales, jardines nocturnos, observatorio ficticio y ruinas.
+
+Objetivo jugable
+Leer reflejos, alinear accesos por realidad y recuperar una carta del cielo.
+
+Parallax local
+Manifiesta: oasis; Oculta: reflejos de puertas; Rota: fragmentos de observatorio.
+
+Enemigos y encuentros
+Cazadores de sombra y custodios nocturnos.
+
+Catálogo de jefes (P / O / M)
+O · Espejo Nocturno / reflejo que repite ataques
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Desierto, Reino de la Luna tras ascenso, refugios regionales. Probar secretos: Jardín cerrado, historia del observador, senda
+lunar.
+
+Gemini · instrucciones visuales
+Palmeras, reflejos lunares, agua quieta y estrellas; azul nocturno y plata. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                                 28
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                   PLAN 1.0
+
+
+
+ETAPA 23 · E03
+
+
+Bosques del Sur
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Una parte de la alianza defiende sus hogares sin abandonar su identidad.
+
+Mapa y recorrido
+Bosque templado, cascadas frías, troncos y aldeas dispersas.
+
+Objetivo jugable
+Abrir caminos de refugio, cruzar árboles caídos y recuperar una ruta marítima.
+
+Parallax local
+Manifiesta: bosque; Oculta: marcas de vigilancia; Rota: raíces y troncos suspendidos.
+
+Enemigos y encuentros
+Criaturas de musgo, guardianes y rastreadores.
+
+Catálogo de jefes (P / O / M)
+M · Rastreador del Musgo / emboscada de tronco
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Archipiélago, Confines del Hielo, costa por barco. Probar secretos: Aldea oculta, gruta de memoria, mirador de lluvia.
+
+Gemini · instrucciones visuales
+Bosques australes, lluvia fina, musgo y bruma; verdes oscuros y claros cálidos. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                               29
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                    PLAN 1.0
+
+
+
+ETAPA 24 · E04
+
+
+Confines del Hielo
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Los pueblos de los extremos muestran el alcance continental de la traición.
+
+Mapa y recorrido
+Glaciares, cavernas azules, ventisqueros y crestas.
+
+Objetivo jugable
+Cruzar puentes frágiles, activar refugios y alcanzar una abertura nocturna.
+
+Parallax local
+Manifiesta: hielo; Oculta: pasajes protegidos; Rota: placas separadas.
+
+Enemigos y encuentros
+Bestias de escarcha, custodios de nieve; guardián del ventisquero opcional.
+
+Catálogo de jefes (P / O / M)
+P · Custodio de la Noche Blanca / puentes frágiles y viento
+O · Guardián del Ventisquero / avalancha señalizada
+M · Bestia de Escarcha / carga corta
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Bosques del Sur, Jardín de las Estrellas mediante umbral tardío. Probar secretos: Caverna helada, sendero de aurora,
+mirador de estrellas.
+
+Gemini · instrucciones visuales
+Nieve, auroras, ventiscas y capas de glaciares; blanco, azul y luces verdes. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                             30
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                 PLAN 1.0
+
+
+
+ETAPA 25 · F01
+
+
+Puerta de los Ancestros
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Los muertos conservan su voz; no todos los seres sagrados sirven al pacto.
+
+Mapa y recorrido
+Cavernas, umbrales, patios de memoria y espacios de tránsito ficticios.
+
+Objetivo jugable
+Encontrar el tránsito, distinguir voces de amenazas y abrir la entrada inferior.
+
+Parallax local
+Manifiesta: cavernas; Oculta: puertas de tránsito; Rota: pasos entre cámaras.
+
+Enemigos y encuentros
+Custodios del tránsito y ecos; guardián de entrada negociable o combatible según guion.
+
+Catálogo de jefes (P / O / M)
+O · Custodio del Umbral / desafío pactado, no obligatorio
+M · Eco del Portón / bloquea un ramal
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones: Lago,
+Cavernas, Desierto, Río de los Muertos. Probar secretos: Memorias opcionales, cámara de despedida, salida de emergencia.
+
+Gemini · instrucciones visuales
+Piedra monumental, polvo, sombras de ancestros y luces bajas; gris y oro apagado. Entregar tiles, capas separadas,
+variantes dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                            31
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                  PLAN 1.0
+
+
+
+ETAPA 26 · F02
+
+
+Río de los Muertos
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+El guerrero recupera nombres que el sistema trataba como cifras.
+
+Mapa y recorrido
+Cauce oscuro, embarcaderos, orillas partidas y cavernas.
+
+Objetivo jugable
+Cruzar orillas por cambios precisos, seguir una embarcación y recuperar testimonios.
+
+Parallax local
+Manifiesta: cauce; Oculta: trayectorias de almas; Rota: apoyos partidos.
+
+Enemigos y encuentros
+Guardianes de paso, ecos hostiles, barquero antagonista ficticio.
+
+Catálogo de jefes (P / O / M)
+P · Barquero del Tributo / orillas alternas y zonas resonantes
+M · Guardián del Vado / barrido del paso
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Puerta, Ciudad de las Almas; retorno por santuarios. Probar secretos: Embarcadero perdido, memoria personal del guerrero
+(por definir).
+
+Gemini · instrucciones visuales
+Corriente de almas, embarcaciones y luces en ambas orillas; azul espectral y rojo tenue. Entregar tiles, capas separadas,
+variantes dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                              32
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                 PLAN 1.0
+
+
+
+ETAPA 27 · F03
+
+
+Ciudad de las Almas
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Las víctimas revelan cómo se extrae su fuerza para los dioses.
+
+Mapa y recorrido
+Plazas imposibles, barrios de memoria y recintos de confinamiento.
+
+Objetivo jugable
+Abrir barrios, liberar rutas de tránsito y derribar al recaudador.
+
+Parallax local
+Manifiesta: ciudad de almas; Oculta: archivos del pacto; Corrompida: celdas orgánicas.
+
+Enemigos y encuentros
+Recolectores, carceleros y ecos; Recaudador de Almas.
+
+Catálogo de jefes (P / O / M)
+P · Recaudador de Almas / jaulas y ataques a ecos
+O · Carcelero de los Nombres / cadenas entre planos
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones: Río de
+los Muertos, Raíz del Mundo, retornos a santuarios. Probar secretos: Testimonios, memoria de los pueblos, cámara de
+nombres.
+
+Gemini · instrucciones visuales
+Ciudad de siluetas, ventanas de almas y cadenas lejanas; púrpura y ámbar mortecino. Entregar tiles, capas separadas,
+variantes dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                            33
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                  PLAN 1.0
+
+
+
+ETAPA 28 · F04
+
+
+Raíz del Mundo
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+El flujo enlaza todos los dominios; el poder divino depende de él.
+
+Mapa y recorrido
+Cavernas orgánicas, raíces gigantes y corrientes rojas.
+
+Objetivo jugable
+Descender por ramas, cortar anclajes y vencer al custodio del flujo.
+
+Parallax local
+Manifiesta: raíces; Oculta: conductos; Rota: puentes partidos; Corrompida: pulso resonante.
+
+Enemigos y encuentros
+Raíces vivientes, guardianes, Custodio del Flujo.
+
+Catálogo de jefes (P / O / M)
+P · Custodio del Flujo / anclajes vivos y terreno que se deforma
+M · Nudo Viviente / cierra un corredor
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Ciudad de las Almas, Valle, Abismo, Escaleras del Cielo. Probar secretos: Cámara de origen, rutas a focos anteriores,
+desafíos de retorno.
+
+Gemini · instrucciones visuales
+Raíces colosales, savia luminosa y pulsos; marrón profundo y rojo orgánico. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                            34
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                       PLAN 1.0
+
+
+
+ETAPA 29 · G01
+
+
+Escaleras del Cielo
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Por primera vez la alianza alcanza el territorio de los dioses.
+
+Mapa y recorrido
+Islas flotantes, nubes, columnas y rutas ascendentes.
+
+Objetivo jugable
+Ascender por plataformas, abrir estaciones y establecer un punto de llegada seguro.
+
+Parallax local
+Manifiesta: islas; Oculta: apoyos; Rota: columnas suspendidas.
+
+Enemigos y encuentros
+Aves divinas, centinelas alados y guardianes de ascenso.
+
+Catálogo de jefes (P / O / M)
+P · Centinela del Ascenso / picados y plataformas suspendidas
+M · Vigía Alado / bloquea una estación
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Montañas, Raíz, Palacio de las Lluvias, Jardín de las Estrellas. Probar secretos: Isla lateral, santuario de retorno, pasaje hacia
+estrellas.
+
+Gemini · instrucciones visuales
+Nubes en capas, estructuras suspendidas, aves gigantes; blanco, celeste y oro. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                                 35
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                    PLAN 1.0
+
+
+
+ETAPA 30 · G02
+
+
+Palacio de las Lluvias
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Las reservas llenas demuestran que la sequía fue una elección divina.
+
+Mapa y recorrido
+Canales suspendidos, depósitos, torres y salones de tormenta.
+
+Objetivo jugable
+Recorrer depósitos, liberar cauces, vencer al poder de la lluvia y reabrir el suministro.
+
+Parallax local
+Manifiesta: palacio; Oculta: controles; Rota: depósitos partidos; Corrompida: agua roja.
+
+Enemigos y encuentros
+Guardianes de nube, relámpagos; deidad ficticia de la lluvia con ataques entre planos.
+
+Catálogo de jefes (P / O / M)
+P · Soberano de las Lluvias / reservas, rayos y descargas resonantes
+M · Capitán de las Nubes / ráfagas cortas
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Escaleras, Río, Abismo, Reino de la Luna. Probar secretos: Cámara de reservas, balcón hacia los pueblos, ruta de regreso al
+río.
+
+Gemini · instrucciones visuales
+Depósitos de lluvia, canales aéreos, tormentas distantes; azul eléctrico y plata. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                                 36
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                      PLAN 1.0
+
+
+
+ETAPA 31 · G03
+
+
+Reino de la Luna
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Se descubre que incluso entre los dioses hay desacuerdos sobre el pacto.
+
+Mapa y recorrido
+Cráteres, jardines nocturnos, templos de sombra y espejos.
+
+Objetivo jugable
+Atravesar reflejos, recuperar pruebas y enfrentar o escuchar a su figura regente según guion.
+
+Parallax local
+Manifiesta: luz lunar; Oculta: reflejos; Rota: fases discontinuas.
+
+Enemigos y encuentros
+Reflejos hostiles, custodios lunares, regente lunar propuesto.
+
+Catálogo de jefes (P / O / M)
+O · Regente Lunar / duelo opcional o diálogo
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones: Oasis,
+Palacio de las Lluvias, Jardín, Forja del Sol. Probar secretos: Jardín eclipsado, archivo de disidencia, observatorio.
+
+Gemini · instrucciones visuales
+Cráteres, jardines nocturnos, reflejos y fases de luz; plata y violeta. Entregar tiles, capas separadas, variantes dimensionales,
+sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                                37
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                   PLAN 1.0
+
+
+
+ETAPA 32 · G04
+
+
+Jardín de las Estrellas
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+Las estrellas guardan rutas entre dominios y rastros de antiguas rupturas.
+
+Mapa y recorrido
+Puentes luminosos, vacío, observatorios y constelaciones ficticias.
+
+Objetivo jugable
+Orientarse por hitos, abrir rutas distantes y encontrar el acceso solar.
+
+Parallax local
+Manifiesta: puentes; Oculta: trayectorias; Rota: fragmentos; Corrompida: luz deformada.
+
+Enemigos y encuentros
+Seres de luz fragmentada y guardianes de vacío.
+
+Catálogo de jefes (P / O / M)
+P · Pastor de Estrellas / trayectorias y vacíos entre realidades
+O · Constelación Rota / reto de orientación y combate
+M · Custodio del Vacío / bloquea un enlace
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Escaleras, Luna, Confines del Hielo, Forja. Probar secretos: Constelación oculta, desafío de salto, enlace a extremos.
+
+Gemini · instrucciones visuales
+Jardines suspendidos, estrellas, polvo cósmico y constelaciones; índigo y oro. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                              38
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                    PLAN 1.0
+
+
+
+ETAPA 33 · H01
+
+
+Forja del Sol
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+El guerrero encuentra la conversión de vidas en poder divino.
+
+Mapa y recorrido
+Hornos monumentales, templos solares, conductos y patios incandescentes.
+
+Objetivo jugable
+Interrumpir hornos, cruzar calor anunciado, liberar el flujo y vencer al poder solar.
+
+Parallax local
+Manifiesta: forja; Oculta: fuente del combustible; Rota: hornos abiertos; Corrompida: fuego rojo.
+
+Enemigos y encuentros
+Constructos incandescentes, custodios solares; deidad solar ficticia.
+
+Catálogo de jefes (P / O / M)
+P · Soberano Solar / hornos, calor anunciado y núcleo expuesto
+M · Herrero del Tributo / golpes de forja
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones: Luna,
+Jardín, Palacio de los Dioses. Probar secretos: Archivo de combustible, cámara sellada, ruta de escape.
+
+Gemini · instrucciones visuales
+Sol monumental, hornos, llamaradas, cenizas y calor; oro, rojo y negro. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                             39
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                    PLAN 1.0
+
+
+
+ETAPA 34 · H02
+
+
+Palacio de los Dioses
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+El guerrero alcanza el lugar desde donde vio la burla; los pueblos sostienen la ofensiva.
+
+Mapa y recorrido
+Salones, patios, balcones y cámaras de deliberación.
+
+Objetivo jugable
+Abrir accesos desde distintas alas, confrontar a los responsables y romper el control central.
+
+Parallax local
+Manifiesta: palacio; Oculta: vigilancia de los pueblos; Rota: alas colapsadas; Corrompida: poder desbordado.
+
+Enemigos y encuentros
+Guardia divina, emisarios y regentes; duelos principales por ala según presupuesto.
+
+Catálogo de jefes (P / O / M)
+P · Regente de los Pactos / barreras y juramentos rotos
+P · Señor del Trono / duelo en alas del palacio
+M · Capitán Divino / defensa de una puerta
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones: Forja,
+Mundo Quebrado, atajos a dominios divinos. Probar secretos: Balcones de la primera visión, archivos de pactos, cámara
+disidente.
+
+Gemini · instrucciones visuales
+Salones inmensos, estatuas, telas, luces ceremoniales ficticias; oro frío y mármol. Entregar tiles, capas separadas, variantes
+dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                              40
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                     PLAN 1.0
+
+
+
+ETAPA 35 · H03
+
+
+Mundo Quebrado
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+La caída del sistema revela el daño que podría provocar una venganza sin control.
+
+Mapa y recorrido
+Restos suspendidos de territorios visitados, vacíos y arquitectura invertida.
+
+Objetivo jugable
+Recombinar capacidades, atravesar fragmentos y asegurar rutas para impedir un colapso mayor.
+
+Parallax local
+Rota como base; Manifiesta y Oculta en fragmentos; Corrompida en focos.
+
+Enemigos y encuentros
+Ecos fracturados, versiones alteradas de guardianes; encuentro de ruptura.
+
+Catálogo de jefes (P / O / M)
+P · La Ruptura / geometría fragmentada y ataques cruzados
+O · Ángel de la Herida / Sangre de Ángel, prueba de hasta cinco planos
+M · Eco del Elegido / refleja un patrón aprendido
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Palacio, Raíz, Corazón del Worldblood. Probar secretos: Fragmentos de aldeas, memoria de la alianza, desafíos avanzados.
+
+Gemini · instrucciones visuales
+Islas fracturadas, ruinas suspendidas, grietas y partículas invertidas; contraste de blanco y negro. Entregar tiles, capas
+separadas, variantes dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                               41
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                                   PLAN 1.0
+
+
+
+ETAPA 36 · H04
+
+
+Corazón del Worldblood
+Submapa de campaña. Referencia: GDD v1.0, ficha del atlas y catálogo ampliado.
+
+
+Historia
+La venganza llega a su objetivo y el guerrero decide qué hacer con el poder.
+
+Mapa y recorrido
+Corrientes rojas, núcleo del pacto y arquitectura divina deshecha.
+
+Objetivo jugable
+Cruzar anillos del núcleo, romper defensas, derrotar al último responsable y resolver el destino del flujo.
+
+Parallax local
+Cuatro realidades fundamentales; quinta solo en desafío opcional si se aprueba.
+
+Enemigos y encuentros
+Custodios finales, ecos resonantes; encuentro final con fases legibles.
+
+Catálogo de jefes (P / O / M)
+P · Último Custodio / defensa final y apertura del núcleo
+O · Sombra del Trono / desafío de memoria tras descubrir sus condiciones
+
+ChatGPT · lógica y código
+Crear ficha ZoneData, salas, eventos, puzles y ataques del recorrido descrito con los sistemas comunes. Conexiones:
+Mundo Quebrado; salida a la alianza; desafío avanzado opcional. Probar secretos: Cámara de memoria, acceso a Sangre de
+Ángel, epílogo y retorno según final.
+
+Gemini · instrucciones visuales
+Anillos pulsantes, ríos de Worldblood y siluetas imposibles; carmesí y vacío oscuro. Entregar tiles, capas separadas,
+variantes dimensionales, sprites de enemigos y clips de los encuentros asignados.
+
+Cierre de etapa
+Ruta crítica, desvíos y portales comprobados; cada ataque legible y cada realidad con colisión válida. Guardar/cargar y
+registrar arte pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                            42
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                   PLAN 1.0
+
+
+
+ETAPA 37
+
+
+Alfa global
+Integrar campaña de principio a fin.
+
+
+Código
+Comprobar grafo, capacidades, rutas críticas, finales, reaparición y migración de guardado; completar
+eventos faltantes.
+
+Arte
+Revisar continuidad de paleta y escala; inventariar placeholders y clips faltantes.
+
+Aceptación
+Una partida completa desde nueva partida hasta cada final aprobado; ningún bloqueo conocido de ruta
+crítica.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                            43
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                     PLAN 1.0
+
+
+
+ETAPA 38
+
+
+Contenido y arte definitivo
+Completar contenido aprobado y pulir identidad.
+
+
+Código
+Cerrar puzles laterales, jefes secretos y minibosses pendientes; ajustar recompensas y exploración.
+
+Arte
+Revisar todos los tilesets, animaciones, fondos, VFX, interfaz, música y audio; reemplazar provisionales.
+
+Aceptación
+Inventario completo con estado y procedencia; cada encuentro aprobado tiene recursos y pruebas. No
+añadir relleno para alcanzar horas.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                              44
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                       PLAN 1.0
+
+
+
+ETAPA 39
+
+
+Beta y rendimiento
+Probar estabilidad, lectura y accesibilidad.
+
+
+Código
+Perfilar física, render, memoria y carga; revisar colisiones, controles, UI y guardado. Corregir regresiones.
+
+Arte
+Reducir ruido visual, flashes, partículas y capas costosas; verificar contraste por realidad y tamaño de
+pantalla.
+
+Aceptación
+Pruebas de partidas completas y rutas opcionales; registrar duración real y rendimiento en hardware
+objetivo; resolver defectos bloqueantes.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                  45
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                        PLAN 1.0
+
+
+
+ETAPA 40
+
+
+Versión candidata y publicación
+Preparar entrega reproducible.
+
+
+Código
+Exportar builds, comprobar instalación, controles, guardado y reinicio; etiquetar versión y respaldar.
+
+Arte
+Preparar capturas reales, tráiler y material de presentación; revisar créditos y licencias.
+
+Aceptación
+Build candidata probada, lista de problemas conocidos, documentación y aprobación del creador. Publicación
+solo tras esa aprobación.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                 46
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                     PLAN 1.0
+
+
+
+COORDINACIÓN IA
+
+
+Instrucciones permanentes
+El archivo GEMINI.md adjunto traduce estas reglas a instrucciones copiables para el repositorio.
+
+
+Fuentes de verdad
+GDD Maestro v1.0, Plan Maestro de Producción, GEMINI.md, contrato de sistemas y ficha de etapa. Si hay
+contradicción, informar y pedir decisión; no reescribir canon.
+
+Separación
+ChatGPT prepara arquitectura, código y pruebas. Gemini puede crear propuestas visuales o implementar
+tareas asignadas según capacidades disponibles. Ninguna IA ve automáticamente el trabajo de la otra:
+compartir commit, archivos y capturas.
+
+Antes de editar
+Leer árbol y versión del motor; indicar alcance y archivos; identificar dependencias. No borrar escenas,
+cambiar resolución, APIs, IDs, controles o mecánicas sin aprobación.
+
+Después de editar
+Entregar resumen, manifest de assets, archivos modificados, pruebas ejecutadas y pendientes, errores y
+pasos exactos de integración. No afirmar que se generó una animación válida solo por una imagen de
+referencia.
+
+Investigación
+Distinguir ficción de fuentes documentadas. No tratar pueblos indígenas como una cultura uniforme.
+Nombres y símbolos específicos requieren contexto y revisión; respetar derechos de uso.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                              47
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                        PLAN 1.0
+
+
+
+INTERCAMBIO
+
+
+Manifest y entrega por tarea
+Ejemplo propuesto; no es un archivo generado por Godot ni una API ya implementada.
+
+
+Identificación
+zone_id: A02; room_id: A02_R001; asset_id: a02_bg_terraces_far; type: background; reality: common; file:
+art/backgrounds/a02/terraces_far.png.
+
+Especificación visual
+width_px / height_px: según ficha aprobada; alpha: true; scale: 1; scroll_scale: 0.15; repeat: false; pivot:
+bottom_center; palette_ref: a02_palette; source/license: registrar.
+
+Animación
+clip: attack_01; frame_width / frame_height: según hoja; frame_count y fps: acordados; loop: false;
+frame_order: izquierda a derecha; impact_reference: evento visual, no autoridad de daño.
+
+Integración
+Indicar nodo destino, posición y anclaje; no cambiar colisiones a partir de la imagen. Entregar archivos
+separados y preview. Si Gemini solo devuelve concepto, marcar concept_only y solicitar producción real.
+
+Validación
+Comprobar dimensiones, transparencia, continuidad, importación, pivote y coincidencia con geometría;
+probar cada realidad y transición.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                                 48
+PARALLAX: WORLDBLOOD / PRODUCCIÓN                                                                      PLAN 1.0
+
+
+
+CONTROL DEL PROYECTO
+
+
+Registro de avance
+Las 40 etapas son paquetes de trabajo, no un calendario ni una garantía de duración.
+
+
+Ficha mínima
+ID, objetivo, dependencia, alcance, archivos, recursos requeridos, pruebas y criterio de salida. Estado:
+pendiente / en curso / bloqueado / jugable / aprobado.
+
+Duración
+Medir exploración, ruta crítica, reintentos y contenido opcional por separado en primeras partidas. No
+multiplicar automáticamente 32 territorios por una duración uniforme.
+
+Riesgos
+El catálogo de 62 encuentros y 32 submapas exige mucho arte, balance y pruebas. Validar productividad por
+sección representativa antes de comprometer fechas. Revisar alcance sin perder la visión.
+
+Pendientes
+Versión de Godot, nombres definitivos, investigación cultural, guion, número de salas, especificaciones de
+assets finales, otros yoes y quinta realidad. El plan no contiene código ejecutado ni assets finales.
+
+Próxima acción
+Crear repositorio y copiar GEMINI.md; abrir la etapa 01 con escena de laboratorio. Mantener el GDD v1.0
+junto a este documento como fuente del atlas.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / CREADOR ÚNICO                                                               49
+

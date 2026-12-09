@@ -1,0 +1,2717 @@
+DOCUMENTO MAESTRO DE DISEÑO / v0.9
+
+
+
+
+Parallax:
+Worldblood
+La guerra de los pueblos contra los dioses.
+
+
+Metroidvania 2D de fantasía oscura indígena americana. Historia,
+atlas de 32 territorios, realidades superpuestas, sistemas y
+producción individual asistida por IA.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN
+
+Creador único · Diciembre de 2026 · Diseño en evolución
+PARALLAX: WORLDBLOOD                                                               GDD MAESTRO / v1.0
+
+
+
+
+GUÍA DE LECTURA
+
+Cómo usar este documento
+La visión no se recorta para encajar en una duración arbitraria.
+
+Parte I · Visión y reglas
+Historia, personaje, alianza, cuatro realidades y atlas global.
+
+Parte II · Atlas detallado
+32 fichas: cada zona es un territorio con varias subáreas, recorridos, enemigos, escenas, desvíos y
+conexiones. Las fichas amplían el catálogo de la v0.8 y son propuestas, no mapas definitivos.
+
+Parte III · Sistemas y producción
+Progresión, combate, arte, cultura, arquitectura Godot, validación y trabajo por paquetes. El prototipo
+sigue siendo una prueba de tres salas, no una medida del alcance del juego.
+
+Decisiones confirmadas
+Autoría individual; guerrero elegido por los pueblos; traición divina; mundo americano de ficción;
+cambio entre realidades manifiesta, oculta, rota y corrompida; territorios variados conectados por
+rutas y transiciones.
+
+Decisiones abiertas
+Nombres propios, guion definitivo, jefes, duración, número de salas, investigación cultural por
+territorio y quinta realidad. No hay evidencia de implementación ni de partidas medidas en este
+documento.
+
+
+
+
+Parte IV ∙ Atlas ampliado v1.0 (páginas 59–70)
+Jerarquía de macrorregiones, submapas, áreas internas y salas; catálogo de jefes, minibosses y
+encuentros secretos; exploración y paquetes de producción. Esta ampliación sustituye el presupuesto
+anterior de encuentros.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                  02
+PARALLAX: WORLDBLOOD                                                               GDD MAESTRO / v1.0
+
+
+
+
+01 / VISIÓN
+
+Una aventura de escala continental La
+meta anterior de 15–20 horas deja de
+ser un límite. La amplitud del mundo
+debe surgir de la exploración, la
+historia y el combate.
+Premisa Los pueblos indígenas de una América fantástica eligen a un guerrero criado entre la
+miseria, el abandono y las consecuencias de los tributos. Su capacidad de observar la realidad
+oculta revela a los dioses burlándose de quienes sufren. La guerra empieza cuando la fe se
+convierte en certeza de la traición.
+
+Pilares
+Exploración con identidad local; realidades superpuestas que transforman el mismo lugar; duelos de
+precisión; guerra colectiva y memoria de los pueblos; escenarios vastos que cambian de clima,
+arquitectura y escala.
+
+Alcance de trabajo
+Se propone un catálogo de 32 zonas en ocho grandes arcos territoriales, con lugares adicionales
+opcionales. No es un castillo continuo: hay mapas regionales, rutas terrestres, marítimas, umbrales
+rituales ficticios y viajes hacia dominios divinos.
+
+Meta de duración
+Duración abierta. Se estima desde las rutas reales de las zonas, su exploración y sus encuentros. No
+hay tope de 20, 30 ni 45 horas; tampoco se garantiza una duración sin partidas de prueba.
+
+Criterio de producción
+La ambición de la campaña no modifica el orden de arranque: validar el cambio de realidad, construir
+una sección representativa y producir los territorios por arcos narrativos.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                   03
+PARALLAX: WORLDBLOOD                                                              GDD MAESTRO / v1.0
+
+
+
+
+02 / HISTORIA
+
+El elegido de los pueblos El
+protagonista no es elegido por una
+profecía divina. Es elegido por los
+pueblos, precisamente porque los
+dioses les fallaron.
+Antes de la guerra Durante generaciones, pueblos distintos entregaron cosechas, trabajo y
+vidas en pactos ficticios con los poderes celestiales. Las promesas de protección no llegaron
+cuando la enfermedad, las hambrunas y las inundaciones arrasaron sus hogares.
+
+La infancia
+El guerrero crece entre desplazamientos, aldeas destruidas, pérdidas y hambre. Es acogido y formado
+por personas de varios pueblos. Aprende a sobrevivir, escuchar, defender y recordar. La elección
+colectiva reconoce lo que ha vivido y su capacidad de representar una causa compartida.
+
+La primera visión
+En unas ruinas sagradas, mientras los sobrevivientes piden ayuda, el guerrero escucha risas que nadie
+más oye. La piedra se abre ante sus ojos: en la realidad oculta los dioses observan la desgracia y
+disfrutan del tributo. La versión visible del templo y su reflejo se superponen.
+
+El nacimiento del Parallax
+Primero puede ver; después aprende a atravesar. El jugador experimenta la revelación directamente:
+ve una plataforma imposible, cambia y llega al otro lado. La primera victoria demuestra que lo divino
+también puede ser alcanzado.
+
+Motor emocional
+La venganza es el punto de partida. La unión de los pueblos existe desde el inicio como decisión
+colectiva; durante la campaña se restablecen sus rutas y su capacidad de actuar, no se vuelve a fundar
+la alianza.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                04
+PARALLAX: WORLDBLOOD                                                                   GDD MAESTRO / v1.0
+
+
+
+
+03 / ESTRUCTURA NARRATIVA
+
+De la herida al cielo Ocho arcos de
+campaña. Los actos son una estructura
+flexible: algunas zonas se visitan en
+distinto orden.
+I · El elegido Tierras devastadas y ruinas. Se presencia la burla divina y se descubre la
+habilidad. Los pueblos entregan al guerrero una misión, no una obligación de obedecer
+ciegamente.
+
+II · Los territorios vivos
+Selvas, montañas, lagos, islas y aldeas escondidas. Se restablece la comunicación de la alianza y se
+descubre que el tributo no desaparece: circula hacia los dominios divinos.
+
+III · Lo que no debía verse
+Desiertos, ruinas antiguas, regiones heladas y el inframundo. Las realidades rotas revelan las
+consecuencias del pacto; la corrupción muestra el precio del poder acumulado.
+
+IV · La guerra contra los dioses
+Cielo, luna, Sol y palacios de la divinidad. El guerrero corta las fuentes de poder y llega al trono. Los
+pueblos sostienen la ofensiva desde sus propios territorios.
+
+Conflicto final
+La victoria abre una pregunta: destruir el sistema, apropiarse de él o devolver el control de la vida a
+quienes la sostienen. Tres finales posibles, todavía no aprobados. No todos los seres sagrados tienen
+que ser antagonistas.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                        05
+PARALLAX: WORLDBLOOD                                                            GDD MAESTRO / v1.0
+
+
+
+
+04 / REPARTO
+
+Una causa, muchas voces Los nombres
+de personajes y las historias personales
+siguen abiertos. Los roles siguientes
+son propuestas de ficción.
+El guerrero Representante elegido de la alianza. La facultad del Parallax no depende de un
+favor de los dioses. Su origen exacto, nombre y familia se definirán al escribir el guion.
+
+El consejo de los pueblos
+Representantes con distintos intereses, maneras de entender la guerra y vínculos con la tierra. No
+constituye un pueblo homogéneo. Funciona como apoyo narrativo y como punto de actualización de
+rutas.
+
+La guardiana de la memoria
+Conserva testimonios de quienes desaparecieron. Ayuda a distinguir recuerdos, imágenes
+corrompidas y hechos de la ficción.
+
+Los viajeros de la alianza
+Cartógrafos, navegantes, guías y comunidades de refugio dan vida al mapa. Sus tareas se resuelven
+con acciones de exploración y no requieren un sistema de gestión de ejércitos.
+
+Los poderes divinos
+Cada antagonista tiene un dominio, una forma de obtener poder y una relación con otros dioses. Hay
+guardianes, desertores y seres que se niegan a participar. Los nombres de deidades reales no se
+asignan automáticamente a villanos.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                06
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+05 / MECÁNICA CENTRAL
+
+Parallax: ver, romper, atravesar Los
+territorios físicos no son los planos.
+Una selva, una ciudad o el propio Sol
+pueden poseer realidades simultáneas.
+Realidad manifiesta El lugar visible para sus habitantes. Incluye ruinas, caminos, vida cotidiana
+y los efectos materiales del abandono. Es la referencia espacial del jugador.
+
+Realidad oculta
+El mismo espacio bajo la mirada divina: estructuras y rutas invisibles, guardianes y pruebas de la
+traición. La habilidad permite observar y luego entrar en ella.
+
+Realidad rota
+Versión fracturada del lugar. Fragmentos, arquitectura suspendida, vacíos y trayectorias alteradas. El
+cambio conserva coordenadas e impulso salvo una corrección de colisión mínima.
+
+Realidad corrompida
+Versión deformada por el Worldblood acumulado. Organismos, raíces, templos y criaturas alterados;
+amenazas resonantes y rutas de riesgo. No es solo un filtro de color ni un elemento natural.
+
+Quinta realidad (opcional)
+Una versión profunda o primordial podría reservarse para Sangre de Ángel. No se considera canon
+hasta definir su función y comprobar que aporta decisiones diferentes.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                 07
+PARALLAX: WORLDBLOOD                                                              GDD MAESTRO / v1.0
+
+
+
+
+06 / REGLAS DE REALIDAD
+
+Un lugar, cuatro lecturas No es
+obligatorio producir cuatro mapas
+completos de cada zona. Cada sección
+tiene la combinación de realidades que
+su historia y su diseño necesitan.
+Descubrimiento progresivo Comenzar con manifiesta y oculta; introducir rota y corrompida
+en arcos posteriores. Algunas salas tendrán una sola realidad, otras dos, tres o cuatro. Un
+dominio divino también puede estar roto o corrompido.
+
+Cambio y observación
+Mantener un botón de cambio rápido para pares. Una vista breve de ecos o una lectura de umbral
+informa sobre destinos. Si hay más de dos destinos, probar selección directa que no obligue a pasar
+por realidades intermedias.
+
+Geometría con propósito
+Una plataforma, puerta o puente existe de forma diferente según el estado. La diferencia debe
+modificar una decisión de ruta, de combate o de historia. Mantener hitos espaciales reconocibles.
+
+Amenazas simultáneas
+Los planos de la sala activa conservan sus relojes y estados. Los ataques locales dependen del plano
+ocupado; los resonantes pueden alcanzar otros planos. Si se usa la idea de otros yoes vulnerables,
+cada daño debe tener una regla y un aviso explícitos; no duplicar golpes.
+
+Persistencia
+Vida, inventario, objetivos y estado de jefes se comparten cuando corresponda. La destrucción de un
+objeto o la muerte de un enemigo se guarda mediante su identificador; su réplica no tiene que ser
+independiente sin motivo narrativo.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                   08
+PARALLAX: WORLDBLOOD                                                               GDD MAESTRO / v1.0
+
+
+
+
+07 / ATLAS
+
+Una red de mapas, no un castillo Cada
+bloque es una unidad de producción y
+una región de navegación con su
+propio mapa. El orden dentro de varios
+bloques puede ser flexible.
+A · Tierras del elegido → B · Selvas y aguas Ruta inicial. Los caminos se abren desde el
+consejo; ríos y pasos de montaña habilitan accesos a otros arcos.
+
+C · Cordilleras → D · Costas e islas
+Pasos, embarcaderos y navegación resumida. Los archipiélagos pueden ser mapas separados, sin
+simular físicamente todo el océano.
+
+E · Desiertos y extremos → F · Mundo de los muertos
+Caravanas, cuevas, pasos helados y umbrales ficticios. Los retornos pueden llevar a santuarios de
+regiones anteriores.
+
+G · Firmamento → H · Dominios finales
+Ascensos, portales y rutas divinas. Desde varios territorios se puede acceder a puntos del cielo tras
+desbloquear condiciones narrativas.
+
+Interconexión intencional
+Rutas locales continuas; conexiones regionales por transición; puntos de viaje rápido descubiertos;
+atajos entre territorios concretos; portales entre dominios. El mapa global muestra conexiones y
+requisitos, no pretende representar distancias reales.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                    09
+PARALLAX: WORLDBLOOD                                                            GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · RED DE NAVEGACIÓN
+
+Ocho bloques, múltiples caminos
+Diagrama funcional propuesto. Las conexiones no representan distancias geográficas.
+
+
+
+      A · Tierras del elegido                            B · Selvas y aguas
+
+
+
+
+      C · Cordilleras                                    D · Costas e islas
+
+
+
+
+      E · Desiertos y extremos                           F · Inframundo
+
+
+
+
+      G · Firmamento                                     H · Dominios divinos
+
+
+
+
+Los accesos se descubren por caminos, navegación, umbrales y capacidades. El consejo conecta
+destinos visitados; los retornos no obligan a atravesar todo el continente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                            10
+PARALLAX: WORLDBLOOD                                                                 GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE A / ZONA 01
+
+Aldea de Ceniza
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Casas destruidas, refugio bajo tierra, huertos secos y camino de los exiliados.
+
+Capítulo de historia
+Infancia en escenas jugables breves; el consejo elige al guerrero tras verlo defender a los
+sobrevivientes.
+
+Ruta crítica y objetivos jugables
+Recorrer el asentamiento, recuperar suministros, defender el refugio y asistir al consejo.
+
+Parallax local
+Manifiesta: ruinas y refugios; Oculta: primeras señales del tributo, visibles pero aún inaccesibles.
+
+Ecosistema y encuentros
+Bestias hambrientas, saqueadores ficticios; enfrentamiento con un rastreador del pacto.
+
+Desvíos, secretos y retorno
+Patio de la infancia, pozo abandonado y memorial que cambia al regresar.
+
+Conexiones regionales
+Umbral de las Terrazas; retorno desde Aldea de los Caminos Secretos.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                   11
+PARALLAX: WORLDBLOOD                                                                 GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE A / ZONA 02
+
+Umbral de las Terrazas
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Terrazas agrícolas, canales, templo y cámaras de tributo.
+
+Capítulo de historia
+El guerrero oye a los dioses reír y descubre que sus promesas eran una mentira.
+
+Ruta crítica y objetivos jugables
+Cruzar el cauce, alcanzar el santuario, aprender visión y tránsito, abrir la cámara y vencer al custodio.
+
+Parallax local
+Manifiesta: canal seco; Oculta: plataforma y conductos divinos. Rota y Corrompida se reservan para
+retornos.
+
+Ecosistema y encuentros
+Guardianes pétreos; Custodio del Tributo: corte, ola y descarga resonante.
+
+Desvíos, secretos y retorno
+Terraza superior, cámara cerrada por un sello y restos de ofrendas.
+
+Conexiones regionales
+Aldea de Ceniza, Valle de las Flores, Aldea de los Caminos Secretos.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                    12
+PARALLAX: WORLDBLOOD                                                                  GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE A / ZONA 03
+
+Valle de las Flores
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Colinas florales, campos de polen, cuevas y jardines abandonados.
+
+Capítulo de historia
+Una comunidad conserva semillas pese a la enfermedad del suelo.
+
+Ruta crítica y objetivos jugables
+Buscar el origen del deterioro, cruzar jardines verticales y recuperar el acceso al refugio.
+
+Parallax local
+Manifiesta: flores y pasos naturales; Oculta: conductos; Corrompida: raíces hostiles al retorno.
+
+Ecosistema y encuentros
+Insectos, plantas de emboscada, polinizador acorazado opcional.
+
+Desvíos, secretos y retorno
+Semillero secreto; gruta con memoria de los primeros tributos.
+
+Conexiones regionales
+Umbral, Aldea de los Caminos Secretos; atajo tardío a Raíz del Mundo.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                  13
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE A / ZONA 04
+
+Aldea de los Caminos Secretos
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Cascadas, barrancos, talleres, consejo y viviendas ocultas.
+
+Capítulo de historia
+La alianza ya existe; aquí se restablece su comunicación y se discute el rumbo de la guerra.
+
+Ruta crítica y objetivos jugables
+Llegar por caminos vigilados, desbloquear el mapa regional, hablar con guías y elegir la siguiente
+expedición.
+
+Parallax local
+Manifiesta: refugio protegido; Oculta: marcas de vigilancia divina en accesos exteriores.
+
+Ecosistema y encuentros
+Rastreadores del pacto fuera del poblado; interior sin combate.
+
+Desvíos, secretos y retorno
+Taller, archivo de testimonios, miradores, encargos y viajeros que cambian por acto.
+
+Conexiones regionales
+Selva de las Copas, Páramos del Viento; viaje a nodos descubiertos.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                 14
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE B / ZONA 05
+
+Selva de las Copas
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Dosel, troncos colosales, lianas, ruinas cubiertas y fondo de barranco.
+
+Capítulo de historia
+Los pueblos de la selva muestran cómo desaparecen las aguas de sus nacimientos.
+
+Ruta crítica y objetivos jugables
+Ascender desde el sotobosque, abrir pasarelas, perseguir al emisario y llegar a la cabecera del río.
+
+Parallax local
+Manifiesta: árboles y lianas; Oculta: pasarelas divinas; Rota: ramas suspendidas tras desbloqueo.
+
+Ecosistema y encuentros
+Felinos espectrales, aves de emboscada y guardián aéreo de persecución.
+
+Desvíos, secretos y retorno
+Nidos altos, templo oculto, rutas alternativas entre copas y suelo.
+
+Conexiones regionales
+Aldea secreta, Río de los Espejos, Pantano del Silencio.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                   15
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE B / ZONA 06
+
+Río de los Espejos
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Rápidos, playas, cascadas, cuevas laterales y esclusas.
+
+Capítulo de historia
+Se demuestra que el agua se desvía hacia el cielo deliberadamente.
+
+Ruta crítica y objetivos jugables
+Seguir el cauce, cruzar corrientes, accionar compuertas y liberar un embarcadero.
+
+Parallax local
+Manifiesta: rápidos; Oculta: canales invertidos; Rota: tramos de puente flotante.
+
+Ecosistema y encuentros
+Peces de corriente, serpientes y centinelas de compuerta.
+
+Desvíos, secretos y retorno
+Detrás de cascadas, islote de testimonios, atajo fluvial.
+
+Conexiones regionales
+Selva, Lago de las Voces, Costa de las Mareas; retorno al Palacio de las Lluvias.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                16
+PARALLAX: WORLDBLOOD                                                                 GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE B / ZONA 07
+
+Lago de las Voces
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Orillas, islas, cavernas bajo el lago y poblado sumergido.
+
+Capítulo de historia
+Las voces de pueblos inundados contradicen las promesas divinas.
+
+Ruta crítica y objetivos jugables
+Explorar orillas, alcanzar islas por cambios de estado, recuperar tres testimonios y abrir el paso
+profundo.
+
+Parallax local
+Manifiesta: lago; Oculta: corredores secos; Rota: orillas discontinuas.
+
+Ecosistema y encuentros
+Centinelas anfibios, espíritus del cauce, criatura lacustre opcional.
+
+Desvíos, secretos y retorno
+Casas sumergidas, reliquia de navegación, isla escondida.
+
+Conexiones regionales
+Río, Pantano; acceso tardío a Puerta de los Ancestros.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                 17
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE B / ZONA 08
+
+Pantano del Silencio
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Humedal, lodo, niebla, raíces y ruinas hundidas.
+
+Capítulo de historia
+La corrupción deja de ser una anomalía lejana y amenaza refugios vivos.
+
+Ruta crítica y objetivos jugables
+Encontrar suelo firme, rastrear señales, descubrir un foco de corrupción y abrir ruta de evacuación.
+
+Parallax local
+Manifiesta: lodo; Oculta: apoyos invisibles; Corrompida: raíces móviles y suelos falsos.
+
+Ecosistema y encuentros
+Insectos, cazadores ocultos, criaturas enraizadas; foco viviente opcional.
+
+Desvíos, secretos y retorno
+Refugios aislados, corredor seco secreto, memoria de una familia.
+
+Conexiones regionales
+Selva, Lago, Cavernas de los Minerales; retorno tras purgar el foco.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                   18
+PARALLAX: WORLDBLOOD                                                               GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE C / ZONA 09
+
+Páramos del Viento
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Laderas, frailejones, nacimientos de agua y desfiladeros.
+
+Capítulo de historia
+Los guías de altura explican el costo de las tormentas retenidas.
+
+Ruta crítica y objetivos jugables
+Ascender con ráfagas anunciadas, abrir refugios y descubrir un puente roto.
+
+Parallax local
+Manifiesta: laderas; Oculta: corrientes ascendentes; Rota: fragmentos de puente.
+
+Ecosistema y encuentros
+Aves de ráfaga, guardianes de altura y bestias de embestida.
+
+Desvíos, secretos y retorno
+Mirador, laguna alta, ruta de ascenso opcional.
+
+Conexiones regionales
+Aldea secreta, Montañas del Trueno, Ciudad de las Escalinatas.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                               19
+PARALLAX: WORLDBLOOD                                                                 GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE C / ZONA 10
+
+Montañas del Trueno
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Crestas, cavernas de tormenta, riscos y torres de conducción.
+
+Capítulo de historia
+Un custodio convierte las tormentas en instrumentos de dominio.
+
+Ruta crítica y objetivos jugables
+Escalar por rutas alternativas, desactivar torres y enfrentar al custodio en una cresta.
+
+Parallax local
+Manifiesta: roca; Oculta: conductores; Rota: escalones suspendidos.
+
+Ecosistema y encuentros
+Bestias de roca, emisarios eléctricos; Custodio del Trueno con rayos locales y resonantes.
+
+Desvíos, secretos y retorno
+Cueva protegida, ascenso secreto, acceso alto al cielo.
+
+Conexiones regionales
+Páramos, Ciudad, Escaleras del Cielo tras desbloqueo.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                 20
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE C / ZONA 11
+
+Ciudad de las Escalinatas
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Barrios, plazas, andenes, edificios y depósitos de tributo.
+
+Capítulo de historia
+Los registros revelan la magnitud de las vidas entregadas.
+
+Ruta crítica y objetivos jugables
+Cruzar barrios, abrir puertas desde ambas realidades, recuperar registros y liberar una plaza.
+
+Parallax local
+Manifiesta: ciudad ocupada; Oculta: archivos y corredores; Corrompida: depósitos deformados.
+
+Ecosistema y encuentros
+Estatuas móviles, centinelas, recaudador acorazado.
+
+Desvíos, secretos y retorno
+Barrio oculto, archivos secundarios, mercado recuperado.
+
+Conexiones regionales
+Montañas, Cavernas, Páramos; enlace al consejo.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                21
+PARALLAX: WORLDBLOOD                                                              GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE C / ZONA 12
+
+Cavernas de los Minerales
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Túneles, cristales, pozos verticales, lagunas y salas de extracción.
+
+Capítulo de historia
+El Worldblood no es mineral natural: atraviesa la roca desde otra realidad.
+
+Ruta crítica y objetivos jugables
+Descender, leer pulsos de resonancia, abrir un elevador y seguir un conducto.
+
+Parallax local
+Manifiesta: túneles; Oculta: redes de extracción; Rota: cristales suspendidos; Corrompida: vetas
+activas.
+
+Ecosistema y encuentros
+Excavadores, constructos y resonadores; guardián de la veta opcional.
+
+Desvíos, secretos y retorno
+Geoda, pozo lateral, mina clausurada.
+
+Conexiones regionales
+Ciudad, Desierto, Puerta de los Ancestros, Pantano.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                               22
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE D / ZONA 13
+
+Costa de las Mareas
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Acantilados, playas, cuevas, puerto y canales.
+
+Capítulo de historia
+El guerrero devuelve a la alianza una vía marítima.
+
+Ruta crítica y objetivos jugables
+Cruzar mareas mediante cambios, abrir el puerto y localizar cartas de navegación.
+
+Parallax local
+Manifiesta: mareas; Oculta: muelles y rutas sumergidas; Rota: acantilados quebrados.
+
+Ecosistema y encuentros
+Crustáceos acorazados, guardianes de sal, aves costeras.
+
+Desvíos, secretos y retorno
+Cueva de marea, puerto menor, mirador con carta náutica.
+
+Conexiones regionales
+Río, Archipiélago, Arrecife; viaje a puertos conocidos.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                23
+PARALLAX: WORLDBLOOD                                                                 GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE D / ZONA 14
+
+Archipiélago de los Náufragos
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Islas de tamaños distintos, aldeas, faros ficticios y ruinas.
+
+Capítulo de historia
+Los pueblos isleños reclaman voz propia en la ofensiva.
+
+Ruta crítica y objetivos jugables
+Navegar entre destinos descubiertos, reparar señales de paso y proteger una aldea.
+
+Parallax local
+Manifiesta: islas; Oculta: rutas divinas sobre el mar; Rota: puentes discontinuos.
+
+Ecosistema y encuentros
+Aves, criaturas de arrecife y custodios de faro.
+
+Desvíos, secretos y retorno
+Isla no marcada, refugio de navegantes, ruina opcional.
+
+Conexiones regionales
+Costa, Arrecife, Bosques del Sur por navegación.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                 24
+PARALLAX: WORLDBLOOD                                                             GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE D / ZONA 15
+
+Arrecife de los Susurros
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Corales, túneles inundados, cuevas de aire y restos de embarcaciones.
+
+Capítulo de historia
+Se descubre una red de tributo que atraviesa el océano.
+
+Ruta crítica y objetivos jugables
+Descender por corredores alternos, localizar cámaras de aire y seguir el conducto profundo.
+
+Parallax local
+Manifiesta: agua; Oculta: pasajes secos; Corrompida: coral agresivo.
+
+Ecosistema y encuentros
+Depredadores, espectros y criaturas de coral.
+
+Desvíos, secretos y retorno
+Caverna luminosa, restos con testimonios, paso corto de regreso.
+
+Conexiones regionales
+Costa, Archipiélago, Abismo de la Marea Negra.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                               25
+PARALLAX: WORLDBLOOD                                                              GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE D / ZONA 16
+
+Abismo de la Marea Negra
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Fosas, columnas bioluminiscentes y corrientes oscuras.
+
+Capítulo de historia
+La alianza corta una fuente de poder del firmamento.
+
+Ruta crítica y objetivos jugables
+Descender con refugios, romper anclajes del conducto y derrotar al guardián abisal.
+
+Parallax local
+Manifiesta: roca abisal; Oculta: tuberías divinas; Corrompida: corrientes de daño anunciado.
+
+Ecosistema y encuentros
+Criaturas abisales, guardianes pesados; Guardián de las Aguas.
+
+Desvíos, secretos y retorno
+Fosa lateral, cámara de presión, memoria de la primera extracción.
+
+Conexiones regionales
+Arrecife; enlace tardío a Palacio de las Lluvias y Raíz del Mundo.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                               26
+PARALLAX: WORLDBLOOD                                                             GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE E / ZONA 17
+
+Desierto de los Huesos
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Dunas, salares, cañones, ruinas y caravanas.
+
+Capítulo de historia
+Se revela una ruta histórica ficticia de transporte del tributo.
+
+Ruta crítica y objetivos jugables
+Atravesar cañones, encontrar refugios, seguir caravanas y abrir un paso enterrado.
+
+Parallax local
+Manifiesta: arena; Oculta: caminos enterrados; Rota: puentes de sal; Corrompida: remolinos
+señalados.
+
+Ecosistema y encuentros
+Excavadores, espectros de arena y constructos.
+
+Desvíos, secretos y retorno
+Ruina bajo duna, campamento perdido, desafío de viento.
+
+Conexiones regionales
+Cavernas, Oasis, Puerta de los Ancestros.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                               27
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE E / ZONA 18
+
+Oasis de la Luna
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Manantiales, jardines nocturnos, observatorio ficticio y ruinas.
+
+Capítulo de historia
+Los habitantes custodian pruebas de que los dioses pueden ser contradichos.
+
+Ruta crítica y objetivos jugables
+Leer reflejos, alinear accesos por realidad y recuperar una carta del cielo.
+
+Parallax local
+Manifiesta: oasis; Oculta: reflejos de puertas; Rota: fragmentos de observatorio.
+
+Ecosistema y encuentros
+Cazadores de sombra y custodios nocturnos.
+
+Desvíos, secretos y retorno
+Jardín cerrado, historia del observador, senda lunar.
+
+Conexiones regionales
+Desierto, Reino de la Luna tras ascenso, refugios regionales.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                28
+PARALLAX: WORLDBLOOD                                                              GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE E / ZONA 19
+
+Bosques del Sur
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Bosque templado, cascadas frías, troncos y aldeas dispersas.
+
+Capítulo de historia
+Una parte de la alianza defiende sus hogares sin abandonar su identidad.
+
+Ruta crítica y objetivos jugables
+Abrir caminos de refugio, cruzar árboles caídos y recuperar una ruta marítima.
+
+Parallax local
+Manifiesta: bosque; Oculta: marcas de vigilancia; Rota: raíces y troncos suspendidos.
+
+Ecosistema y encuentros
+Criaturas de musgo, guardianes y rastreadores.
+
+Desvíos, secretos y retorno
+Aldea oculta, gruta de memoria, mirador de lluvia.
+
+Conexiones regionales
+Archipiélago, Confines del Hielo, costa por barco.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                               29
+PARALLAX: WORLDBLOOD                                                             GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE E / ZONA 20
+
+Confines del Hielo
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Glaciares, cavernas azules, ventisqueros y crestas.
+
+Capítulo de historia
+Los pueblos de los extremos muestran el alcance continental de la traición.
+
+Ruta crítica y objetivos jugables
+Cruzar puentes frágiles, activar refugios y alcanzar una abertura nocturna.
+
+Parallax local
+Manifiesta: hielo; Oculta: pasajes protegidos; Rota: placas separadas.
+
+Ecosistema y encuentros
+Bestias de escarcha, custodios de nieve; guardián del ventisquero opcional.
+
+Desvíos, secretos y retorno
+Caverna helada, sendero de aurora, mirador de estrellas.
+
+Conexiones regionales
+Bosques del Sur, Jardín de las Estrellas mediante umbral tardío.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                               30
+PARALLAX: WORLDBLOOD                                                               GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE F / ZONA 21
+
+Puerta de los Ancestros
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Cavernas, umbrales, patios de memoria y espacios de tránsito ficticios.
+
+Capítulo de historia
+Los muertos conservan su voz; no todos los seres sagrados sirven al pacto.
+
+Ruta crítica y objetivos jugables
+Encontrar el tránsito, distinguir voces de amenazas y abrir la entrada inferior.
+
+Parallax local
+Manifiesta: cavernas; Oculta: puertas de tránsito; Rota: pasos entre cámaras.
+
+Ecosistema y encuentros
+Custodios del tránsito y ecos; guardián de entrada negociable o combatible según guion.
+
+Desvíos, secretos y retorno
+Memorias opcionales, cámara de despedida, salida de emergencia.
+
+Conexiones regionales
+Lago, Cavernas, Desierto, Río de los Muertos.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                               31
+PARALLAX: WORLDBLOOD                                                             GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE F / ZONA 22
+
+Río de los Muertos
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Cauce oscuro, embarcaderos, orillas partidas y cavernas.
+
+Capítulo de historia
+El guerrero recupera nombres que el sistema trataba como cifras.
+
+Ruta crítica y objetivos jugables
+Cruzar orillas por cambios precisos, seguir una embarcación y recuperar testimonios.
+
+Parallax local
+Manifiesta: cauce; Oculta: trayectorias de almas; Rota: apoyos partidos.
+
+Ecosistema y encuentros
+Guardianes de paso, ecos hostiles, barquero antagonista ficticio.
+
+Desvíos, secretos y retorno
+Embarcadero perdido, memoria personal del guerrero (por definir).
+
+Conexiones regionales
+Puerta, Ciudad de las Almas; retorno por santuarios.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                               32
+PARALLAX: WORLDBLOOD                                                              GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE F / ZONA 23
+
+Ciudad de las Almas
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Plazas imposibles, barrios de memoria y recintos de confinamiento.
+
+Capítulo de historia
+Las víctimas revelan cómo se extrae su fuerza para los dioses.
+
+Ruta crítica y objetivos jugables
+Abrir barrios, liberar rutas de tránsito y derribar al recaudador.
+
+Parallax local
+Manifiesta: ciudad de almas; Oculta: archivos del pacto; Corrompida: celdas orgánicas.
+
+Ecosistema y encuentros
+Recolectores, carceleros y ecos; Recaudador de Almas.
+
+Desvíos, secretos y retorno
+Testimonios, memoria de los pueblos, cámara de nombres.
+
+Conexiones regionales
+Río de los Muertos, Raíz del Mundo, retornos a santuarios.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                               33
+PARALLAX: WORLDBLOOD                                                             GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE F / ZONA 24
+
+Raíz del Mundo
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Cavernas orgánicas, raíces gigantes y corrientes rojas.
+
+Capítulo de historia
+El flujo enlaza todos los dominios; el poder divino depende de él.
+
+Ruta crítica y objetivos jugables
+Descender por ramas, cortar anclajes y vencer al custodio del flujo.
+
+Parallax local
+Manifiesta: raíces; Oculta: conductos; Rota: puentes partidos; Corrompida: pulso resonante.
+
+Ecosistema y encuentros
+Raíces vivientes, guardianes, Custodio del Flujo.
+
+Desvíos, secretos y retorno
+Cámara de origen, rutas a focos anteriores, desafíos de retorno.
+
+Conexiones regionales
+Ciudad de las Almas, Valle, Abismo, Escaleras del Cielo.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                               34
+PARALLAX: WORLDBLOOD                                                             GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE G / ZONA 25
+
+Escaleras del Cielo
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Islas flotantes, nubes, columnas y rutas ascendentes.
+
+Capítulo de historia
+Por primera vez la alianza alcanza el territorio de los dioses.
+
+Ruta crítica y objetivos jugables
+Ascender por plataformas, abrir estaciones y establecer un punto de llegada seguro.
+
+Parallax local
+Manifiesta: islas; Oculta: apoyos; Rota: columnas suspendidas.
+
+Ecosistema y encuentros
+Aves divinas, centinelas alados y guardianes de ascenso.
+
+Desvíos, secretos y retorno
+Isla lateral, santuario de retorno, pasaje hacia estrellas.
+
+Conexiones regionales
+Montañas, Raíz, Palacio de las Lluvias, Jardín de las Estrellas.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                               35
+PARALLAX: WORLDBLOOD                                                                  GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE G / ZONA 26
+
+Palacio de las Lluvias
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Canales suspendidos, depósitos, torres y salones de tormenta.
+
+Capítulo de historia
+Las reservas llenas demuestran que la sequía fue una elección divina.
+
+Ruta crítica y objetivos jugables
+Recorrer depósitos, liberar cauces, vencer al poder de la lluvia y reabrir el suministro.
+
+Parallax local
+Manifiesta: palacio; Oculta: controles; Rota: depósitos partidos; Corrompida: agua roja.
+
+Ecosistema y encuentros
+Guardianes de nube, relámpagos; deidad ficticia de la lluvia con ataques entre planos.
+
+Desvíos, secretos y retorno
+Cámara de reservas, balcón hacia los pueblos, ruta de regreso al río.
+
+Conexiones regionales
+Escaleras, Río, Abismo, Reino de la Luna.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                  36
+PARALLAX: WORLDBLOOD                                                              GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE G / ZONA 27
+
+Reino de la Luna
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Cráteres, jardines nocturnos, templos de sombra y espejos.
+
+Capítulo de historia
+Se descubre que incluso entre los dioses hay desacuerdos sobre el pacto.
+
+Ruta crítica y objetivos jugables
+Atravesar reflejos, recuperar pruebas y enfrentar o escuchar a su figura regente según guion.
+
+Parallax local
+Manifiesta: luz lunar; Oculta: reflejos; Rota: fases discontinuas.
+
+Ecosistema y encuentros
+Reflejos hostiles, custodios lunares, regente lunar propuesto.
+
+Desvíos, secretos y retorno
+Jardín eclipsado, archivo de disidencia, observatorio.
+
+Conexiones regionales
+Oasis, Palacio de las Lluvias, Jardín, Forja del Sol.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                               37
+PARALLAX: WORLDBLOOD                                                             GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE G / ZONA 28
+
+Jardín de las Estrellas
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Puentes luminosos, vacío, observatorios y constelaciones ficticias.
+
+Capítulo de historia
+Las estrellas guardan rutas entre dominios y rastros de antiguas rupturas.
+
+Ruta crítica y objetivos jugables
+Orientarse por hitos, abrir rutas distantes y encontrar el acceso solar.
+
+Parallax local
+Manifiesta: puentes; Oculta: trayectorias; Rota: fragmentos; Corrompida: luz deformada.
+
+Ecosistema y encuentros
+Seres de luz fragmentada y guardianes de vacío.
+
+Desvíos, secretos y retorno
+Constelación oculta, desafío de salto, enlace a extremos.
+
+Conexiones regionales
+Escaleras, Luna, Confines del Hielo, Forja.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                               38
+PARALLAX: WORLDBLOOD                                                                    GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE H / ZONA 29
+
+Forja del Sol
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Hornos monumentales, templos solares, conductos y patios incandescentes.
+
+Capítulo de historia
+El guerrero encuentra la conversión de vidas en poder divino.
+
+Ruta crítica y objetivos jugables
+Interrumpir hornos, cruzar calor anunciado, liberar el flujo y vencer al poder solar.
+
+Parallax local
+Manifiesta: forja; Oculta: fuente del combustible; Rota: hornos abiertos; Corrompida: fuego rojo.
+
+Ecosistema y encuentros
+Constructos incandescentes, custodios solares; deidad solar ficticia.
+
+Desvíos, secretos y retorno
+Archivo de combustible, cámara sellada, ruta de escape.
+
+Conexiones regionales
+Luna, Jardín, Palacio de los Dioses.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                    39
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE H / ZONA 30
+
+Palacio de los Dioses
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Salones, patios, balcones y cámaras de deliberación.
+
+Capítulo de historia
+El guerrero alcanza el lugar desde donde vio la burla; los pueblos sostienen la ofensiva.
+
+Ruta crítica y objetivos jugables
+Abrir accesos desde distintas alas, confrontar a los responsables y romper el control central.
+
+Parallax local
+Manifiesta: palacio; Oculta: vigilancia de los pueblos; Rota: alas colapsadas; Corrompida: poder
+desbordado.
+
+Ecosistema y encuentros
+Guardia divina, emisarios y regentes; duelos principales por ala según presupuesto.
+
+Desvíos, secretos y retorno
+Balcones de la primera visión, archivos de pactos, cámara disidente.
+
+Conexiones regionales
+Forja, Mundo Quebrado, atajos a dominios divinos.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                40
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE H / ZONA 31
+
+Mundo Quebrado
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Restos suspendidos de territorios visitados, vacíos y arquitectura invertida.
+
+Capítulo de historia
+La caída del sistema revela el daño que podría provocar una venganza sin control.
+
+Ruta crítica y objetivos jugables
+Recombinar capacidades, atravesar fragmentos y asegurar rutas para impedir un colapso mayor.
+
+Parallax local
+Rota como base; Manifiesta y Oculta en fragmentos; Corrompida en focos.
+
+Ecosistema y encuentros
+Ecos fracturados, versiones alteradas de guardianes; encuentro de ruptura.
+
+Desvíos, secretos y retorno
+Fragmentos de aldeas, memoria de la alianza, desafíos avanzados.
+
+Conexiones regionales
+Palacio, Raíz, Corazón del Worldblood.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                41
+PARALLAX: WORLDBLOOD                                                               GDD MAESTRO / v1.0
+
+
+
+
+ATLAS · BLOQUE H / ZONA 32
+
+Corazón del Worldblood
+Ficha de territorio · propuesta de diseño ampliada
+
+Identidad y subáreas
+Corrientes rojas, núcleo del pacto y arquitectura divina deshecha.
+
+Capítulo de historia
+La venganza llega a su objetivo y el guerrero decide qué hacer con el poder.
+
+Ruta crítica y objetivos jugables
+Cruzar anillos del núcleo, romper defensas, derrotar al último responsable y resolver el destino del
+flujo.
+
+Parallax local
+Cuatro realidades fundamentales; quinta solo en desafío opcional si se aprueba.
+
+Ecosistema y encuentros
+Custodios finales, ecos resonantes; encuentro final con fases legibles.
+
+Desvíos, secretos y retorno
+Cámara de memoria, acceso a Sangre de Ángel, epílogo y retorno según final.
+
+Conexiones regionales
+Mundo Quebrado; salida a la alianza; desafío avanzado opcional.
+
+Criterio de cierre
+La ruta principal se puede completar sin ayuda externa, los desvíos aportan descubrimientos propios y
+los accesos se conservan al guardar, morir y regresar. Medir tiempos por recorrido; no fijar duración
+todavía.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                   42
+PARALLAX: WORLDBLOOD                                                               GDD MAESTRO / v1.0
+
+
+
+
+09 / DISEÑO DE ZONAS
+
+La variedad que se siente al jugar Cada
+zona tiene su propio capítulo de
+historia, silueta, obstáculos y
+enemigos. No basta con cambiar la
+paleta.
+Unidad regional Entrada memorable, mapa local con caminos alternativos, uno o más hitos,
+área de descanso, secretos, encuentro principal cuando corresponda y salidas coherentes. No
+todas las 32 zonas requieren jefe.
+
+Ejemplo: Valle de las Flores
+Ruta abierta por colinas y cuevas. En la manifiesta las flores sostienen plataformas; en la oculta
+aparecen conductos; en la corrompida las raíces atacan. Un regreso tras cortar el flujo revela una
+parte recuperada del valle.
+
+Ejemplo: Palacio de las Lluvias
+Arquitectura vertical y abundancia de agua. Plataformas móviles, canales y descargas. La versión rota
+deja ver los pueblos debajo. El jefe protege una reserva que puede liberarse mediante un objetivo
+narrativo.
+
+Exploración al estilo buscado
+Inspiración en la densidad de secretos, identidad ambiental y descubrimiento de rutas de
+Blasphemous, no copia de sus mapas, personajes ni assets. Alternar caminos amplios, pasajes íntimos
+y vistas monumentales.
+
+Contrato de cada zona
+Ficha con objetivo narrativo, ruta crítica, dos o más desvíos donde aporten valor, conexiones,
+realidades presentes, enemigos, recursos, pruebas y estado de producción.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                 43
+PARALLAX: WORLDBLOOD                                                               GDD MAESTRO / v1.0
+
+
+
+
+10 / PROGRESIÓN
+
+Capacidades y retorno La progresión
+no necesita convertir cada elemento
+natural en una dimensión.
+Visión del Parallax Permite descubrir la geometría oculta y leer marcas. Primer uso seguro
+antes de pedir cambios durante combate.
+
+Tránsito entre realidades
+Se aprende en el Umbral. Desbloquea accesos del mismo espacio y abre rutas a otros territorios.
+Después se añaden los estados roto y corrompido.
+
+Movimiento
+Salto, carrera y conservación de impulso desde el comienzo. Propuestas posteriores: impulso aéreo,
+agarre o ascenso, y atravesar umbrales marcados. Probar una capacidad antes de depender de ella en
+muchas zonas.
+
+Resistencia y lectura
+La corrupción no exige daño inevitable: avisos, refugios y rutas alternativas. Las mejoras amplían
+opciones y no ocultan información esencial a jugadores nuevos.
+
+Retorno
+Cada capacidad abre un nuevo camino y al menos una oportunidad de regresar a un sitio reconocido,
+cuando tenga sentido. El mapa registra accesos descubiertos y su requisito; no impone volver a todas
+las regiones.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                 44
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+11 / ENEMIGOS Y JEFES
+
+Un ecosistema para cada territorio Las
+familias técnicas son reutilizables; la
+identidad de cada criatura debe
+corresponder al lugar.
+Familias base Patrullero, perseguidor, tirador, volador, emboscador, tanque, amenaza de
+terreno y enemigo resonante. Cada variante declara sus movimientos, hitboxes, avisos, daño
+y realidades.
+
+Identidad local
+Selva: movilidad y emboscadas. Montaña: altura y viento. Lago y costa: corrientes. Ruinas: guardianes
+y mecanismos. Cielo: vuelo y rayos. Inframundo: ecos y tránsito. Sol: calor anunciado y estructuras
+móviles.
+
+Jefes
+Catálogo v1.0: 22 principales, 16 opcionales y 24 minibosses. Ver asignación por submapa en las páginas
+59–70. Una zona no necesita un jefe propio.
+
+
+
+Combate Parallax
+Ataque local, resonante, cambios de terreno y aperturas por cambio preciso. Cada patrón comunica
+origen, alcance y recuperación. La dificultad aumenta por decisiones simultáneas, no por daño sin
+explicación.
+
+Sangre de Ángel
+Encuentro avanzado con hasta cinco realidades simuladas en la arena. Probar selección directa o
+pares anunciados antes de fijar controles. Mantener la posibilidad de amenazas sobre otros yoes
+como hipótesis explícita que requiere reglas de daño claras.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                  45
+PARALLAX: WORLDBLOOD                                                               GDD MAESTRO / v1.0
+
+
+
+
+12 / DIMENSIONAMIENTO
+
+Duración emergente
+La unidad de diseño es el territorio completo; no un pasillo ni una sola escena.
+
+Qué se mide
+Ruta principal: tiempo de exploración necesaria, combate, puzles, diálogos y desplazamiento útil.
+Registrar reintentos aparte. Contenido opcional: rutas laterales, jefes, memorias, regresos y secretos
+no recorridos en la ruta principal.
+
+Escenarios de cálculo, no objetivos
+Si las 32 zonas fueran obligatorias y promediaran 45 min, sumarían 24 h; con 90 min, 48 h; con 120
+min, 64 h. Si solo 24 fueran obligatorias y promediaran 90 min, la ruta sumaría 36 h. Son operaciones
+ilustrativas, no predicciones.
+
+No confundir amplitud y relleno
+Una zona puede durar varias sesiones de juego; otra puede ser un refugio o un enlace corto. La
+duración se ajusta a su función narrativa y jugable. No obligar a repetir combates ni atravesar espacios
+vacíos para aumentar horas.
+
+Planificación de contenido
+Por zona anotar subáreas, salas únicas, bifurcaciones, encuentros, escenas, capacidad requerida y
+tiempo observado. No multiplicar la duración por cuatro realidades: el tiempo se cuenta según lo que
+juega la persona.
+
+Método de medición
+Cronometrar primeras partidas independientes en la sección representativa y después por arco.
+Separar pausas, intentos fallidos y contenido opcional. Revisar estimaciones con cada alfa; la duración
+definitiva permanece abierta.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                     46
+PARALLAX: WORLDBLOOD                                                                  GDD MAESTRO / v1.0
+
+
+
+
+12 / DISEÑO DE ESCALA
+
+Anatomía de un territorio
+Ejemplo de expansión: Selva de las Copas. La cantidad concreta de salas se define al dibujar y
+probar el mapa.
+
+Entrada y primera ruta
+El sotobosque enseña emboscadas y permite ver las copas sin alcanzarlas. Dos caminos se reúnen en
+un refugio con atajo a la entrada.
+
+Exploración de altura
+Troncos interiores, pasarelas y ruinas suspendidas. Alternar manifiesta y oculta abre distintos carriles.
+La ruta principal encuentra el nacimiento del río.
+
+Desvíos con identidad
+Un templo lateral cuenta una pérdida del pueblo; un nido alto ofrece un reto de movimiento. No
+requieren duplicar el territorio entero.
+
+Encuentro y salida
+El emisario aéreo usa patrones reconocibles en el dosel; la salida al río cambia tras la victoria. La
+conexión queda registrada en el mapa.
+
+Regreso posterior
+Al descubrir Rota, una rama suspendida abre un mirador y una memoria adicional. El territorio tiene
+una segunda lectura sin exigir una segunda campaña completa.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                    47
+PARALLAX: WORLDBLOOD                                                                 GDD MAESTRO / v1.0
+
+
+
+
+13 / PRODUCCIÓN
+
+Construir por territorios e historia
+Desarrollo individual con IA. El GDD
+maestro conserva la visión completa,
+mientras cada arco tiene un paquete
+de producción independiente.
+Fase 1 · Prototipo Movimiento, dos realidades, cambio en aire y colisiones. Tres salas del
+Umbral; un guardián. Arte de bloques. Validar comprensión y sensación antes de multiplicar
+contenido.
+
+Fase 2 · Sección representativa
+Terminar 15–30 minutos de experiencia con estética, música, exploración, enemigo y jefe. Medir
+producción de sprites, animaciones, escenarios y pruebas.
+
+Fase 3 · Alfa de campaña
+Construir ruta crítica de todos los arcos de principio a fin con arte y diálogos provisionales. Cada zona
+tiene una salida funcional y una prueba de guardado. Integrar por bloques, no desarrollar todo de
+forma aislada.
+
+Fase 4 · Expansión y beta
+Completar desvíos, secretos, enemigos, jefes, historia secundaria, arte y audio. Probar retornos,
+bloqueos y dificultades. Congelar sistemas esenciales antes del pulido final.
+
+Fase 5 · Pulido y lanzamiento
+Balance, accesibilidad, rendimiento, mandos, corrección de errores, exportación y pruebas externas.
+No fijar fecha sin datos de producción.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                   48
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+14 / PAQUETE DE ZONA
+
+Dividir el trabajo sin perder el mundo
+Una ficha repetible permite que la IA
+trabaje sobre un ámbito pequeño y que
+cada zona siga las reglas globales.
+01 · Historia Qué descubre el guerrero, qué cambia en la alianza, qué personaje aparece y
+qué condición permite salir. Escribir la escena antes de pedir código o sprites.
+
+02 · Diseño
+Mapa esquemático, entradas/salidas con identificadores estables, rutas críticas y opcionales,
+realidades por sección, pruebas de saltos y atajos. Registrar dependencias con otras zonas.
+
+03 · Juego
+Implementar geometría provisional, enemigos con recursos reutilizables, interacciones, jefe si aplica,
+guardado y reinicio. Una escena local debe ejecutarse independientemente para pruebas.
+
+04 · Arte y sonido
+Tileset modular, fondos, objetos, siluetas, enemigos y animaciones; capas de ambiente, señales y
+música. Entregar fuentes y recursos PNG con derechos documentados.
+
+05 · Aceptación
+Recorrer desde la entrada hasta cada salida; comprobar regreso, cambio en bordes, daño por plano,
+reinicio y persistencia. Integrar con el mundo global tras superar las pruebas.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                     49
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+15 / DIRECCIÓN CULTURAL
+
+Américas plurales, ficción propia La
+alianza continental es una premisa
+ficticia, no una afirmación histórica
+sobre pueblos reales.
+Investigación por región Consultar fuentes indígenas y patrimoniales específicas de
+Colombia, Mesoamérica, Andes, Amazonía, Caribe, regiones del norte y del sur. No asignar
+automáticamente una cultura real a cada bioma ni tratar sus creencias como equivalentes.
+
+Deidades y nombres
+Investigar lluvia, sol, luna, muerte, creación, transformación, animales, ancestros y guardianes según
+cada tradición. Una deidad real no tiene que corresponder al antagonista que gobierna un dominio
+ficticio. Para nombres, prácticas o símbolos sensibles, revisar contexto y consultar voces comunitarias.
+
+Registro de referencias
+Por elemento: pueblo, fuente, contexto, uso propuesto, adaptación ficticia, restricciones y revisión.
+Evitar inventar palabras indígenas presentándolas como auténticas.
+
+Raíz colombiana
+El Umbral conserva referencias de terrazas y canales de la Sierra Nevada de Santa Marta y la
+investigación de figuras solares muiscas. El resto del mundo amplía el horizonte sin reducir América a
+esos ejemplos.
+
+Fuentes de partida del GDD anterior
+Banco de la República / Museo del Oro; ONIC; INAH; Ministerio de Cultura del Perú; estudio de
+cantos muiscas de la Pontificia Universidad Javeriana. La investigación específica de las 32 zonas aún
+está pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                    50
+PARALLAX: WORLDBLOOD                                                            GDD MAESTRO / v1.0
+
+
+
+
+16 / ARTE
+
+Identidad visual y animación Pixel art
+2D de fantasía oscura. La escala final
+se valida en escenas representativas
+antes de producir decenas de tilesets.
+Resolución 320 × 180 como lienzo lógico inicial; tiles de 16 × 16 y héroe de
+aproximadamente 24 × 24. Probar arenas, siluetas y detalle. Ajustar si los escenarios
+monumentales o la interfaz lo requieren.
+
+Capas de territorio
+Fondos, geometría común y variantes por realidad. Identificar cada estado por formas, contornos,
+iconos, movimiento y audio además del color. El roto se reconoce por discontinuidad; el corrompido
+por deformación y actividad.
+
+Pipeline de sprites
+Hoja PNG transparente, celdas uniformes, punto de apoyo constante, pivote coherente y nombres de
+clips. Reposo, carrera, salto, caída, ataque, daño, muerte y cambio; jefe: preparación, impacto,
+recuperación. La IA genera propuestas; revisar consistencia de fotogramas y corregir a mano.
+
+Audio
+Motivos por zona y capas por realidad, con señales cortas de ataques. No usar grabaciones
+ceremoniales sin contexto y permiso. Mantener legibilidad con audio desactivado.
+
+Prueba de dirección
+Capturas de la misma sala en manifiesta, oculta, rota y corrompida. Una persona debe reconocer el
+lugar y distinguir el estado sin leer texto.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                 51
+PARALLAX: WORLDBLOOD                                                                 GDD MAESTRO / v1.0
+
+
+
+
+17 / PROTOTIPO
+
+El descubrimiento del Parallax Tres
+salas siguen siendo la primera prueba,
+no el límite de la campaña.
+Sala 1 · Llegada El elegido llega al Umbral. Camina, salta y observa las consecuencias del
+abandono. Se oye una risa; el templo visible esconde una abertura en la realidad oculta.
+
+Sala 2 · Revelación
+Se enseña la visión y luego el cambio. La geometría oculta permite cruzar el cauce; un sello recogido
+en esa realidad abre la puerta manifiesta. El inventario y la posición se conservan.
+
+Sala 3 · Custodio
+El jefe defiende el tributo. Corte local, ola baja y descarga resonante; cambio preciso, salto y carrera
+lateral respectivamente. Arena de bloques primero; validar que no se necesite una esquiva extra.
+
+Cierre
+El guerrero confirma que puede entrar donde los dioses se esconden. El consejo recibe la evidencia y
+se abre la primera ruta regional. El relato puede mostrarse con texto y siluetas provisionales.
+
+Criterio
+Al menos 8 de 10 jugadores nuevos cruzan y abren el portón sin ayuda; al menos 7 de 10 muertes
+observadas permiten identificar la causa. Son metas iniciales, no resultados existentes.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                       52
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+18 / ESPECIFICACIÓN
+
+Reglas de cambio y combate Los
+parámetros del GDD anterior se
+conservan como hipótesis iniciales,
+ahora aplicadas a manifiesta y oculta.
+Entrada Una pulsación registra un intento; buffer de 80 ms cerca del fin del cooldown.
+Cadencia de 180 ms entre cambios aceptados. Rechazo por colisión consume la pulsación y
+emite aviso, sin aplicar cooldown de éxito.
+
+Colisión
+Consultar forma contra sólidos del destino, excluyendo el jugador. Permitir contacto normal y
+corrección de hasta 3 px si existe un trayecto libre y no atraviesa paredes. Si no cabe, mantener el
+estado. Coyote time de 80–100 ms al perder piso, sin reinicios abusivos.
+
+Movimiento
+Preservar velocidad, fase de salto y ataque. El cambio no concede invulnerabilidad general. No
+reiniciar animación de ataque ni multiplicar impulsos.
+
+Cambio preciso
+Ventana inicial de 120 ms antes del impacto local; confirmar al impacto que el jugador quedó fuera de
+la amenaza y no recibió ese golpe. Apertura del jefe de 800 ms. Aviso inicial del corte: 650 ms. Ajustar
+según pruebas.
+
+Daño
+Instancia con identificador, origen, planos afectados, forma y fase activa. Resolver una vez por
+jugador salvo peligros continuos definidos. Mostrar motivo de daño y reinicio rápido. En el mismo tick,
+confirmar cambio antes de resolver impactos.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                   53
+PARALLAX: WORLDBLOOD                                                             GDD MAESTRO / v1.0
+
+
+
+
+19 / GODOT
+
+Arquitectura para crecer Godot 4.x /
+GDScript. La versión concreta se
+confirmará antes de iniciar el
+repositorio.
+WorldGraph + RegionManager Registro de regiones y portales con IDs, condiciones y destino
+de aparición. Cargar mapas locales por escenas; conservar progreso global. No cargar todo el
+continente a la vez.
+
+Room + RealityController
+TileMapLayer para geometría común y por estado; TileSet con bits físicos diferenciados o recursos
+separados. Mantener cuerpos del destino consultables. Visibilidad independiente de simulación y
+colisión.
+
+Player + CombatResolver
+CharacterBody2D, entrada, movimiento, estado de salud y máscara de terreno. Orden de física:
+entrada → reloj de ataques → validar cambio → mover → consultar daño → confirmar apertura →
+HUD. Consultas directas o geometría determinista, sin depender exclusivamente de señales Area2D
+en el tick del cambio.
+
+Datos reutilizables
+Recursos ZoneData, EnemyData, AttackData, PortalData, RealityData. Cada instancia tiene IDs
+persistentes y parámetros. Evitar scripts especiales por sala si la regla es común.
+
+SaveState
+Guardar zona, punto seguro, capacidades, jefes, objetos, eventos y portales; versión del formato.
+Probar reaparición, cambios de zona y restauración. Simular amenazas relevantes dentro de la sala
+activa, no todo el mundo.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                54
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+20 / FLUJO CON IA
+
+De la escena al juego Sin Azure
+DevOps obligatorio. Un repositorio,
+copias jugables y fichas de zona bastan
+para empezar.
+Primeras cuatro sesiones 1: caminar, saltar, aterrizar. 2: manifiesta y oculta con un botón. 3:
+cruzar brecha, probar pared y caída. 4: mostrar la burla de los dioses y completar el cruce.
+Guardar cada resultado funcional.
+
+Prompt base
+Estoy desarrollando Parallax: Worldblood en Godot 4. Trabajo en la zona [ID]. La escena cuenta
+[evento]. El jugador debe [acción]. Respeta los sistemas actuales y la conservación de
+posición/impulso. Indica cambios por archivo, nodos, parámetros y pruebas. No añadas dependencias
+ni mecánicas no solicitadas.
+
+Control de cambios
+Compartir árbol de escenas, scripts relevantes, versión del motor y error exacto. Pedir una mejora por
+vez, revisar diferencias y probar antes de aceptar. Mantener copia del último estado estable.
+
+Assets
+Solicitar hojas de sprites con tamaños y fotogramas definidos, importar en SpriteFrames, revisar
+alineación y tiempos. Generar variantes por zona sin sustituir las decisiones de dirección del creador.
+
+Pruebas de integración
+Cada arco debe funcionar en la partida global: entradas, salidas, teletransportes, guardado, inventario
+y estado de realidades. No aceptar solo una captura como prueba de funcionamiento.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                  55
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+21 / VALIDACIÓN
+
+Qué medir antes de escalar El
+documento es una visión y una
+especificación de trabajo. No certifica
+un juego ya construido.
+Mecánicas Cambios en suelo, aire, borde, esquina y pared gruesa; ataques locales y
+resonantes antes, durante y después del cambio; cooldown, buffer y coyote time; daño único
+por instancia.
+
+Exploración
+Entrar y salir de cada zona, regresar con nueva capacidad, encontrar rutas opcionales, conservar el
+progreso y evitar bloqueos. Medir tiempo, desorientación y necesidad de pistas.
+
+Rendimiento
+Objetivo inicial de 60 fps en el equipo de prueba, p95 de tiempo de fotograma hasta 18 ms como
+referencia anterior. Medir salas con varias realidades activas, enemigos y efectos. Ajustar presupuesto
+según hardware.
+
+Decisiones abiertas
+Nombres definitivos, origen específico del guerrero, reglas exactas de los otros yoes, dominio final,
+orden de zonas, selección de más de dos planos, catálogo final de jefes y duración. Las referencias
+culturales de cada zona requieren investigación.
+
+Documentación técnica
+Godot: InputEvent, TileMapLayer, TileSet, PhysicsDirectSpaceState2D y Area2D. Consultar
+docs.godotengine.org para la versión usada. Este GDD reemplaza el esquema elemental y de siete
+regiones de la v0.7; conserva los parámetros útiles como hipótesis.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                    56
+PARALLAX: WORLDBLOOD                                                              GDD MAESTRO / v1.0
+
+
+
+
+ANEXO / PRODUCCIÓN
+
+De la visión a una alfa completa
+El alcance narrativo puede seguir creciendo; el orden de implementación protege el proyecto.
+
+Hitos
+Prototipo de tres salas → sección representativa con arte → sistemas base reutilizables → alfa de ruta
+crítica por bloques → contenido lateral y beta → pulido. No fijar calendario hasta medir rendimiento
+individual.
+
+Dependencias
+Antes de abrir un bloque nuevo, verificar portal de entrada y salida, IDs de guardado, datos de
+enemigos, máscaras de realidad, escena de prueba y recursos gráficos. El bloque anterior no necesita
+estar totalmente pulido.
+
+Paquete por zona
+Guion, mapa de nodos, escena Godot, recursos de realidades, enemigos, encuentros, sprites, audio,
+pruebas y registro de cambios. Un manifiesto de archivos permite a la IA trabajar sin modificar
+sistemas ajenos.
+
+Control de calidad
+Probar cada zona sola y luego desde la partida global. Mantener copia estable y revisar cambios de
+código; no aceptar una animación generada sin inspeccionar pivotes, celdas y fotogramas.
+
+Coste real
+Medir horas de creación por sala, tileset, criatura, animación, jefe y prueba. La proyección de
+producción es distinta de las horas que dura el juego. Ajustar ritmo, recursos o alcance únicamente
+con datos y decisión del creador.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                  57
+PARALLAX: WORLDBLOOD                                                               GDD MAESTRO / v1.0
+
+
+
+
+ANEXO / SISTEMAS
+
+Reglas pendientes para la campaña
+Propuestas de diseño para cerrar durante las primeras pruebas, sin sustituir las
+especificaciones ya acordadas.
+
+Otros yoes y resonancia
+Conservar simulación de amenazas de realidades relevantes en la sala activa. Hipótesis: un ataque
+dirigido a un eco vulnerable puede dañar la vida compartida aunque el jugador esté en otro plano.
+Mostrar aviso y posición del eco, definir qué permite defenderlo y garantizar un solo daño por
+instancia. Validar antes de extender a jefes.
+
+Inventario y mejoras
+Propuesta: vida, capacidades, llaves persistentes y reliquias narrativas; no introducir economía
+compleja ni árboles de habilidades antes de demostrar su utilidad. Las mejoras deben abrir rutas o
+decisiones de combate.
+
+Mapa y orientación
+Mapa regional de subáreas, hitos y conexiones; atlas global para viajes. Registrar bloqueos vistos y su
+requisito cuando se descubra. No revelar secretos automáticamente.
+
+Muerte y guardado
+Reaparecer en punto seguro, conservar progreso narrativo y objetos persistentes. Reiniciar patrones
+de jefe y estados temporales. Definir por separado consumibles si llegan a existir.
+
+Sangre de Ángel
+Mantener la dificultad avanzada como prueba de dominio, no como requisito de campaña. Evaluar
+selección directa sin pasar por destinos intermedios; quinta realidad permanece pendiente.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                  58
+PARALLAX: WORLDBLOOD                                                                 GDD MAESTRO / v1.0
+
+
+
+
+18 / ORGANIZACIÓN DEL MUNDO
+
+
+La nueva escala del atlas
+Ampliación normativa de v1.0. Conserva el atlas y los sistemas de las páginas 1–58; actualiza la
+jerarquía y reemplaza el presupuesto anterior de jefes.
+
+Cinco niveles de diseño
+Mundo: la campaña completa. Macrorregión: uno de los ocho bloques, con su mapa de navegación y
+arco narrativo. Submapa: cada uno de los 32 territorios de las fichas existentes. Área interna: un
+barrio, templo, cueva, sendero o tramo con identidad propia. Sala: unidad local de geometría,
+simulación y pruebas; puede contener varias pantallas.
+
+No son 32 pantallas ni 32 pasillos
+Una región tiene cuatro submapas en el catálogo actual, pero no todos deben tener igual extensión ni
+recorrerse en el mismo orden. Un submapa puede contener decenas de salas si su historia y
+exploración lo justifican. Se añaden áreas nuevas cuando tengan una función distinta, no para llenar
+una cuota.
+
+Realidades y navegación son ejes independientes
+Manifiesta, Oculta, Rota y Corrompida son versiones superpuestas del espacio, no niveles del atlas.
+Las conexiones pueden ser continuas, por embarcación, rutas terrestres, transiciones de mapa o
+umbrales; no se exige que todo forme un castillo.
+
+Presupuesto ampliado de encuentros
+Catálogo de trabajo: 22 jefes principales, 16 opcionales (incluidos secretos) y 24 minibosses, 62
+encuentros diferenciados. Son propuestas ampliables, no combates implementados. Las próximas
+ocho fichas asignan cada uno a su submapa. Las deidades y criaturas nombradas son figuras ficticias.
+
+Cómo leer las fichas siguientes
+P = jefe principal del arco; O = opcional o secreto; M = miniboss. Un jefe principal no implica que sea
+obligatorio entrar en todos los submapas; la ruta crítica se define por las dependencias narrativas y las
+capacidades.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                   59
+PARALLAX: WORLDBLOOD                                                                       GDD MAESTRO / v1.0
+
+
+
+
+19 / ATLAS DE ENCUENTROS
+
+
+A · Tierras del elegido
+Cuatro submapas con función jugable propia. Las fichas amplían los recorridos y enemigos descritos
+en el atlas original.
+
+Aldea de Ceniza
+Rescatar familias por patios, túneles y huertos; abrir una salida sin combate. Elección del guerrero y primer
+refugio.
+M · Rastreador del Pacto / persigue ecos del refugiado
+
+Umbral de las Terrazas
+Canales y cámaras alineadas entre Manifiesta y Oculta; sello persistente. Primer tránsito y prueba de la
+traición.
+P · Custodio del Tributo / corte, ola y descarga resonante
+M · Centinela de las Ofrendas / vigila un sello
+
+Valle de las Flores
+Floraciones abren alturas; cortar un conducto restaura un acceso lateral. Refugio recuperado y memoria de
+la hambruna.
+O · Polinizador Acorazado / alterna caparazón y raíces
+M · Espina Errante / emboscada anunciada
+
+Aldea de los Caminos Secretos
+Pistas de guías, rutas clandestinas y apertura del atlas regional. Consejo activo y expedición a la selva.
+P · Verdugo del Pacto / asedia el acceso exterior, nunca el interior seguro
+O · Vigía sin Rostro / duelo en un santuario lateral
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                         60
+PARALLAX: WORLDBLOOD                                                                    GDD MAESTRO / v1.0
+
+
+
+
+19 / ATLAS DE ENCUENTROS
+
+
+B · Selvas y aguas
+Cuatro submapas con función jugable propia. Las fichas amplían los recorridos y enemigos descritos
+en el atlas original.
+
+Selva de las Copas
+Sotobosque, troncos, pasarelas y ruinas suspendidas; ruta superior desbloqueable. Cabecera del río y
+rastros de extracción.
+P · Emisario de las Copas / persecución y duelo en altura
+M · Felino del Dosel / acecho entre ramas
+
+Río de los Espejos
+Compuertas, reflejos y corrientes que cambian por realidad; embarcadero. Paso navegable hacia el lago y la
+costa.
+M · Centinela de la Compuerta / barrido de corriente
+
+Lago de las Voces
+Islas, cámaras inundadas y tres testimonios; pistas sonoras con señal visual. Pruebas del destino de los
+tributos.
+O · Boca del Lago / embestida desde dos orillas
+
+Pantano del Silencio
+Rastrear zonas seguras y abrir evacuación sin depender del sonido. Ruta de salida y primer foco mayor
+destruido.
+P · Corazón del Fango / raíces resonantes y refugios móviles
+O · Reina del Foco / nidos corrompidos
+M · Cazador Enraizado / bloquea suelo firme
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                       61
+PARALLAX: WORLDBLOOD                                                                      GDD MAESTRO / v1.0
+
+
+
+
+19 / ATLAS DE ENCUENTROS
+
+
+C · Cordilleras
+Cuatro submapas con función jugable propia. Las fichas amplían los recorridos y enemigos descritos
+en el atlas original.
+
+Páramos del Viento
+Refugios y puentes rotos; saltos con impulso y ráfagas visibles. Acceso a la cresta del trueno.
+O · Ave del Ventisquero Alto / ráfagas y picados
+M · Bestia de la Cumbre / embestida anunciada
+
+Montañas del Trueno
+Desactivar torres por rutas de cresta y túneles; caída controlada en Rota. Corte de una defensa divina.
+P · Custodio del Trueno / torres de rayos y cambio preciso
+M · Emisario de la Tormenta / descarga lineal
+
+Ciudad de las Escalinatas
+Barrios, registros, puertas cruzadas y atajos entre plazas. Liberación de rutas y registros de extracción.
+P · Recaudador Acorazado / escudos por realidad y plaza escalonada
+M · Capitán de las Escalinatas / patrulla de altura
+
+Cavernas de los Minerales
+Resonadores alineados, elevador persistente y cámaras de mineral. Conducto descubierto hacia otros
+dominios.
+P · Señor de la Veta / pulsos minerales y plataformas quebradas
+O · Guardián de la Veta / núcleo oculto
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                         62
+PARALLAX: WORLDBLOOD                                                                    GDD MAESTRO / v1.0
+
+
+
+
+19 / ATLAS DE ENCUENTROS
+
+
+D · Costas e islas
+Cuatro submapas con función jugable propia. Las fichas amplían los recorridos y enemigos descritos
+en el atlas original.
+
+Costa de las Mareas
+Rutas de bajamar, espigones y cartas náuticas; alternancia de apoyos. Puerto y navegación regional.
+M · Guardián de Sal / golpe de marea
+
+Archipiélago de los Náufragos
+Faros, islotes y aldea; elección de itinerarios desde destinos descubiertos. Corredor marítimo para la
+alianza.
+P · Custodio del Faro / señales y embestidas entre islas
+O · Náufrago de la Tormenta / duelo en cubierta
+
+Arrecife de los Susurros
+Cámaras de aire, grietas y corredores alternos; presión anunciada. Entrada profunda al abismo.
+O · Coloso de Coral / brazos que cierran corredores
+M · Depredador del Arrecife / persecución breve
+
+Abismo de la Marea Negra
+Descenso por refugios, ruptura de anclajes y salida de emergencia. Interrupción del conducto marítimo.
+P · Guardián de las Aguas / anclajes, corrientes y golpes entre planos
+M · Custodio del Conducto / protege refugio
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                     63
+PARALLAX: WORLDBLOOD                                                                     GDD MAESTRO / v1.0
+
+
+
+
+19 / ATLAS DE ENCUENTROS
+
+
+E · Desiertos y extremos
+Cuatro submapas con función jugable propia. Las fichas amplían los recorridos y enemigos descritos
+en el atlas original.
+
+Desierto de los Huesos
+Cañones, caravanas, ruinas enterradas; orientación por hitos. Prueba del agua retenida por los dioses.
+P · Custodio de la Sed / arena móvil y refugios por realidad
+M · Excavador de Hueso / emerge con aviso
+
+Oasis de la Luna
+Alinear reflejos y puertas nocturnas; jardín oculto y carta celeste. Ruta opcional al firmamento.
+O · Espejo Nocturno / reflejo que repite ataques
+
+Bosques del Sur
+Árboles caídos, refugios, aldeas escondidas y pasos marítimos. Nueva ruta de ayuda a la alianza.
+M · Rastreador del Musgo / emboscada de tronco
+
+Confines del Hielo
+Refugios térmicos, grietas y puentes rotos; abertura nocturna. Acceso a la Puerta de los Ancestros.
+P · Custodio de la Noche Blanca / puentes frágiles y viento
+O · Guardián del Ventisquero / avalancha señalizada
+M · Bestia de Escarcha / carga corta
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                     64
+PARALLAX: WORLDBLOOD                                                                      GDD MAESTRO / v1.0
+
+
+
+
+19 / ATLAS DE ENCUENTROS
+
+
+F · Mundo de los muertos
+Cuatro submapas con función jugable propia. Las fichas amplían los recorridos y enemigos descritos
+en el atlas original.
+
+Puerta de los Ancestros
+Distinguir voces y marcas falsas; abrir el descenso sin matar al guardián. Entrada al inframundo y contexto
+de sus reglas.
+O · Custodio del Umbral / desafío pactado, no obligatorio
+M · Eco del Portón / bloquea un ramal
+
+Río de los Muertos
+Embarcaderos, cruce sincronizado y testimonios a ambas orillas. Acceso a la ciudad y memorias
+recuperadas.
+P · Barquero del Tributo / orillas alternas y zonas resonantes
+M · Guardián del Vado / barrido del paso
+
+Ciudad de las Almas
+Barrios de almas, archivos y aperturas de celdas; liberar rutas. Revelación del destino de las vidas
+entregadas.
+P · Recaudador de Almas / jaulas y ataques a ecos
+O · Carcelero de los Nombres / cadenas entre planos
+
+Raíz del Mundo
+Descenso por ramas; activar atajos al cortar conductos. Corte de la red que alimenta el cielo.
+P · Custodio del Flujo / anclajes vivos y terreno que se deforma
+M · Nudo Viviente / cierra un corredor
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                      65
+PARALLAX: WORLDBLOOD                                                                       GDD MAESTRO / v1.0
+
+
+
+
+19 / ATLAS DE ENCUENTROS
+
+
+G · Firmamento
+Cuatro submapas con función jugable propia. Las fichas amplían los recorridos y enemigos descritos
+en el atlas original.
+
+Escaleras del Cielo
+Ascenso por estaciones, umbrales y rutas verticales alternativas. Punto de llegada celestial seguro.
+P · Centinela del Ascenso / picados y plataformas suspendidas
+M · Vigía Alado / bloquea una estación
+
+Palacio de las Lluvias
+Abrir depósitos, seguir canales y liberar suministro al territorio. Evidencia directa de las reservas negadas.
+P · Soberano de las Lluvias / reservas, rayos y descargas resonantes
+M · Capitán de las Nubes / ráfagas cortas
+
+Reino de la Luna
+Reflejos, fases de iluminación y pruebas de la traición; salida pacífica. Testimonio de una figura divina
+disidente.
+O · Regente Lunar / duelo opcional o diálogo
+
+Jardín de las Estrellas
+Hitos luminosos, jardines suspendidos y conexiones de larga distancia. Acceso a la Forja del Sol.
+P · Pastor de Estrellas / trayectorias y vacíos entre realidades
+O · Constelación Rota / reto de orientación y combate
+M · Custodio del Vacío / bloquea un enlace
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                             66
+PARALLAX: WORLDBLOOD                                                                      GDD MAESTRO / v1.0
+
+
+
+
+19 / ATLAS DE ENCUENTROS
+
+
+H · Dominios divinos
+Cuatro submapas con función jugable propia. Las fichas amplían los recorridos y enemigos descritos
+en el atlas original.
+
+Forja del Sol
+Interrumpir hornos y conductos; abrir cámaras de extracción. Revelación del Worldblood como fuente de
+poder.
+P · Soberano Solar / hornos, calor anunciado y núcleo expuesto
+M · Herrero del Tributo / golpes de forja
+
+Palacio de los Dioses
+Alas, jardines, cámaras de consejo y accesos desde otras regiones. Confrontación con los responsables del
+pacto.
+P · Regente de los Pactos / barreras y juramentos rotos
+P · Señor del Trono / duelo en alas del palacio
+M · Capitán Divino / defensa de una puerta
+
+Mundo Quebrado
+Fragmentos, rutas imposibles y recombinación de habilidades. Llegada al núcleo sin colapso de rutas.
+P · La Ruptura / geometría fragmentada y ataques cruzados
+O · Ángel de la Herida / Sangre de Ángel, prueba de hasta cinco planos
+M · Eco del Elegido / refleja un patrón aprendido
+
+Corazón del Worldblood
+Anillos, accesos alternos y decisión sobre el destino del flujo. Resolución narrativa y consecuencias visibles.
+P · Último Custodio / defensa final y apertura del núcleo
+O · Sombra del Trono / desafío de memoria tras descubrir sus condiciones
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                        67
+PARALLAX: WORLDBLOOD                                                                GDD MAESTRO / v1.0
+
+
+
+
+20 / ESTRUCTURA DE ENCUENTROS
+
+
+Jefes que tienen un motivo
+El catálogo distingue importancia narrativa, desafío y descubrimiento; el tamaño visual no define la
+categoría.
+
+Principales: poder, conflicto y consecuencia
+Cada arco incluye más de un encuentro importante. Una victoria cambia una ruta, devuelve un
+recurso, revela una verdad o debilita el sistema divino. El jugador puede encontrarse con un
+antagonista varias veces antes de enfrentarlo. Palacio de los Dioses alberga dos duelos distintos, no
+dos fases contadas como jefes separados.
+
+Opcionales y secretos: descubrimiento real
+Un opcional se anuncia mediante rumores, huellas o rutas; un secreto exige interpretar el espacio, una
+memoria o una conexión entre realidades. No todos entregan habilidades necesarias para la campaña.
+Recompensas: reliquias, memorias, mejoras o atajos. Sangre de Ángel permanece como encuentro
+avanzado y no condiciona el final normal.
+
+Minibosses: enseñar y transformar
+Prueban una familia de enemigos o una interacción antes de combinarla en un jefe. Deben permitir un
+intento corto, presentar un patrón inequívoco y tener un resultado persistente cuando protegen una
+salida. Evitar convertir cada puerta en una arena cerrada.
+
+Ficha obligatoria de combate
+ID y zona; motivo; condición de acceso; arena y refugios; fases; tabla de ataques con aviso, origen,
+planos afectados, forma, daño, duración y recuperación; respuesta válida; recompensa; salida;
+persistencia; lista de animaciones, sonidos y pruebas. Cada instancia de ataque cobra daño una sola
+vez.
+
+Variedad y dificultad
+Alternar duelos, persecuciones, enemigos de gran tamaño, defensa de objetivos y encuentros con
+soluciones no violentas. Probar lectura, esquiva por movimiento y cambio preciso antes de ampliar
+fases. No introducir cinco realidades a la fuerza.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                    68
+PARALLAX: WORLDBLOOD                                                              GDD MAESTRO / v1.0
+
+
+
+
+21 / EXPLORACIÓN
+
+
+Un submapa debe tener vida propia
+Ejemplo de construcción: Selva de las Copas, con áreas internas que cambian de ritmo sin perder
+continuidad.
+
+Recorrido y conexiones
+Entrada desde Tierras del elegido → sotobosque (emboscadas) → refugio de raíces (descanso y atajo)
+→ troncos huecos (puzle de altura) → pasarelas del dosel (exploración) → ruinas suspendidas
+(memoria y ramal opcional) → arena del Emisario → cabecera del Río de los Espejos. La ruta de ruinas
+puede abrir un acceso de retorno al refugio.
+
+Cuatro experiencias de Parallax
+Manifiesta: ramas estables y animales. Oculta: conductos y plataformas invisibles. Rota: fragmentos
+suspendidos y nuevos aterrizajes. Corrompida: raíces agresivas y refugios alternos. Cada área
+selecciona únicamente los estados que aportan decisiones. No se producen cuatro copias completas
+por defecto.
+
+Puzles y descubrimiento
+Diseñar un obstáculo principal con enseñanza segura y una variante posterior; añadir secretos que se
+puedan deducir por silueta, sonido y geometría. Los retornos recompensan la memoria espacial. Las
+aldeas pueden servir de descanso, historia y orientación, sin enemigos en su interior.
+
+Comprobación de extensión
+Dibujar la red de áreas y asignar salas solo después de comprobar escala de movimiento y densidad
+de interacción. Cronometrar camino crítico, desvíos, diálogos y reintentos por separado. No fijar
+duración por submapa antes de probarlo. Si una zona resulta demasiado extensa o corta, ajustar según
+su función narrativa.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                  69
+PARALLAX: WORLDBLOOD                                                                  GDD MAESTRO / v1.0
+
+
+
+
+22 / PRODUCCIÓN
+
+
+Paquetes de trabajo por submapa
+El creador trabaja individualmente con IA. Se conserva la estrategia de alfa completa y pulido
+posterior.
+
+Un paquete por territorio
+IDs de región, submapa y sala; guion y objetivos; grafo de conexiones; escenas provisionales; lista de
+enemigos y encuentros P/O/M; puzles; realidades habilitadas; guardado y retornos; inventario de
+assets; pruebas y estado. Mantener un registro central de dependencias para no cambiar una
+habilidad de forma incompatible.
+
+Orden de construcción
+1. Prototipo de tres salas. 2. Sección representativa. 3. Herramientas y sistemas reutilizables. 4. Alfa
+crítica por macrorregiones. 5. Completar submapas laterales, jefes opcionales y minibosses. 6. Arte,
+sonido, balance, accesibilidad y rendimiento. Cada zona debe poder probarse sola e integrada antes
+de pasar a otra.
+
+Presupuesto revisable
+Medir horas reales de producir un enemigo, jefe, sala, puzle y animación. Las cifras de catálogo
+expresan la ambición de diseño; no son compromiso de fecha. Si la producción exige modificar un
+encuentro, preservar primero su aporte narrativo y su función mecánica.
+
+Criterio de integración
+Las salidas tienen destino válido; los bloqueos nunca dejan al jugador atrapado; se conserva el
+progreso; las realidades mantienen coordenadas y reglas de daño; los jefes reinician correctamente;
+los secretos siguen siendo accesibles cuando corresponde. Comprobar con teclado y mando y
+registrar errores reproducibles.
+
+Investigación y decisiones abiertas
+Los nombres, diseños y asignaciones de jefes de esta ampliación son ficción provisional. Investigar
+referencias culturales específicas y revisar el tratamiento de figuras sagradas con fuentes y voces
+pertinentes antes de cerrar arte y guion. El catálogo no afirma hechos históricos sobre pueblos reales.
+
+
+
+
+DIOMAR ALEXIS ARIAS ALBARRACÍN / DOCUMENTO DE DISEÑO                                                       70
+
