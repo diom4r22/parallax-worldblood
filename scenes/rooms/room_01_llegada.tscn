@@ -1,123 +1,54 @@
-[gd_scene format=4]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/rooms/room_01_llegada.gd" id="1_2p7vx"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/tiles_comun.png" id="2_fo0bu"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/tiles_manifiesta.png" id="3_dopw7"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/tiles_oculta.png" id="4_sfyis"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5_wqtkb"]
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="6_y5vcj"]
-[ext_resource type="Script" path="res://scripts/core/reality_controller.gd" id="7_4tgd2"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="8_i5ryj"]
-[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="9_nibpq"]
+[ext_resource type="Script" path="res://scripts/rooms/room_01_llegada.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8j0vl"]
-texture = ExtResource("2_fo0bu")
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+[node name="Room01Llegada" type="Node2D"]
+script = ExtResource("1")
 
-[sub_resource type="TileSet" id="TileSet_pu56j"]
-physics_layer_0/collision_layer = 1
-physics_layer_0/collision_mask = 0
-sources/0 = SubResource("TileSetAtlasSource_8j0vl")
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(160, 90)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_csck4"]
-texture = ExtResource("3_dopw7")
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+[node name="Backdrop" type="Polygon2D" parent="."]
+color = Color(0.09, 0.11, 0.14, 1)
+polygon = PackedVector2Array(0, 0, 320, 0, 320, 180, 0, 180)
 
-[sub_resource type="TileSet" id="TileSet_i0pkn"]
-physics_layer_0/collision_layer = 2
-physics_layer_0/collision_mask = 0
-sources/0 = SubResource("TileSetAtlasSource_csck4")
+[node name="Terrain" type="StaticBody2D" parent="."]
+collision_mask = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4ctru"]
-texture = ExtResource("4_sfyis")
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+[node name="LeftPlatform" type="CollisionPolygon2D" parent="Terrain"]
+polygon = PackedVector2Array(0, 144, 144, 144, 144, 180, 0, 180)
 
-[sub_resource type="TileSet" id="TileSet_b2riy"]
-physics_layer_0/collision_layer = 4
-physics_layer_0/collision_mask = 0
-sources/0 = SubResource("TileSetAtlasSource_4ctru")
+[node name="LeftSurface" type="Polygon2D" parent="Terrain/LeftPlatform"]
+color = Color(0.32, 0.38, 0.43, 1)
+polygon = PackedVector2Array(0, 144, 144, 144, 144, 180, 0, 180)
 
-[node name="Room01Llegada" type="Node2D" unique_id=67507793]
-script = ExtResource("1_2p7vx")
+[node name="RightPlatform" type="CollisionPolygon2D" parent="Terrain"]
+polygon = PackedVector2Array(184, 144, 320, 144, 320, 180, 184, 180)
 
-[node name="Backdrop" type="Node2D" parent="." unique_id=318890216]
-z_index = -10
+[node name="RightSurface" type="Polygon2D" parent="Terrain/RightPlatform"]
+color = Color(0.32, 0.38, 0.43, 1)
+polygon = PackedVector2Array(184, 144, 320, 144, 320, 180, 184, 180)
 
-[node name="Sky" type="ColorRect" parent="Backdrop" unique_id=327441344]
-offset_right = 320.0
-offset_bottom = 180.0
-color = Color(0.09803922, 0.08627451, 0.09411765, 1)
-
-[node name="FarTerraces" type="Polygon2D" parent="Backdrop" unique_id=1182598060]
-color = Color(0.15686275, 0.12941177, 0.14117648, 1)
-polygon = PackedVector2Array(0, 180, 0, 108, 38, 108, 38, 92, 86, 92, 86, 118, 142, 118, 142, 86, 198, 86, 198, 112, 256, 112, 256, 96, 320, 96, 320, 180)
-
-[node name="MidTerraces" type="Polygon2D" parent="Backdrop" unique_id=800842458]
-color = Color(0.21960784, 0.1764706, 0.16862746, 1)
-polygon = PackedVector2Array(0, 180, 0, 130, 64, 130, 64, 154, 116, 154, 116, 136, 174, 136, 174, 152, 236, 152, 236, 126, 320, 126, 320, 180)
-
-[node name="WorldbloodFissure" type="Node2D" parent="." unique_id=146436295]
-z_index = -2
-
-[node name="Glow" type="ColorRect" parent="WorldbloodFissure" unique_id=2071960889]
-offset_left = 96.0
-offset_top = 166.0
-offset_right = 240.0
-offset_bottom = 180.0
-color = Color(0.34901962, 0.09411765, 0.11372549, 1)
-
-[node name="CoreLine" type="ColorRect" parent="WorldbloodFissure" unique_id=1882360174]
-offset_left = 102.0
-offset_top = 171.0
-offset_right = 234.0
-offset_bottom = 175.0
-color = Color(0.8509804, 0.29411766, 0.29411766, 1)
-
-[node name="ArrivalMarker" type="Node2D" parent="." unique_id=401961056]
-z_index = -1
-
-[node name="ArrivalBeam" type="ColorRect" parent="ArrivalMarker" unique_id=458894107]
-offset_left = 256.0
-offset_top = 72.0
-offset_right = 270.0
-offset_bottom = 144.0
-color = Color(0.949, 0.82, 0.42, 0.22)
-
-[node name="ArrivalGlyph" type="ColorRect" parent="ArrivalMarker" unique_id=1583514388]
-offset_left = 259.0
-offset_top = 124.0
-offset_right = 267.0
-offset_bottom = 144.0
-color = Color(0.9490196, 0.81960785, 0.41960785, 1)
-
-[node name="ComunLayer" type="TileMapLayer" parent="." unique_id=381010734]
-tile_map_data = PackedByteArray("AAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAABAAsAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAACAAsAAAAAAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAkAAAAAAAAAAAARAAoAAAAAAAAAAAARAAsAAAAAAAAAAAASAAkAAAAAAAAAAAASAAoAAAAAAAAAAAASAAsAAAAAAAAAAAATAAkAAAAAAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAD//wAAAAAAAAAAAAAUAAAAAAAAAAAAAAD//wEAAAAAAAAAAAAUAAEAAAAAAAAAAAD//wIAAAAAAAAAAAAUAAIAAAAAAAAAAAD//wMAAAAAAAAAAAAUAAMAAAAAAAAAAAD//wQAAAAAAAAAAAAUAAQAAAAAAAAAAAD//wUAAAAAAAAAAAAUAAUAAAAAAAAAAAD//wYAAAAAAAAAAAAUAAYAAAAAAAAAAAD//wcAAAAAAAAAAAAUAAcAAAAAAAAAAAD//wgAAAAAAAAAAAAUAAgAAAAAAAAAAAD//wkAAAAAAAAAAAAUAAkAAAAAAAAAAAD//woAAAAAAAAAAAAUAAoAAAAAAAAAAAD//wsAAAAAAAAAAAAUAAsAAAAAAAAAAAA=")
-tile_set = SubResource("TileSet_pu56j")
-
-[node name="ManifiestaLayer" type="TileMapLayer" parent="." unique_id=1545153346]
-tile_map_data = PackedByteArray("AAAFAAkAAAAAAAAAAAARAAgAAAAAAAAAAAASAAgAAAAAAAAAAAA=")
-tile_set = SubResource("TileSet_i0pkn")
-
-[node name="OcultaLayer" type="TileMapLayer" parent="." unique_id=445907552]
-tile_map_data = PackedByteArray("AAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAA=")
-tile_set = SubResource("TileSet_b2riy")
-
-[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1911700478]
+[node name="SpawnPoint" type="Marker2D" parent="."]
 position = Vector2(68, 134)
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=377540716 instance=ExtResource("5_wqtkb")]
+[node name="Player" parent="." instance=ExtResource("2")]
 position = Vector2(68, 134)
-collision_layer = 8
-collision_mask = 3
-floor_constant_speed = true
-floor_snap_length = 2.0
-script = ExtResource("6_y5vcj")
 
-[node name="RealityController" type="Node" parent="." unique_id=1765820844]
-script = ExtResource("7_4tgd2")
+[node name="Interface" type="CanvasLayer" parent="."]
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=2146057895 instance=ExtResource("8_i5ryj")]
-script = ExtResource("9_nibpq")
+[node name="Status" type="Label" parent="Interface"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 312.0
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+
+[node name="Controls" type="Label" parent="Interface"]
+offset_left = 8.0
+offset_top = 163.0
+offset_right = 312.0
+theme_override_font_sizes/font_size = 8
+text = "A/D Mover · Espacio Saltar · R Reiniciar"
+horizontal_alignment = 1
