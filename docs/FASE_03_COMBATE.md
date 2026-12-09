@@ -24,4 +24,10 @@ Los tiempos son puntos de partida. Codex comprobará el orden entre tránsito e 
 
 Una tira de bocetos a escala nativa con el mismo encuadre: **aviso en Manifiesta → impacto en Manifiesta → recuperación normal → eco en Oculta → apertura por cambio preciso**. Añadir una lectura en escala de grises. Entregar como `concept_only` bajo `assets/previews/`, con manifiesto que indique `art_profile: A`, dimensiones y procedencia. La prueba de lectura es que Diomar pueda identificar **dónde pega**, **cuándo pega**, **en qué plano pega** y **cuándo se abre el contraataque**, sin depender de audio ni color.
 
+## Visto bueno de la comparativa
+
+Diomar aprobó la lectura de las señales en la [tira de `2fb9184`](../assets/previews/fase03_custodio_corte_tira_comparativa.png). Se validó la distinción entre aviso, impacto, recuperación, eco y apertura. La paleta, el fondo y el aspecto del Custodio siguen siendo provisionales.
+
+La primera prueba jugable usará una arena de bloques. Cuando se preparen los sprites de juego, mantener el filo bien definido y atenuar el relleno del arco al cruzar la silueta del guerrero para que se vea su reacción. Se comprobará en Godot la lectura en movimiento antes de aprobar el arte de juego.
+
 Referencias: [Plan Maestro](Parallax_Plan_Maestro_Produccion.pdf), [contrato compartido](contracts/phase_00_shared.md) y [manifiesto de ejemplo](asset_manifest.example.json).
