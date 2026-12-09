@@ -3,6 +3,10 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_01_llegada.tscn" id="1"]
 [ext_resource type="Script" path="res://scripts/rooms/room_02_revelacion.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/core/reality_controller.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/occult/occult_bridge_solid.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/occult/occult_pillar_solid.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/occult/occult_bridge_observe.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/occult/occult_pillar_observe.png" id="7"]
 
 [node name="Room02Revelacion" instance=ExtResource("1")]
 script = ExtResource("2")
@@ -25,31 +29,27 @@ collision_mask = 0
 [node name="Bridge" type="CollisionPolygon2D" parent="OccultTerrain"]
 polygon = PackedVector2Array(144, 144, 184, 144, 184, 156, 144, 156)
 
-[node name="BridgeSurface" type="Polygon2D" parent="OccultTerrain"]
-color = Color(0.28, 0.81, 0.76, 1)
-polygon = PackedVector2Array(144, 144, 184, 144, 184, 156, 144, 156)
+[node name="BridgeSurface" type="Sprite2D" parent="OccultTerrain"]
+position = Vector2(164, 150)
+texture = ExtResource("4")
 
 [node name="Pillar" type="CollisionPolygon2D" parent="OccultTerrain"]
 polygon = PackedVector2Array(28, 112, 44, 112, 44, 144, 28, 144)
 
-[node name="PillarSurface" type="Polygon2D" parent="OccultTerrain"]
-color = Color(0.28, 0.81, 0.76, 1)
-polygon = PackedVector2Array(28, 112, 44, 112, 44, 144, 28, 144)
+[node name="PillarSurface" type="Sprite2D" parent="OccultTerrain"]
+position = Vector2(36, 128)
+texture = ExtResource("5")
 
 [node name="OccultPreview" type="Node2D" parent="."]
 visible = false
 
-[node name="BridgeOutline" type="Line2D" parent="OccultPreview"]
-points = PackedVector2Array(144, 144, 184, 144, 184, 156, 144, 156)
-closed = true
-width = 1.0
-default_color = Color(0.44, 0.83, 0.78, 0.6)
+[node name="BridgeOutline" type="Sprite2D" parent="OccultPreview"]
+position = Vector2(164, 150)
+texture = ExtResource("6")
 
-[node name="PillarOutline" type="Line2D" parent="OccultPreview"]
-points = PackedVector2Array(28, 112, 44, 112, 44, 144, 28, 144)
-closed = true
-width = 1.0
-default_color = Color(0.44, 0.83, 0.78, 0.6)
+[node name="PillarOutline" type="Sprite2D" parent="OccultPreview"]
+position = Vector2(36, 128)
+texture = ExtResource("7")
 
 [node name="RealityController" type="Node" parent="."]
 script = ExtResource("3")

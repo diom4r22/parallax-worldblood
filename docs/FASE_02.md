@@ -10,7 +10,7 @@ El cambio conserva el impulso. La cadencia de 180 ms empieza al aceptar un cambi
 
 ## Encargo visual para Gemini
 
-Preparar una comparativa de Revelación en el perfil A, con el mismo encuadre a 320 × 180 y tres lecturas: Manifiesta, observación desde Manifiesta y tránsito confirmado a Oculta. Mantener el piso en y=144, el puente en x=144–184 y el pilar en x=28–44. La muestra debe distinguir por forma o relleno qué superficie es transitable. Los colores y contornos de la escena actual son provisionales.
+Preparar una comparativa de Revelación en el perfil A, con el mismo encuadre a 320 × 180 y tres lecturas: Manifiesta, observación desde Manifiesta y tránsito confirmado a Oculta. Mantener el piso en y=144, el puente en x=144–184 y el pilar en x=28–44. La muestra debe distinguir por forma o relleno qué superficie es transitable. La escena incorpora los cuatro sprites provisionales de la entrega `06c4898`. Los sprites de observación y los sólidos comparten anclajes y siguen el estado de realidad. La prueba manual de lectura en movimiento está pendiente.
 
 ## Validación
 

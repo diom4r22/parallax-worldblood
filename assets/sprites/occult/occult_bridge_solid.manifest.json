@@ -16,7 +16,7 @@
   "loop": null,
   "scroll_scale": 1.0,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Fase 2, sprite runtime del puente solido en Oculta L alineado con docs/FASE_02.md y docs/ART_BIBLE.md; sin material externo ni simbolos culturales reales)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "Sprite runtime 40x12 para OccultTerrain (puente solido). Bloque petreo 100% opaco con borde superior continuo de alto contraste en fila y=0 (a ras del piso en world y=144), biseles laterales de anclaje en x=0..1 y x=38..39 y canal luminoso en y=6 (world y=150). Anclaje en room_02_revelacion.tscn: Sprite2D con centered=false en position=(144, 144) (o centered=true en (164, 150)), manteniendo Bridge CollisionPolygon2D (144..184, 144..156).",
   "art_profile": "A",
   "model_version": "fase02_revelacion_v01",

@@ -16,7 +16,7 @@
   "loop": null,
   "scroll_scale": 1.0,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Fase 2, sprite runtime del pilar solido en Oculta L alineado con docs/FASE_02.md y docs/ART_BIBLE.md; sin material externo ni simbolos culturales reales)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "Sprite runtime 16x32 para OccultTerrain (pilar solido). Monolito petreo 100% opaco con capitel biselado, ranura luminosa central (x=7..8) y zocalo apoyado en fila y=31 sobre la cota y=144. Anclaje en room_02_revelacion.tscn: base en (36, 144) con Sprite2D centered=true en position=(36, 128) (o centered=false en (28, 112), equivalente a position=(36, 144) con offset=Vector2(0, -16)), manteniendo Pillar CollisionPolygon2D (28..44, 112..144).",
   "art_profile": "A",
   "model_version": "fase02_revelacion_v01",
