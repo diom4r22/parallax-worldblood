@@ -16,12 +16,12 @@
   "loop": null,
   "scroll_scale": null,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Fase 1, Opción C provisional alineada con docs/ART_BIBLE.md y docs/VISUAL_CONTEXT.md)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "Pose lateral estática mirando a la derecha (Opción C: trenza con broche de hueso, capelina carmesí ceniza/arena, faldón partido y hoja ceremonial corta curva). Pies en fila y=23 centrados en x=11..12 para encajar con CollisionShape2D 12x20.",
   "art_profile": "A",
   "model_version": "option_c_v01",
   "reference_capture": "assets/previews/fase01_llegada_preview_320x180.png",
-  "review_notes": "Validada en preview nativa 320x180 y hoja x2/x5 (assets/previews/fase01_llegada_preview.png); pendiente captura en motor tras integración de Codex.",
+  "review_notes": "Validada en preview nativa 320x180 y hoja x2/x5 (assets/previews/fase01_llegada_preview.png); pendiente captura en motor tras integración de Codex. Integrado en Llegada. Importación y suite headless aprobadas en Godot 4.7.2-stable. Captura y revisión manual pendientes.",
   "approval_by": null,
   "native_pixel_grid": true
 }

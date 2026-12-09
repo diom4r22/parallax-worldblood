@@ -16,12 +16,12 @@
   "loop": null,
   "scroll_scale": 1.0,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Fase 1, suelo provisional sin costura horizontal alineado con docs/ART_BIBLE.md)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "Tile 16x16 con borde superior continuo de alto contraste (y=0..2), sombra de corte (y=3) y mampostería oscura escalonada sin juntas verticales en x=0/x=15 para repetición horizontal limpia.",
   "art_profile": "A",
   "model_version": "fase01_floor_v01",
   "reference_capture": "assets/previews/fase01_llegada_preview_320x180.png",
-  "review_notes": "Validada repetición horizontal sin costuras a 320x180 y 4x; pendiente captura en motor tras integración de Codex.",
+  "review_notes": "Validada repetición horizontal sin costuras a 320x180 y 4x; pendiente captura en motor tras integración de Codex. Integrado en Llegada. Importación y suite headless aprobadas en Godot 4.7.2-stable. Captura y revisión manual pendientes.",
   "approval_by": null,
   "native_pixel_grid": true
 }

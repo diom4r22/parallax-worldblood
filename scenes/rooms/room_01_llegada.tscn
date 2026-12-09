@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/rooms/room_01_llegada.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2"]
 
+[ext_resource type="Texture2D" path="res://assets/tilesets/floor_placeholder.png" id="3"]
+
 [node name="Room01Llegada" type="Node2D"]
 script = ExtResource("1")
 
@@ -19,16 +21,28 @@ collision_mask = 0
 [node name="LeftPlatform" type="CollisionPolygon2D" parent="Terrain"]
 polygon = PackedVector2Array(0, 144, 144, 144, 144, 180, 0, 180)
 
-[node name="LeftSurface" type="Polygon2D" parent="Terrain/LeftPlatform"]
-color = Color(0.32, 0.38, 0.43, 1)
-polygon = PackedVector2Array(0, 144, 144, 144, 144, 180, 0, 180)
+[node name="LeftSurface" type="TextureRect" parent="Terrain/LeftPlatform"]
+texture_repeat = 2
+offset_left = 0.0
+offset_top = 144.0
+offset_right = 144.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("3")
+stretch_mode = 1
 
 [node name="RightPlatform" type="CollisionPolygon2D" parent="Terrain"]
 polygon = PackedVector2Array(184, 144, 320, 144, 320, 180, 184, 180)
 
-[node name="RightSurface" type="Polygon2D" parent="Terrain/RightPlatform"]
-color = Color(0.32, 0.38, 0.43, 1)
-polygon = PackedVector2Array(184, 144, 320, 144, 320, 180, 184, 180)
+[node name="RightSurface" type="TextureRect" parent="Terrain/RightPlatform"]
+texture_repeat = 2
+offset_left = 184.0
+offset_top = 144.0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("3")
+stretch_mode = 1
 
 [node name="SpawnPoint" type="Marker2D" parent="."]
 position = Vector2(68, 134)

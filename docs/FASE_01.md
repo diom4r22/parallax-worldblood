@@ -23,4 +23,5 @@ Usar píxeles nativos del perfil A. Adjuntar una vista previa y una ficha por re
 ## Registro inicial
 
 - Las nueve comprobaciones automatizadas de la sala pasaron en Godot 4.7.2-stable con entradas simuladas.
-- Pendientes: entrega e integración visual, captura y comprobación manual de controles con teclado y mando físico.
+- La entrega visual de `2b919e4` se integró en Llegada. El sprite apoya en `(0, 10)` local y el tile se repite desde `y = 144`. La importación y las nueve comprobaciones automatizadas volvieron a pasar en Godot 4.7.2-stable.
+- Pendientes: captura en Godot y comprobación manual del cruce, de los bordes y del reinicio con teclado y mando físico.
