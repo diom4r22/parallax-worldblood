@@ -22,3 +22,20 @@ Consultar las páginas 4–5, 7 y 48 del [Plan Maestro de Producción](docs/Para
 - **Integración para Codex:**
   - `player_placeholder.png`: pose lateral estática mirando a la derecha basada en la **Opción C**, pies apoyados en la fila inferior (`y = 23`, centrados en `x = 11..12`), lista para alinear con el `CollisionShape2D` (`12 × 20`) de `scenes/player/player.tscn` manteniendo el `bottom_center` en `y = +10`.
   - `floor_placeholder.png`: tile `16 × 16` con borde superior claro (`#B5A68E`) para leer la superficie y el corte de la brecha de `40 px`, con mampostería continua en horizontal sin costuras en `x = 0` / `x = 15`.
+
+## Entrega · Fase 2 (`draft`, comparativa de Revelación)
+
+Comparativa visual de [Revelación](scenes/rooms/room_02_revelacion.tscn) en perfil **A** (`320 × 180`), conservando exactamente el mismo encuadre e hitos arquitectónicos de **A02 · Umbral de las Terrazas** y las coordenadas bloqueadas (`piso y = 144`, `puente x = 144..183 / y = 144..155`, `pilar x = 28..43 / y = 112..143`, `guerrero en SpawnPoint (68, 134)`):
+
+| Recurso | Ruta de entrega | Dimensiones | Pivote | Estado |
+| --- | --- | --- | --- | --- |
+| Estado 1 · Manifiesta | `assets/previews/fase02_revelacion_01_manifiesta_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `draft` |
+| Estado 2 · Vista de Oculta (`E`) | `assets/previews/fase02_revelacion_02_observacion_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `draft` |
+| Estado 3 · Oculta transitable (`L`) | `assets/previews/fase02_revelacion_03_oculta_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `draft` |
+| Hoja comparativa (color + escala de grises) | `assets/previews/fase02_revelacion_comparativa.png` | `1040 × 1160` (`PNG RGBA`, `2×/3×/4×` nearest) | `—` | `draft` |
+
+- **Manifiestos JSON:** [fase02_revelacion_01_manifiesta_320x180.manifest.json](assets/previews/fase02_revelacion_01_manifiesta_320x180.manifest.json), [fase02_revelacion_02_observacion_320x180.manifest.json](assets/previews/fase02_revelacion_02_observacion_320x180.manifest.json), [fase02_revelacion_03_oculta_320x180.manifest.json](assets/previews/fase02_revelacion_03_oculta_320x180.manifest.json) y [fase02_revelacion_comparativa.manifest.json](assets/previews/fase02_revelacion_comparativa.manifest.json).
+- **Señales visuales propuestas (legibles por forma y valor incluso en escala de grises):**
+  - **Manifiesta:** atmósfera cálida de terrazas al atardecer (`#6B543A / #A98E58`), hueco abierto entre `x = 144..183` hacia la esclusa oscura, zona despejada en `x = 28..43` e insignia HUD circular sólida.
+  - **Observación (`E`, no transitable):** velo periférico cian tenue, destello ocular en el guerrero e interior **hueco** en puente y pilar (el abismo y la mampostería trasera siguen visibles a través de un tramado diagonal mínimo), contorno **discontinuo** `1 px` con esquineros y separación de `1 px` respecto a ambos bordes del acantilado para que nunca parezca pisable; insignia HUD círculo + ojo punteado.
+  - **Oculta (`L`, sólida y transitable):** transformación arquitectónica con conductos divinos encendidos en terrazas y nichos; el **puente** pasa a ser un bloque pétreo **100 % opaco**, anclado físicamente a ambos labios del acantilado con borde superior continuo de alto contraste a ras de `y = 144` y canal luminoso en `y = 150`; el **pilar** se vuelve un monolito opaco con capitel biselado, zócalo y sombra de contacto en `y = 144`; insignia HUD de ojo abstracto iluminado.
