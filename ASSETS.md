@@ -51,3 +51,19 @@ Comparativa visual de [Revelación](scenes/rooms/room_02_revelacion.tscn) en per
 
 - **Manifiestos JSON:** [occult_bridge_observe.manifest.json](assets/sprites/occult/occult_bridge_observe.manifest.json), [occult_bridge_solid.manifest.json](assets/sprites/occult/occult_bridge_solid.manifest.json), [occult_pillar_observe.manifest.json](assets/sprites/occult/occult_pillar_observe.manifest.json) y [occult_pillar_solid.manifest.json](assets/sprites/occult/occult_pillar_solid.manifest.json).
 - **Notas de integración para Codex:** en `occult_bridge_observe.png` las columnas `x = 0` y `x = 39` son transparentes para conservar separación visual de `1 px` respecto a las plataformas y mantener visible el hueco detrás; en `occult_bridge_solid.png` y `occult_pillar_solid.png` todo el rectángulo de colisión (`Bridge` `144..184 × 144..156`, `Pillar` `28..44 × 112..144`) es opaco sin modificar las formas físicas de la escena.
+
+## Entrega · Fase 3 (`concept_only`, primer corte del Custodio del Tributo)
+
+Tira conceptual de 5 viñetas a escala nativa en perfil **A** (`320 × 180`), alineada con [FASE_03_COMBATE.md](docs/FASE_03_COMBATE.md) y **A02 · Umbral de las Terrazas** (`piso y = 144`, guerrero en `(96, 144)`, Custodio del Tributo en `(176, 144)`, zona candidata `x = 80..175 / y = 112..143`):
+
+| Recurso | Ruta de entrega | Dimensiones | Pivote | Estado |
+| --- | --- | --- | --- | --- |
+| Viñeta 1 · Aviso en Manifiesta (`650 ms`) | `assets/previews/fase03_custodio_01_aviso_manifiesta_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 2 · Impacto en Manifiesta | `assets/previews/fase03_custodio_02_impacto_manifiesta_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 3 · Recuperación normal | `assets/previews/fase03_custodio_03_recuperacion_normal_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 4 · Eco desde Oculta | `assets/previews/fase03_custodio_04_eco_oculta_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 5 · Apertura por cambio preciso (`800 ms`) | `assets/previews/fase03_custodio_05_apertura_precisa_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Tira comparativa (color + escala de grises) | `assets/previews/fase03_custodio_corte_tira_comparativa.png` | `1336 × 1940` (`PNG RGBA`, `2×` nearest) | `—` | `concept_only` |
+
+- **Manifiestos JSON:** [fase03_custodio_01_aviso_manifiesta_320x180.manifest.json](assets/previews/fase03_custodio_01_aviso_manifiesta_320x180.manifest.json), [fase03_custodio_02_impacto_manifiesta_320x180.manifest.json](assets/previews/fase03_custodio_02_impacto_manifiesta_320x180.manifest.json), [fase03_custodio_03_recuperacion_normal_320x180.manifest.json](assets/previews/fase03_custodio_03_recuperacion_normal_320x180.manifest.json), [fase03_custodio_04_eco_oculta_320x180.manifest.json](assets/previews/fase03_custodio_04_eco_oculta_320x180.manifest.json), [fase03_custodio_05_apertura_precisa_320x180.manifest.json](assets/previews/fase03_custodio_05_apertura_precisa_320x180.manifest.json) y [fase03_custodio_corte_tira_comparativa.manifest.json](assets/previews/fase03_custodio_corte_tira_comparativa.manifest.json).
+- **Lectura sin audio ni color:** círculo sólido sobre la zona = origen en **Manifiesta**; marca discontinua (`Aviso`) vs. media luna llena y barra continua en el suelo (`Impacto`) vs. marca apagada con postura cerrada (`Recuperación normal`) vs. contorno hueco sin relleno bajo corchetes punteados (`Eco desde Oculta`) vs. silueta abierta hacia atrás + núcleo expuesto luminoso + retícula/rombo superior + destello junto al guerrero (`Apertura por cambio preciso`).
