@@ -9,6 +9,7 @@ func _init() -> void:
 
 func _run() -> void:
 	var room := preload("res://scenes/rooms/room_02_revelacion.tscn").instantiate()
+	room.save_path = ""
 	root.add_child(room)
 	var player := room.get_node("Player") as Player
 	var reality := room.get_node("RealityController") as RealityController

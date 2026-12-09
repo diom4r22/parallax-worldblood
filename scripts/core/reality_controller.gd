@@ -28,12 +28,12 @@ func setup(player: Player) -> void:
 	_probe.size = (_collider.shape as RectangleShape2D).size - Vector2.ONE
 
 
-func reset() -> void:
+func reset(restore_occult: bool = false) -> void:
 	_cooldown = 0.0
 	_request_left = 0.0
-	in_occult = false
+	in_occult = restore_occult
 	observing = false
-	_player.collision_mask = _base_mask
+	_player.collision_mask = (_base_mask | OCCULT_LAYER) if in_occult else _base_mask
 	changed.emit()
 
 
