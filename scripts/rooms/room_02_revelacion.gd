@@ -1,0 +1,44 @@
+extends "res://scripts/rooms/room_01_llegada.gd"
+
+const REJECTION_NOTICE := "Cambio bloqueado por terreno"
+
+@onready var reality: RealityController = $RealityController
+@onready var occult_solids: Node2D = $OccultTerrain
+@onready var occult_preview: Node2D = $OccultPreview
+@onready var reality_label: Label = $Interface/Reality
+
+
+func _ready() -> void:
+	reality.setup(player)
+	reality.changed.connect(_update_reality)
+	reality.rejected.connect(_show_rejection)
+	_update_reality()
+
+
+func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("reset_room") or player.global_position.y > 196.0:
+		super._physics_process(delta)
+		return
+	reality.step(delta)
+
+
+func reset_room(message: String = "") -> void:
+	super.reset_room(message)
+	reality.reset()
+
+
+func _update_reality() -> void:
+	if status.text == REJECTION_NOTICE:
+		status.text = ""
+	occult_solids.visible = reality.in_occult
+	occult_preview.visible = reality.observing
+	if reality.in_occult:
+		reality_label.text = "Oculta · terreno sólido"
+	elif reality.observing:
+		reality_label.text = "Manifiesta · vista de Oculta"
+	else:
+		reality_label.text = "Manifiesta"
+
+
+func _show_rejection() -> void:
+	status.text = REJECTION_NOTICE
