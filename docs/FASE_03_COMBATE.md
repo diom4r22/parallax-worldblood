@@ -31,3 +31,30 @@ Diomar aprobó la lectura de las señales en la [tira de `2fb9184`](../assets/pr
 La primera prueba jugable usará una arena de bloques. Cuando se preparen los sprites de juego, mantener el filo bien definido y atenuar el relleno del arco al cruzar la silueta del guerrero para que se vea su reacción. Se comprobará en Godot la lectura en movimiento antes de aprobar el arte de juego.
 
 Referencias: [Plan Maestro](Parallax_Plan_Maestro_Produccion.pdf), [contrato compartido](contracts/phase_00_shared.md) y [manifiesto de ejemplo](asset_manifest.example.json).
+
+## Arena jugable y medidas verificadas
+
+Abrir [room_03_custodio.tscn](../scenes/rooms/room_03_custodio.tscn) y pulsar **F6**. El corte se repite. Usar **L/LB** para cambiar de realidad y **J/X** cerca del Custodio durante la apertura para confirmar un contraataque. **R/Select** reinicia la prueba. Los controles de movimiento son los de Llegada.
+
+| Elemento | Medida en el laboratorio |
+| --- | --- |
+| Encuadre y suelo | 320 × 180, perfil A, suelo en y = 144 |
+| Guerrero y Custodio | Apoyos en (96, 144) y (176, 144). La silueta base de bloques del Custodio ocupa 16 × 32. |
+| Corte local | Rectángulo (80, 112), 96 × 32. Afecta Manifiesta y aplica como máximo un punto de daño por corte. |
+| Aviso e impacto | 650 ms y 100 ms (39 y 6 pasos a 60 Hz). |
+| Recuperación y apertura | Recuperación normal de 450 ms. Cambio preciso en los 120 ms anteriores al impacto y apertura de 800 ms desde el impacto (48 pasos a 60 Hz). |
+
+La suite verifica en motor la duración de las fases, el daño por plano y alcance, la diferencia entre cambio temprano y preciso, y que sea posible llegar desde el punto inicial y aprovechar la apertura. Queda por evaluar a mano si los avisos dan tiempo a reaccionar con teclado y mando. La arena conserva el arte de bloques durante esa prueba.
+
+## Entrega de sprites provisionales
+
+- **Custodio:** poses de aviso, impacto, recuperación y apertura. Propuesta de celda 48 × 48 con pivote inferior central **(24, 48)**, anclado en **(176, 144)**. El volumen de 16 × 32 cumple la función de referencia del torso y el apoyo en el prototipo.
+- **Corte:** aviso, impacto y eco separados. Lienzo **96 × 32** con pivote en la esquina superior izquierda **(0, 0)**, anclado a **(80, 112)**. Conservar el filo nítido y bajar el relleno para que se siga viendo al guerrero.
+- Entregar PNG RGBA nativos con manifiesto y estado `draft` en `assets/sprites/bosses/custodio/` y `assets/vfx/custodio/`. Las medidas de escena se verificaron en motor. La celda artística de 48 × 48 es una propuesta inicial.
+
+Validación en Godot 4.7.2:
+
+```sh
+godot --headless --path . --editor --import
+godot --headless --path . --script res://tests/verify_custodio.gd
+```

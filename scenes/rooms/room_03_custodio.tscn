@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_01_llegada.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/rooms/room_03_custodio.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/core/reality_controller.gd" id="3"]
+
+[node name="Room03Custodio" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Backdrop" parent="." index="1"]
+z_index = -1
+
+[node name="SpawnPoint" parent="." index="3"]
+position = Vector2(96, 134)
+
+[node name="Player" parent="." index="4"]
+position = Vector2(96, 134)
+
+[node name="Controls" parent="Interface" index="1"]
+text = "A/D Mover · Espacio Saltar · L Cambiar · J Contraatacar · R Reiniciar"
+
+[node name="Combat" type="Label" parent="Interface" index="2"]
+offset_left = 8.0
+offset_top = 21.0
+offset_right = 312.0
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="ArenaFloor" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="FillGap" type="CollisionPolygon2D" parent="ArenaFloor"]
+polygon = PackedVector2Array(144, 144, 184, 144, 184, 180, 144, 180)
+
+[node name="Surface" type="Polygon2D" parent="ArenaFloor"]
+color = Color(0.27, 0.3, 0.34, 1)
+polygon = PackedVector2Array(0, 144, 320, 144, 320, 180, 0, 180)
+z_index = 1
+
+[node name="CustodianAnchor" type="Marker2D" parent="."]
+position = Vector2(176, 144)
+
+[node name="RealityController" type="Node" parent="."]
+script = ExtResource("3")
