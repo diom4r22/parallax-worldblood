@@ -17,12 +17,19 @@ func _run() -> void:
 	await _frames(3)
 	_check(_arena.player.is_on_floor(), "Inicio seguro en suelo común")
 
+	_check(_arena.custodian_pose.global_position + Vector2(0, 24) + _arena.custodian_pose.offset
+		== Vector2(176, 144) and _arena.cut_vfx.global_position == Vector2(80, 112)
+		and not _arena.cut_vfx.centered, "Pivotes y anclajes de los dos sprites")
+
 	await _until_phase(Combat.Phase.WARNING)
+	_check(_has_art("warning", "warning"), "Pose y aviso en Manifiesta")
 	var warning_frames := await _count_phase(Combat.Phase.WARNING)
 	_check(warning_frames == 39, "Aviso: 39 pasos de física a 60 Hz (650 ms)")
+	_check(_has_art("impact", "impact"), "Impacto con el arco relleno en Manifiesta")
 	var impact_frames := await _count_phase(Combat.Phase.IMPACT)
 	_check(impact_frames == 6, "Impacto: 6 pasos de física a 60 Hz (100 ms)")
 	_check(_arena.health == 3, "Un mismo corte en Manifiesta aplica un solo punto de daño")
+	_check(_has_art("recovery", ""), "Recuperación sin barrido visible")
 	var recovery_frames := await _count_phase(Combat.Phase.RECOVERY)
 	_check(recovery_frames == 27, "Recuperación normal: 27 pasos de física a 60 Hz (450 ms)")
 
@@ -37,6 +44,7 @@ func _run() -> void:
 	await _tap("shift_reality")
 	await _until_phase(Combat.Phase.IMPACT)
 	_check(_arena.reality.in_occult and _arena.health == 4, "Un cambio temprano evita el daño local")
+	_check(_has_art("impact", "echo"), "El impacto en Oculta muestra el eco hueco")
 	await _until_phase(Combat.Phase.RECOVERY)
 	_check(_arena.phase == Combat.Phase.RECOVERY, "El cambio temprano da recuperación normal")
 
@@ -50,6 +58,7 @@ func _run() -> void:
 	_check(_arena.phase == Combat.Phase.WARNING, "La apertura espera al impacto")
 	await _until_phase(Combat.Phase.OPENING)
 	_check(_arena.reality.in_occult and _arena.health == 4, "Cambio preciso abre el núcleo en el impacto")
+	_check(_has_art("opening", "echo"), "El eco acompaña el inicio de la apertura")
 	var opening_frames := await _cross_and_counter()
 	_check(_arena.counters == 1, "Se puede llegar desde el inicio y contraatacar una vez en la apertura")
 	_check(opening_frames == 48, "Apertura: 48 pasos de física a 60 Hz (800 ms)")
@@ -58,6 +67,14 @@ func _run() -> void:
 	_check(not _arena.reality.in_occult and _arena.health == 4 and _arena.counters == 0
 		and _arena.phase == Combat.Phase.WAIT, "Reiniciar limpia el estado del duelo")
 	quit(1 if _failed else 0)
+
+
+func _has_art(pose: String, effect: String) -> bool:
+	var pose_matches := _arena.custodian_pose.texture.resource_path.get_file() == "custodio_%s.png" % pose
+	if effect.is_empty():
+		return pose_matches and not _arena.cut_vfx.visible
+	return (pose_matches and _arena.cut_vfx.visible
+		and _arena.cut_vfx.texture.resource_path.get_file() == "custodio_cut_%s.png" % effect)
 
 
 func _cross_and_counter() -> int:
@@ -71,6 +88,8 @@ func _cross_and_counter() -> int:
 			sent_counter = true
 		await physics_frame
 		frames += 1
+		if frames == 6:
+			_check(_has_art("opening", ""), "El eco termina tras el impacto y se mantiene el núcleo expuesto")
 	Input.action_release("counterattack")
 	Input.action_release("move_right")
 	return frames

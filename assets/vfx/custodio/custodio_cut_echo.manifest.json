@@ -16,7 +16,7 @@
   "loop": null,
   "scroll_scale": 1.0,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Fase 3, VFX provisional del eco en Oculta alineado con docs/FASE_03_COMBATE.md; sin material externo ni simbolos culturales reales)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "VFX de eco desde Oculta (100 ms) 96x32 con pivote top_left (0, 0). Anclar en (80, 112) (Sprite2D centered=false en (80, 112), o centered=true en (128, 128)). Interior 100% hueco sin relleno de impacto, perimetro y media luna discontinuos en 1 px y circulo solido entre corchetes punteados en (2, 1) indicando Manifiesta como plano de origen.",
   "art_profile": "A",
   "model_version": "fase03_custodio_v01",

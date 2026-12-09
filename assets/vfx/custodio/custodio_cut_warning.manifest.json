@@ -16,7 +16,7 @@
   "loop": null,
   "scroll_scale": 1.0,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Fase 3, VFX provisional de aviso del corte alineado con docs/FASE_03_COMBATE.md; sin material externo ni simbolos culturales reales)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "VFX de aviso (650 ms) 96x32 con pivote top_left (0, 0). Anclar en (80, 112) (Sprite2D centered=false en (80, 112), o centered=true en (128, 128)). Contorno discontinuo 1 px, banda discontinua en y=30..31 con remates en extremos, tres cheurones hacia la izquierda, tramado tenue y circulo solido en (3, 1) para identificar origen en Manifiesta.",
   "art_profile": "A",
   "model_version": "fase03_custodio_v01",

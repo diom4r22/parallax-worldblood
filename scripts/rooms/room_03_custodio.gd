@@ -11,6 +11,16 @@ const OPENING_TIME := 0.80
 const PLAYER_HEALTH := 4
 const ATTACK_ZONE := Rect2(80, 112, 96, 32)
 
+const RECOVERY_POSE := preload("res://assets/sprites/bosses/custodio/custodio_recovery.png")
+const POSES := {
+	Phase.WARNING: preload("res://assets/sprites/bosses/custodio/custodio_warning.png"),
+	Phase.IMPACT: preload("res://assets/sprites/bosses/custodio/custodio_impact.png"),
+	Phase.OPENING: preload("res://assets/sprites/bosses/custodio/custodio_opening.png"),
+}
+const CUT_WARNING := preload("res://assets/vfx/custodio/custodio_cut_warning.png")
+const CUT_IMPACT := preload("res://assets/vfx/custodio/custodio_cut_impact.png")
+const CUT_ECHO := preload("res://assets/vfx/custodio/custodio_cut_echo.png")
+
 var phase := Phase.WAIT
 var phase_left := START_DELAY
 var health := PLAYER_HEALTH
@@ -23,11 +33,14 @@ var _counter_used := false
 @onready var reality: RealityController = $RealityController
 @onready var combat_label: Label = $Interface/Combat
 @onready var custodian_anchor: Marker2D = $CustodianAnchor
+@onready var custodian_pose: Sprite2D = $CustodianAnchor/Pose
+@onready var cut_vfx: Sprite2D = $CutVfx
 @onready var player_collider: CollisionShape2D = $Player/CollisionShape2D
 
 
 func _ready() -> void:
 	reality.setup(player)
+	cut_vfx.position = ATTACK_ZONE.position
 	player.motion_resolved.connect(_resolve_after_movement)
 	_update_display()
 
@@ -128,42 +141,22 @@ func _update_display() -> void:
 			cue = "Núcleo expuesto · J en Oculta" if not _counter_used else "Apertura aprovechada"
 	combat_label.text = "%s  |  Vida %d/%d  |  Contraataques %d\n%s" % [
 		reality_name, health, PLAYER_HEALTH, counters, cue]
-	queue_redraw()
+	_update_sprites()
 
 
-func _draw() -> void:
-	if not is_instance_valid(custodian_anchor):
-		return
-	var base := custodian_anchor.position
-	var body := Color("a9a498") if not reality.in_occult or phase == Phase.OPENING else Color("657381")
-	draw_rect(Rect2(base + Vector2(-8, -32), Vector2(16, 32)), body)
+func _update_sprites() -> void:
+	custodian_pose.texture = POSES.get(phase, RECOVERY_POSE)
+	custodian_pose.modulate.a = 0.55 if reality.in_occult and phase != Phase.OPENING else 1.0
+
+	var effect: Texture2D
 	match phase:
 		Phase.WARNING:
-			draw_line(base + Vector2(5, -18), base + Vector2(8, -41), body, 3.0)
-			_draw_attack_outline(Color("dcbf81"), 5.0)
+			effect = CUT_WARNING
 		Phase.IMPACT:
-			if reality.in_occult:
-				_draw_attack_outline(Color("a3b9be"), 4.0)
-			else:
-				draw_rect(ATTACK_ZONE, Color(1.0, 0.73, 0.47, 0.15))
-				draw_line(Vector2(80, 143), Vector2(176, 143), Color("ffe5b4"), 2.0)
-				draw_circle(Vector2(87, 106), 3.0, Color("ffe5b4"))
+			effect = CUT_ECHO if reality.in_occult else CUT_IMPACT
 		Phase.OPENING:
-			draw_line(base + Vector2(-8, -24), base + Vector2(-18, -32), body, 3.0)
-			draw_line(base + Vector2(8, -24), base + Vector2(18, -32), body, 3.0)
-			var core := base + Vector2(0, -20)
-			draw_colored_polygon(PackedVector2Array([
-				core + Vector2.UP * 6, core + Vector2.RIGHT * 6,
-				core + Vector2.DOWN * 6, core + Vector2.LEFT * 6]), Color("f3faf1"))
-		_:
-			draw_line(base + Vector2(-7, -15), base + Vector2(-14, -3), body, 3.0)
-
-
-func _draw_attack_outline(color: Color, dash: float) -> void:
-	var top_left := ATTACK_ZONE.position
-	var bottom_right := ATTACK_ZONE.end - Vector2(1, 1)
-	var corners := [top_left, Vector2(bottom_right.x, top_left.y), bottom_right,
-		Vector2(top_left.x, bottom_right.y)]
-	for i in range(corners.size()):
-		draw_dashed_line(corners[i], corners[(i + 1) % corners.size()], color, 1.0, dash)
-	draw_circle(Vector2(87, 106), 3.0, color)
+			# The opening begins at impact, so the echo still plays for the original impact interval.
+			if reality.in_occult and phase_left > OPENING_TIME - IMPACT_TIME + 0.000001:
+				effect = CUT_ECHO
+	cut_vfx.texture = effect
+	cut_vfx.visible = effect != null

@@ -44,7 +44,7 @@ Abrir [room_03_custodio.tscn](../scenes/rooms/room_03_custodio.tscn) y pulsar **
 | Aviso e impacto | 650 ms y 100 ms (39 y 6 pasos a 60 Hz). |
 | Recuperación y apertura | Recuperación normal de 450 ms. Cambio preciso en los 120 ms anteriores al impacto y apertura de 800 ms desde el impacto (48 pasos a 60 Hz). |
 
-La suite verifica en motor la duración de las fases, el daño por plano y alcance, la diferencia entre cambio temprano y preciso, y que sea posible llegar desde el punto inicial y aprovechar la apertura. Queda por evaluar a mano si los avisos dan tiempo a reaccionar con teclado y mando. La arena conserva el arte de bloques durante esa prueba.
+La suite verifica en motor la duración de las fases, el daño por plano y alcance, la diferencia entre cambio temprano y preciso, y que sea posible llegar desde el punto inicial y aprovechar la apertura. Queda por evaluar a mano si los avisos dan tiempo a reaccionar con teclado y mando. La geometría de la arena sigue siendo de bloques. Las poses y los efectos de la entrega `05bf4f7` se integraron con los anclajes indicados abajo.
 
 ## Entrega de sprites provisionales
 
@@ -58,3 +58,5 @@ Validación en Godot 4.7.2:
 godot --headless --path . --editor --import
 godot --headless --path . --script res://tests/verify_custodio.gd
 ```
+
+La integración aprobó 46 comprobaciones automatizadas (9 de Llegada, 8 de Revelación, 9 de persistencia y 20 del Custodio). La suite del Custodio verifica qué textura corresponde a cada fase y la duración del eco que acompaña el inicio de la apertura. Queda pendiente la revisión visual en movimiento.
