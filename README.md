@@ -7,6 +7,8 @@ Godot 4.7.2-stable · GDScript · Lienzo lógico de 320 × 180.
 
 El proyecto abre **Llegada**, una sala de laboratorio para caminar, saltar, aterrizar, caer y reiniciar. El personaje y el suelo se dibujan con formas de Godot. El cambio de realidad y el combate corresponden a etapas posteriores del [Plan Maestro de Producción](docs/Parallax_Plan_Maestro_Produccion.pdf). La fase 1 está en la página 7.
 
+El [encargo de fase 1](docs/FASE_01.md) reúne la entrega de Gemini y las pruebas de cierre. La [Biblia Artística v2.0](docs/ART_BIBLE.md) describe el objetivo de producción. [AGENTS.md](AGENTS.md) y [GEMINI.md](GEMINI.md) aplican esas referencias al trabajo del repositorio.
+
 ## Jugar y validar
 
 Abre [project.godot](project.godot) en Godot y pulsa **F5**.
