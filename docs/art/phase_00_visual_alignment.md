@@ -1,12 +1,12 @@
 # Etapa 00 · Alineación visual y auditoría de dirección artística
 
 **Responsable** · Antigravity (dirección artística y producción visual).  
-**Base auditada** · Rama `studio/f00-20261209-115511-031750` (base declarada en el informe técnico de Codex: commit `969a08265c07922c76148284663f10ddca6f519d`). Revisión cruzada contra [docs/contracts/phase_00.md](../contracts/phase_00.md), [docs/ART_BIBLE.md](../ART_BIBLE.md), [docs/VISUAL_CONTEXT.md](../VISUAL_CONTEXT.md), [docs/FASE_01.md](../FASE_01.md), [ASSETS.md](../../ASSETS.md), [docs/GDD_MASTER.txt](../GDD_MASTER.txt), [docs/PRODUCTION_PLAN.txt](../PRODUCTION_PLAN.txt), [docs/Parallax_Biblia_Artistica_v2.pdf](../Parallax_Biblia_Artistica_v2.pdf) y los ocho archivos PNG en [docs/visual_refs/](../visual_refs/).
+**Base auditada** · Rama `studio/f00-20261209-122515-654047`, commit `a093613495e0e3012259d20501d85983602d57d4` (el informe original partió de `969a08265c07922c76148284663f10ddca6f519d`). Revisión cruzada contra el informe técnico actualizado de Codex ([docs/contracts/phase_00.md](../contracts/phase_00.md)), la memoria compartida ([docs/contracts/phase_00_shared.md](../contracts/phase_00_shared.md)), [docs/ART_BIBLE.md](../ART_BIBLE.md), [docs/VISUAL_CONTEXT.md](../VISUAL_CONTEXT.md), [docs/FASE_01.md](../FASE_01.md), [ASSETS.md](../../ASSETS.md), [docs/asset_manifest.example.json](../asset_manifest.example.json), la configuración y escenas activas y los ocho archivos PNG en [docs/visual_refs/](../visual_refs/).
 
-**Alcance y limitaciones declaradas** · Esta entrega es exclusivamente de auditoría visual y documental para la Etapa 00. No se produjeron assets, escenas ni código, y no se modificó el informe técnico de Codex.
-- **Inspección visual directa:** se inspeccionaron directamente los **8 PNG** de `docs/visual_refs/` y las **52 páginas** (incluidas las muestras cromáticas territoriales) de [Parallax_Biblia_Artistica_v2.pdf](../Parallax_Biblia_Artistica_v2.pdf).
-- **Fuentes textuales:** el GDD Maestro v1.0 y el Plan Maestro de Producción se auditaron mediante sus copias textuales íntegras ([GDD_MASTER.txt](../GDD_MASTER.txt) y [PRODUCTION_PLAN.txt](../PRODUCTION_PLAN.txt)), sin abrir directamente sus PDF originales en esta revisión.
-- **Validación en motor:** no se ejecutó Godot ni se tomaron capturas en motor; la verificación real de renderizado, filtrado `nearest`, escala entera y rendimiento queda pendiente para la Etapa 01 y posteriores.
+**Alcance y limitaciones declaradas** · Esta entrega es exclusivamente de auditoría visual y documental para la Etapa 00. No se produjeron assets, escenas ni código, y no se modificó el informe técnico ni la memoria compartida.
+- **Inspección visual directa:** se inspeccionaron directamente los **8 PNG** de `docs/visual_refs/`.
+- **Fuentes documentales y PDF:** esta actualización cotejó directamente `docs/ART_BIBLE.md`, `docs/VISUAL_CONTEXT.md`, `docs/FASE_01.md`, `ASSETS.md`, `docs/contracts/phase_00.md`, `docs/contracts/phase_00_shared.md`, `project.godot`, `room_01_llegada.tscn` y `player.tscn`. No se abrieron directamente los tres PDF maestros (`Parallax_Worldblood_GDD_Maestro_v1.0.pdf`, `Parallax_Plan_Maestro_Produccion.pdf`, `Parallax_Biblia_Artistica_v2.pdf`) ni se releyeron íntegramente `GDD_MASTER.txt` y `PRODUCTION_PLAN.txt` en esta pasada, apoyándose en la auditoría documental consolidada y las citas verificadas de los informes vigentes.
+- **Validación en motor:** aunque Codex confirmó la disponibilidad de Godot `4.7.2.stable.official.ed1daf0bf` en el entorno, por el alcance documental de la Etapa 00 no se ejecutó la importación, la suite `tests/verify_prototype.gd`, las pruebas físicas ni capturas o mediciones de rendimiento; toda validación en motor queda pendiente para la Etapa 01 y posteriores.
 
 ---
 
@@ -36,7 +36,7 @@ La inspección directa de [project.godot](../../project.godot), [room_01_llegada
 | Elemento | Estado verificado en el worktree | Implicación visual inmediata |
 | --- | --- | --- |
 | Configuración de pantalla ([project.godot](../../project.godot)) | Viewport lógico **320 × 180** (Perfil A), ventana 1280 × 720, `canvas_items`, escala entera, `default_texture_filter = 0`, `snap_2d_transforms_to_pixel = true`, `snap_2d_vertices_to_pixel = true`, renderizador `gl_compatibility`. | La Fase 01 debe respetar estrictamente el Perfil A (píxeles nativos 1×). Cualquier migración al Perfil B (`640 × 360`) es posterior y requiere aprobación de Diomar. |
-| Sala activa ([room_01_llegada.tscn](../../scenes/rooms/room_01_llegada.tscn)) | Cámara fija en `(160, 90)`. Fondo plano `Polygon2D` gris azulado oscuro `(0.09, 0.11, 0.14)`. Dos plataformas grises `(0.32, 0.38, 0.43)` con borde superior en `y = 144` y brecha de **40 px** (`x = 144` a `x = 184`). Etiquetas `Label` por defecto para estado y controles. | Terreno y fondo son *graybox* puro. La brecha de 40 px y la cota `y = 144` son contratos físicos inalterables en Fase 01. |
+| Sala activa ([room_01_llegada.tscn](../../scenes/rooms/room_01_llegada.tscn)) | Cámara fija en `(160, 90)`. Fondo plano `Polygon2D` gris azulado oscuro `(0.09, 0.11, 0.14)`. Dos plataformas grises `(0.32, 0.38, 0.43)` con borde superior en `y = 144` y profundidad de `36 px` (`y = 144..180`): izquierda `x = 0..144` y derecha `x = 184..320` (brecha exacta de **40 px**). Etiquetas `Label` por defecto para estado y controles. | Terreno y fondo son *graybox* puro. La brecha de 40 px y la cota `y = 144` son contratos físicos inalterables en Fase 01. Además, `x = 184` cae a **8 px** de la cuadrícula global de `16 px` y la profundidad es `36 px` (2,25 tiles): el dibujo del suelo deberá anclarse o recortarse por plataforma para coincidir exactamente con los sólidos. |
 | Protagonista ([player.tscn](../../scenes/player/player.tscn)) | `CharacterBody2D` en `(68, 134)` con colisionador rectangular `12 × 20` (apoyo físico local en `(0, 10)`) y `Polygon2D` beige `(0.88, 0.75, 0.55)` de 12 × 20 px. | El sprite provisional de Fase 01 (`24 × 24`) debe alinear la planta de los pies exactamente al apoyo local `(0, 10)` sin alterar el colisionador. |
 | Recursos gráficos (`assets/`) | Solo contiene `.gitkeep`. No existen PNG de juego, tilesets, animaciones, VFX, audio ni manifiestos reales. | Todo el arte de producción y las muestras provisionales están por crear a partir de la Fase 01. |
 
@@ -103,7 +103,8 @@ Para evitar ambigüedades entre el prototipo activo y la producción comercial, 
 | **4. Mixels, bloom cegador y artefactos IA** | `action_adventure` mezcla HD pictórico con pixel art; `01`/`02` usan haz blanco cegador y texto IA corrupto. | Aplicar control estricto de cuadrícula nativa (sin *mixels*), evitar pantallas blancas o haces que tapen al héroe, y prohibir texto generado dentro de sprites o fondos. |
 | **5. Generalización cultural ("fusión indígena")** | Texto de `3x2_grid` propone *"Fusión auténtica de culturas indigenas"*. | Rechazar esa formulación. Aplicar la regla de `AGENTS.md` y `ART_BIBLE.md`: ficción claramente declarada e investigación documentada por pueblo y contexto cuando exista referencia específica. |
 | **6. Convivencia Perfil A vs. Perfil B y rutas de carpetas** | El repositorio activo corre en Perfil A con rutas `assets/`; la Biblia fija Perfil B y el Plan propone `art/`. | En Fase 01 usar Perfil A y `assets/` tal como ordenan [FASE_01.md](../FASE_01.md) y [ASSETS.md](../../ASSETS.md). Documentar la migración a Perfil B y la estructura final antes de la Etapa 04 / Puerta de Calidad. |
-| **7. Falta de validación visual en motor** | Godot no estuvo disponible en el entorno durante la Etapa 00. | No certificar contraste, escala entera ni 60 FPS hasta obtener capturas reales y mediciones en Godot en 1080p. |
+| **7. Desfase de cuadrícula en la plataforma derecha de Llegada** | En `room_01_llegada.tscn`, el borde derecho de la brecha está en `x = 184` (desfase de `8 px` respecto a la cuadrícula global de `16 px`) y el terreno tiene `36 px` de alto. | Diseñar `floor_placeholder.png` (`16 × 16`) con repetición horizontal sin costura y cuerpo inferior limpio que soporte anclaje o recorte por plataforma sin alterar la brecha de `40 px` ni desalinear el borde visual respecto al colisionador. |
+| **8. Validación visual y rendimiento aún pendientes en motor** | Aunque `godot 4.7.2-stable` ya está verificado en el entorno, el alcance documental de la Etapa 00 excluye la ejecución del motor. | No certificar contraste, encaje de píxeles, escala entera ni 60 FPS hasta ejecutar importación, suite, capturas reales en Godot y mediciones en 1080p en sus respectivas etapas. |
 
 ---
 
@@ -123,7 +124,7 @@ En plena concordancia con [docs/contracts/phase_00.md](../contracts/phase_00.md)
   2. **Oculta:** conductos y arquitectura del tributo revelados tras la piedra, presencias divinas y paso oculto.
   3. **Rota:** puente fragmentado, vacío y bloques suspendidos claramente diferenciados del fondo.
   4. **Corrompida:** invasión orgánica de *Worldblood*, pulsación y amenaza activa.
-- **Entregables de cierre de esta puerta:** héroe aprobado con locomoción/ataque/daño/muerte/cambio, un enemigo regional completo con señales legibles, tileset nativo, 5–7 capas de fondo vivo, VFX, audio separado, HUD personalizado y evidencia a 1080p (capturas con/sin HUD y registro real de rendimiento).
+- **Entregables de cierre de esta puerta:** héroe aprobado con locomoción/ataque/daño/muerte/cambio, un enemigo regional completo con señales legibles, tileset nativo, capas de fondo vivo (de 5 a 7 cuando aporten profundidad), VFX, audio separado, HUD personalizado (con iconos y cadencias validadas por Diomar) y evidencia a 1080p (capturas con/sin HUD y registro real de rendimiento).
 
 ---
 
@@ -152,7 +153,7 @@ Rutas y contratos fijados por [docs/FASE_01.md](../FASE_01.md) y [ASSETS.md](../
 | `asset_id` sugerido | Tipo | Ruta obligatoria | Especificación | `art_profile` | Estado objetivo |
 | --- | --- | --- | --- | --- | --- |
 | `a02_player_placeholder_a` | Sprite estático (pose lateral derecha) | `assets/sprites/player/player_placeholder.png` | PNG RGBA `24 × 24`, fondo transparente, píxel nativo 1×, pivote centrado entre los pies alineable a `(0, 10)` local. | `A` | `draft` |
-| `a02_floor_placeholder_a` | Tile de suelo modular | `assets/tilesets/floor_placeholder.png` | PNG RGBA `16 × 16`, borde superior inequívoco para `y = 144`, repetición horizontal sin costura, lectura clara en el borde de la brecha de 40 px. | `A` | `draft` |
+| `a02_floor_placeholder_a` | Tile de suelo modular | `assets/tilesets/floor_placeholder.png` | PNG RGBA `16 × 16`, borde superior inequívoco para `y = 144`, repetición horizontal sin costura y cuerpo inferior apto para anclaje/recorte por plataforma (`x = 184`, altura `36 px`) manteniendo legible la brecha de 40 px. | `A` | `draft` |
 | `a02_llegada_preview_a` | Captura/composición de referencia | `docs/art/previews/phase_01_llegada_preview.png` *(propuesta)* | Vista previa a `320 × 180` (y copia 3× sin suavizado si ayuda a revisión) mostrando guerrero + suelo sobre el encuadre de Llegada, acompañada de manifiestos JSON. | `A` | `concept_only` / `draft` |
 
 ### Lote B · Semilla de producción comercial (Perfil B · Etapa 04 y Puerta de Calidad)
@@ -176,15 +177,16 @@ Se iniciará únicamente tras validar la Fase 01 y aprobar la migración/escala 
 ## 9. Registro de cierre de Etapa 00 y plan inmediato para Fase 01
 
 ### Entendimiento compartido (Antigravity ↔ Codex)
-- Ambos agentes coinciden en el canon, el inventario real del repositorio (laboratorio `Llegada` en Perfil A sin sistemas de Parallax, combate ni guardado en el árbol activo), la separación de contratos entre física y presentación, y la distinción entre la sección narrativa de Etapa 04 (`A02 · Umbral de las Terrazas`) y la futura sala de referencia artística con 4 realidades en Perfil B.
-- Ambos agentes registraron las mismas discrepancias clave en `docs/visual_refs/` (rejillas de 6 paneles llamadas 2×2, menciones a 3 realidades, estética europea de `"SERAPHIM OF THE FRACTURED"` y ausencia de validación real en Godot).
+- Ambos agentes coinciden en el canon, el inventario real del repositorio (laboratorio `Llegada` en Perfil A sin sistemas de Parallax, combate ni guardado en el árbol activo, con desfase de `8 px` en el borde `x = 184` respecto a la cuadrícula de `16 px`), la separación de contratos entre física y presentación, y la distinción entre la sección narrativa de Etapa 04 (`A02 · Umbral de las Terrazas`) y la futura sala de referencia artística con 4 realidades en Perfil B.
+- Ambos agentes registraron las mismas discrepancias clave en `docs/visual_refs/` (rejillas de 6 paneles llamadas 2×2, menciones a 3 realidades, estética europea de `"SERAPHIM OF THE FRACTURED"` y ausencia de validación de juego ejecutada durante la Etapa 00).
+- Las propuestas de la Biblia sobre número de capas (5–7 cuando aporten profundidad), cadencias de animación, iconos de realidad, ubicación y enemigo de la sala comercial quedan sujetas a validación práctica y aprobación de Diomar.
 
 ### Bloqueos y pendientes de Etapa 00
 1. **Aprobación del director:** falta la revisión cruzada final y la aprobación explícita de Diomar Alexis Arias Albarracín para declarar cerrada la Etapa 00.
-2. **Entorno Godot ausente:** no fue posible ejecutar importación, suite automatizada ni verificación visual en motor durante esta auditoría.
+2. **Validación en motor pendiente (sin bloqueo de binario):** Codex confirmó `godot 4.7.2-stable` en el entorno, resolviendo el bloqueo previo de localización; la importación, la suite, las pruebas con teclado y mando físico, las capturas y el perfilado quedan para la Fase 01 y posteriores.
 3. **Procedencia y licencias:** cualquier entrega visual futura deberá registrar su origen y licencia reales en el `manifest` (nunca inventarlos).
 
 ### Plan inmediato de Antigravity para la Fase 01
 1. Producir `assets/sprites/player/player_placeholder.png` (`24 × 24` RGBA, pose lateral derecha, silueta legible del guerrero provisional con apoyo centrado en los pies, Perfil A, estado `draft`).
-2. Producir `assets/tilesets/floor_placeholder.png` (`16 × 16` RGBA, borde superior nítido y repetición horizontal sin costura, Perfil A, estado `draft`).
+2. Producir `assets/tilesets/floor_placeholder.png` (`16 × 16` RGBA, borde superior nítido, repetición horizontal sin costura y tolerancia a anclaje/recorte por plataforma para cubrir `y = 144..180` y `x = 184..320`, Perfil A, estado `draft`).
 3. Entregar una vista previa a `320 × 180` demostrando la lectura del personaje, el suelo y la brecha de 40 px, junto con las dos fichas de `manifest` completas para que Codex las integre en `room_01_llegada.tscn` y `player.tscn` y ejecute las pruebas reales en Godot con teclado y mando físico.
