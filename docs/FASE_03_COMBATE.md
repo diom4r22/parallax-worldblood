@@ -1,0 +1,27 @@
+# Fase 3 · Primer corte del Custodio del Tributo
+
+Este encargo define una muestra visual para un laboratorio de combate del **Umbral de las Terrazas (A02)**. La escena jugable y sus tiempos efectivos se validarán en Godot. Para la primera entrega, usar un solo ataque local y trabajar en **perfil A, 320 × 180**.
+
+## Plano provisional para la muestra
+
+- Cámara fija y suelo común a **y = 144**. Composición lateral, con el guerrero a la izquierda y el Custodio mirando hacia él.
+- Anclajes iniciales para el encuadre: pies del guerrero en **(96, 144)** y base del Custodio en **(176, 144)**. Mantenerlos en todas las viñetas.
+- Zona candidata de impacto: **x = 80–176, y = 112–144**, con el límite derecho e inferior excluidos. Mostrar esa misma extensión en el aviso y en el impacto. Estas coordenadas sirven para el mockup y se calibrarán con colisiones en motor.
+
+## Señales
+
+| Momento | Qué debe entender el jugador | Propuesta para la muestra |
+| --- | --- | --- |
+| Aviso · 650 ms iniciales | El Custodio prepara un corte hacia la izquierda. La franja marcada en el suelo indica dónde llegará. | Pose de anticipación visible y marca discontinua en la zona de alcance. |
+| Impacto | El corte está activo ahora. Puede alcanzar al jugador dentro de la zona si sigue en Manifiesta. | Arco nítido dentro del alcance anunciado y trazo continuo durante el impacto. |
+| Recuperación normal | El corte terminó y el Custodio tarda un momento en recuperar la postura. | Baja el brazo y se apaga la marca del suelo. El núcleo sigue cubierto. |
+| Cambio preciso | Un cambio aceptado a Oculta en los últimos 120 ms antes del impacto abre la oportunidad si al llegar el golpe el jugador sigue en Oculta y evitó el daño de ese ataque. | Al confirmar el resultado en el impacto, añadir una señal breve junto al guerrero y mostrar el núcleo expuesto durante una apertura inicial de 800 ms. Distinguirlo de la recuperación normal por silueta y símbolo. |
+| Plano del ataque | El corte pertenece a Manifiesta. En Oculta se puede ver su eco mientras ocurre en Manifiesta. | Icono de círculo sólido junto al aviso para identificar el origen. Desde Oculta, dibujar el eco con contorno discontinuo y sin relleno de impacto. No usar únicamente el color para comunicar el plano. |
+
+Los tiempos son puntos de partida. Codex comprobará el orden entre tránsito e impacto, el daño único por ataque y que la apertura se confirme en el impacto. La ola, la descarga resonante y los sprites de producción tienen sus propias tareas.
+
+## Entrega para Gemini
+
+Una tira de bocetos a escala nativa con el mismo encuadre: **aviso en Manifiesta → impacto en Manifiesta → recuperación normal → eco en Oculta → apertura por cambio preciso**. Añadir una lectura en escala de grises. Entregar como `concept_only` bajo `assets/previews/`, con manifiesto que indique `art_profile: A`, dimensiones y procedencia. La prueba de lectura es que Diomar pueda identificar **dónde pega**, **cuándo pega**, **en qué plano pega** y **cuándo se abre el contraataque**, sin depender de audio ni color.
+
+Referencias: [Plan Maestro](Parallax_Plan_Maestro_Produccion.pdf), [contrato compartido](contracts/phase_00_shared.md) y [manifiesto de ejemplo](asset_manifest.example.json).
