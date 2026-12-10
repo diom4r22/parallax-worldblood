@@ -87,15 +87,15 @@ Integrados en `room_03_custodio.tscn`. Las poses y los efectos son provisionales
 
 ### Entrega · Fase 3 (`concept_only`, ola baja del Custodio del Tributo)
 
-Tira conceptual de 4 viñetas en perfil **A** (`320 × 180`), alineada con [FASE_03_OLA_BAJA.md](docs/FASE_03_OLA_BAJA.md) (`suelo y = 144`, Custodio en `(176, 144)`, ola de `16 × 8` desde `y = 136` hasta `y = 144` avanzando hacia la izquierda a `156 px/s` con frentes en `x = 160, 112, 72`):
+Tira conceptual de 4 viñetas en perfil **A** (`320 × 180`), alineada con [FASE_03_OLA_BAJA.md](docs/FASE_03_OLA_BAJA.md) (`suelo y = 144`, Custodio en `(176, 144)`, ola de `16 × 8` desde `y = 136` hasta `y = 144` avanzando hacia la izquierda a `156 px/s` con frentes en `x = 160, 92, 72`):
 
 | Recurso | Ruta de entrega | Dimensiones | Pivote | Estado |
 | --- | --- | --- | --- | --- |
 | Viñeta 1 · Aviso bajo en Oculta (`550 ms`) | `assets/previews/fase03_custodio_ola_01_aviso_oculta_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
 | Viñeta 2 · Salida de la ola (`x = 160`) | `assets/previews/fase03_custodio_ola_02_salida_x160_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
-| Viñeta 3 · Guerrero saltando por encima (`x = 112`) | `assets/previews/fase03_custodio_ola_03_salto_x112_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 3 · Guerrero saltando por encima (`x = 92`) | `assets/previews/fase03_custodio_ola_03_salto_x92_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
 | Viñeta 4 · Eco desde Manifiesta (`x = 72`) | `assets/previews/fase03_custodio_ola_04_eco_manifiesta_x72_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
 | Tira comparativa (color + escala de grises) | `assets/previews/fase03_custodio_ola_baja_tira_comparativa.png` | `1336 × 1556` (`PNG RGBA`, `2×` nearest) | `—` | `concept_only` |
 
-- **Manifiestos JSON:** [fase03_custodio_ola_01_aviso_oculta_320x180.manifest.json](assets/previews/fase03_custodio_ola_01_aviso_oculta_320x180.manifest.json), [fase03_custodio_ola_02_salida_x160_320x180.manifest.json](assets/previews/fase03_custodio_ola_02_salida_x160_320x180.manifest.json), [fase03_custodio_ola_03_salto_x112_320x180.manifest.json](assets/previews/fase03_custodio_ola_03_salto_x112_320x180.manifest.json), [fase03_custodio_ola_04_eco_manifiesta_x72_320x180.manifest.json](assets/previews/fase03_custodio_ola_04_eco_manifiesta_x72_320x180.manifest.json) y [fase03_custodio_ola_baja_tira_comparativa.manifest.json](assets/previews/fase03_custodio_ola_baja_tira_comparativa.manifest.json).
+- **Manifiestos JSON:** [fase03_custodio_ola_01_aviso_oculta_320x180.manifest.json](assets/previews/fase03_custodio_ola_01_aviso_oculta_320x180.manifest.json), [fase03_custodio_ola_02_salida_x160_320x180.manifest.json](assets/previews/fase03_custodio_ola_02_salida_x160_320x180.manifest.json), [fase03_custodio_ola_03_salto_x92_320x180.manifest.json](assets/previews/fase03_custodio_ola_03_salto_x92_320x180.manifest.json), [fase03_custodio_ola_04_eco_manifiesta_x72_320x180.manifest.json](assets/previews/fase03_custodio_ola_04_eco_manifiesta_x72_320x180.manifest.json) y [fase03_custodio_ola_baja_tira_comparativa.manifest.json](assets/previews/fase03_custodio_ola_baja_tira_comparativa.manifest.json).
 - **Lectura sin rótulos ni audio:** postura agachada golpeando al suelo + cresta afilada de `16 × 8` a ras de `y = 144` con aire completamente despejado encima (`«salta»`); icono de **ojo abstracto** identifica **Oculta** como plano de origen; desde **Manifiesta** (HUD circular sólido) la ola se dibuja como contorno hueco discontinuo con el ojo entre corchetes.
