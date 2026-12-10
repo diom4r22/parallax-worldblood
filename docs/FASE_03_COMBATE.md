@@ -64,3 +64,13 @@ La integración aprobó 46 comprobaciones automatizadas (9 de Llegada, 8 de Reve
 Gemini reportó que revisó la arena en ejecución en `67b1ace` (Godot 4.7.2-stable, OpenGL, 1280 × 720) y volvió a obtener 46/46 comprobaciones. Confirmó que el guerrero se conserva visible a través del barrido, el núcleo se distingue mientras coincide con el eco y después de que este desaparece, y los sprites mantienen sus anclajes sin recortes. El reporte de seis capturas queda referenciado por nombre (`fase03_custodio_validacion_motor.md`).
 
 Queda pendiente la prueba manual de ritmo de Diomar con teclado y mando físico. Durante el aviso, probar un cambio temprano y uno preciso. Comprobar si hay tiempo para distinguir la apertura, acercarse y contraatacar.
+
+## Prueba manual · Aviso en dos tiempos
+
+La prueba de Diomar identificó dos problemas: el aviso estático no indicaba cuándo cambiar, y la apertura no explicaba cómo entrar en alcance. Esta iteración conserva los 650 ms de aviso y amplía la ventana precisa de 120 a **180 ms como prueba**.
+
+1. Durante la primera parte del aviso, el Custodio levanta el arma y muestra el alcance. Al abrirse la ventana aparece **[ L / LB ]** junto al Custodio y el HUD muestra **Cambia ahora**.
+2. Si el guerrero esquiva desde la zona del corte antes de la indicación, el impacto muestra **Cambio temprano · esquiva sin apertura**. Si cambia durante la indicación, el núcleo se abre al impacto.
+3. Tras la apertura, el HUD muestra **acércate al Custodio** hasta que el guerrero entra en alcance. Entonces indica **J / X ahora**. La apertura dura 800 ms.
+
+Las 52 comprobaciones automatizadas pasaron en Godot 4.7.2, incluidas las del inicio de la señal, el cambio temprano y la indicación de alcance. Diomar puede comparar varias repeticiones con teclado y mando. La decisión sobre una pose de punto crítico se toma tras esa prueba.

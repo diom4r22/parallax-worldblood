@@ -6,7 +6,7 @@ const START_DELAY := 0.50
 const WARNING_TIME := 0.65
 const IMPACT_TIME := 0.10
 const RECOVERY_TIME := 0.45
-const PRECISE_WINDOW := 0.12
+const PRECISE_WINDOW := 0.18
 const OPENING_TIME := 0.80
 const PLAYER_HEALTH := 4
 const ATTACK_ZONE := Rect2(80, 112, 96, 32)
@@ -28,6 +28,7 @@ var counters := 0
 
 var _hurt_this_cut := false
 var _precise_candidate := false
+var _early_shift := false
 var _counter_used := false
 
 @onready var reality: RealityController = $RealityController
@@ -35,6 +36,7 @@ var _counter_used := false
 @onready var custodian_anchor: Marker2D = $CustodianAnchor
 @onready var custodian_pose: Sprite2D = $CustodianAnchor/Pose
 @onready var cut_vfx: Sprite2D = $CutVfx
+@onready var precise_prompt: Label = $CustodianAnchor/PrecisePrompt
 @onready var player_collider: CollisionShape2D = $Player/CollisionShape2D
 
 
@@ -55,9 +57,10 @@ func _physics_process(delta: float) -> void:
 	phase_left = maxf(0.0, phase_left - delta)
 	var was_in_occult := reality.in_occult
 	reality.step(delta)
-	if (phase == Phase.WARNING and not was_in_occult and reality.in_occult
-			and phase_left <= PRECISE_WINDOW and _in_attack_zone()):
-		_precise_candidate = true
+	if phase == Phase.WARNING and was_in_occult != reality.in_occult:
+		var escaped_zone := reality.in_occult and _in_attack_zone()
+		_precise_candidate = escaped_zone and _is_precise_window()
+		_early_shift = escaped_zone and not _precise_candidate
 
 	if phase_left > 0.000001:
 		return
@@ -66,11 +69,14 @@ func _physics_process(delta: float) -> void:
 			_set_phase(Phase.WARNING, WARNING_TIME)
 		Phase.WARNING:
 			_set_phase(Phase.IMPACT, IMPACT_TIME)
+			if _early_shift and reality.in_occult:
+				status.text = "Cambio temprano · esquiva sin apertura"
 		Phase.IMPACT:
 			_set_phase(Phase.RECOVERY, RECOVERY_TIME)
 		Phase.RECOVERY, Phase.OPENING:
 			_hurt_this_cut = false
 			_precise_candidate = false
+			_early_shift = false
 			_counter_used = false
 			_set_phase(Phase.WAIT, START_DELAY)
 
@@ -102,6 +108,7 @@ func reset_room(message: String = "") -> void:
 	counters = 0
 	_hurt_this_cut = false
 	_precise_candidate = false
+	_early_shift = false
 	_counter_used = false
 	_set_phase(Phase.WAIT, START_DELAY)
 	_update_display()
@@ -123,6 +130,10 @@ func _counter_zone() -> Rect2:
 	return Rect2(custodian_anchor.position + Vector2(-28, -32), Vector2(56, 32))
 
 
+func _is_precise_window() -> bool:
+	return phase == Phase.WARNING and phase_left <= PRECISE_WINDOW
+
+
 func _in_attack_zone() -> bool:
 	return ATTACK_ZONE.intersects(_player_bounds())
 
@@ -130,15 +141,23 @@ func _in_attack_zone() -> bool:
 func _update_display() -> void:
 	var reality_name := "Oculta" if reality.in_occult else "Manifiesta"
 	var cue := ""
+	precise_prompt.visible = _is_precise_window() and not reality.in_occult
 	match phase:
 		Phase.WARNING:
-			cue = "Aviso · corte en Manifiesta"
+			cue = "Cambia ahora · L / LB" if precise_prompt.visible else "Aviso · corte en Manifiesta"
 		Phase.IMPACT:
 			cue = "Eco · origen Manifiesta" if reality.in_occult else "Impacto · Manifiesta"
 		Phase.RECOVERY:
 			cue = "Recuperación"
 		Phase.OPENING:
-			cue = "Núcleo expuesto · J en Oculta" if not _counter_used else "Apertura aprovechada"
+			if _counter_used:
+				cue = "Apertura aprovechada"
+			elif not reality.in_occult:
+				cue = "Núcleo expuesto · vuelve a Oculta"
+			elif _player_bounds().intersects(_counter_zone()):
+				cue = "Núcleo expuesto · J / X ahora"
+			else:
+				cue = "Núcleo expuesto · acércate al Custodio"
 	combat_label.text = "%s  |  Vida %d/%d  |  Contraataques %d\n%s" % [
 		reality_name, health, PLAYER_HEALTH, counters, cue]
 	_update_sprites()
