@@ -22,3 +22,65 @@ Consultar las páginas 4–5, 7 y 48 del [Plan Maestro de Producción](docs/Para
 - **Integración para Codex:**
   - `player_placeholder.png`: pose lateral estática mirando a la derecha basada en la **Opción C**, pies apoyados en la fila inferior (`y = 23`, centrados en `x = 11..12`), lista para alinear con el `CollisionShape2D` (`12 × 20`) de `scenes/player/player.tscn` manteniendo el `bottom_center` en `y = +10`.
   - `floor_placeholder.png`: tile `16 × 16` con borde superior claro (`#B5A68E`) para leer la superficie y el corte de la brecha de `40 px`, con mampostería continua en horizontal sin costuras en `x = 0` / `x = 15`.
+
+## Entrega · Fase 2 (`draft`, comparativa de Revelación)
+
+Comparativa visual de [Revelación](scenes/rooms/room_02_revelacion.tscn) en perfil **A** (`320 × 180`), conservando exactamente el mismo encuadre e hitos arquitectónicos de **A02 · Umbral de las Terrazas** y las coordenadas bloqueadas (`piso y = 144`, `puente x = 144..183 / y = 144..155`, `pilar x = 28..43 / y = 112..143`, `guerrero en SpawnPoint (68, 134)`):
+
+| Recurso | Ruta de entrega | Dimensiones | Pivote | Estado |
+| --- | --- | --- | --- | --- |
+| Estado 1 · Manifiesta | `assets/previews/fase02_revelacion_01_manifiesta_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `draft` |
+| Estado 2 · Vista de Oculta (`E`) | `assets/previews/fase02_revelacion_02_observacion_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `draft` |
+| Estado 3 · Oculta transitable (`L`) | `assets/previews/fase02_revelacion_03_oculta_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `draft` |
+| Hoja comparativa (color + escala de grises) | `assets/previews/fase02_revelacion_comparativa.png` | `1040 × 1160` (`PNG RGBA`, `2×/3×/4×` nearest) | `—` | `draft` |
+
+- **Manifiestos JSON:** [fase02_revelacion_01_manifiesta_320x180.manifest.json](assets/previews/fase02_revelacion_01_manifiesta_320x180.manifest.json), [fase02_revelacion_02_observacion_320x180.manifest.json](assets/previews/fase02_revelacion_02_observacion_320x180.manifest.json), [fase02_revelacion_03_oculta_320x180.manifest.json](assets/previews/fase02_revelacion_03_oculta_320x180.manifest.json) y [fase02_revelacion_comparativa.manifest.json](assets/previews/fase02_revelacion_comparativa.manifest.json).
+- **Señales visuales propuestas (legibles por forma y valor incluso en escala de grises):**
+  - **Manifiesta:** atmósfera cálida de terrazas al atardecer (`#6B543A / #A98E58`), hueco abierto entre `x = 144..183` hacia la esclusa oscura, zona despejada en `x = 28..43` e insignia HUD circular sólida.
+  - **Observación (`E`, no transitable):** velo periférico cian tenue, destello ocular en el guerrero e interior **hueco** en puente y pilar (el abismo y la mampostería trasera siguen visibles a través de un tramado diagonal mínimo), contorno **discontinuo** `1 px` con esquineros y separación de `1 px` respecto a ambos bordes del acantilado para que nunca parezca pisable; insignia HUD círculo + ojo punteado.
+  - **Oculta (`L`, sólida y transitable):** transformación arquitectónica con conductos divinos encendidos en terrazas y nichos; el **puente** pasa a ser un bloque pétreo **100 % opaco**, anclado físicamente a ambos labios del acantilado con borde superior continuo de alto contraste a ras de `y = 144` y canal luminoso en `y = 150`; el **pilar** se vuelve un monolito opaco con capitel biselado, zócalo y sombra de contacto en `y = 144`; insignia HUD de ojo abstracto iluminado.
+
+### Sprites runtime · Fase 2 (`draft`, puente y pilar de Revelación)
+
+| Recurso | Ruta de entrega | Dimensiones | Pivote | Anclaje en `room_02_revelacion.tscn` | Estado |
+| --- | --- | --- | --- | --- | --- |
+| Puente · Observación (`E`) | `assets/sprites/occult/occult_bridge_observe.png` | `40 × 12` (`PNG RGBA`, `1×`) | `top_left` | `centered = false` en `(144, 144)` (`centered = true` en `(164, 150)`) | `draft` |
+| Puente · Oculta sólida (`L`) | `assets/sprites/occult/occult_bridge_solid.png` | `40 × 12` (`PNG RGBA`, `1×`) | `top_left` | `centered = false` en `(144, 144)` (`centered = true` en `(164, 150)`), borde superior a ras en `y = 144` | `draft` |
+| Pilar · Observación (`E`) | `assets/sprites/occult/occult_pillar_observe.png` | `16 × 32` (`PNG RGBA`, `1×`) | `bottom_center` | Base en `(36, 144)`: `centered = true` en `(36, 128)` (`offset = (0, -16)` si `pos = (36, 144)`) | `draft` |
+| Pilar · Oculta sólida (`L`) | `assets/sprites/occult/occult_pillar_solid.png` | `16 × 32` (`PNG RGBA`, `1×`) | `bottom_center` | Base en `(36, 144)`: `centered = true` en `(36, 128)` (`offset = (0, -16)` si `pos = (36, 144)`), zócalo apoyado en `y = 144` | `draft` |
+
+- **Manifiestos JSON:** [occult_bridge_observe.manifest.json](assets/sprites/occult/occult_bridge_observe.manifest.json), [occult_bridge_solid.manifest.json](assets/sprites/occult/occult_bridge_solid.manifest.json), [occult_pillar_observe.manifest.json](assets/sprites/occult/occult_pillar_observe.manifest.json) y [occult_pillar_solid.manifest.json](assets/sprites/occult/occult_pillar_solid.manifest.json).
+- **Notas de integración para Codex:** en `occult_bridge_observe.png` las columnas `x = 0` y `x = 39` son transparentes para conservar separación visual de `1 px` respecto a las plataformas y mantener visible el hueco detrás; en `occult_bridge_solid.png` y `occult_pillar_solid.png` todo el rectángulo de colisión (`Bridge` `144..184 × 144..156`, `Pillar` `28..44 × 112..144`) es opaco sin modificar las formas físicas de la escena.
+
+## Entrega · Fase 3 (`concept_only`, primer corte del Custodio del Tributo)
+
+Tira conceptual de 5 viñetas a escala nativa en perfil **A** (`320 × 180`), alineada con [FASE_03_COMBATE.md](docs/FASE_03_COMBATE.md) y **A02 · Umbral de las Terrazas** (`piso y = 144`, guerrero en `(96, 144)`, Custodio del Tributo en `(176, 144)`, zona candidata `x = 80..175 / y = 112..143`):
+
+| Recurso | Ruta de entrega | Dimensiones | Pivote | Estado |
+| --- | --- | --- | --- | --- |
+| Viñeta 1 · Aviso en Manifiesta (`650 ms`) | `assets/previews/fase03_custodio_01_aviso_manifiesta_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 2 · Impacto en Manifiesta | `assets/previews/fase03_custodio_02_impacto_manifiesta_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 3 · Recuperación normal | `assets/previews/fase03_custodio_03_recuperacion_normal_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 4 · Eco desde Oculta | `assets/previews/fase03_custodio_04_eco_oculta_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 5 · Apertura por cambio preciso (`800 ms`) | `assets/previews/fase03_custodio_05_apertura_precisa_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Tira comparativa (color + escala de grises) | `assets/previews/fase03_custodio_corte_tira_comparativa.png` | `1336 × 1940` (`PNG RGBA`, `2×` nearest) | `—` | `concept_only` |
+
+- **Manifiestos JSON:** [fase03_custodio_01_aviso_manifiesta_320x180.manifest.json](assets/previews/fase03_custodio_01_aviso_manifiesta_320x180.manifest.json), [fase03_custodio_02_impacto_manifiesta_320x180.manifest.json](assets/previews/fase03_custodio_02_impacto_manifiesta_320x180.manifest.json), [fase03_custodio_03_recuperacion_normal_320x180.manifest.json](assets/previews/fase03_custodio_03_recuperacion_normal_320x180.manifest.json), [fase03_custodio_04_eco_oculta_320x180.manifest.json](assets/previews/fase03_custodio_04_eco_oculta_320x180.manifest.json), [fase03_custodio_05_apertura_precisa_320x180.manifest.json](assets/previews/fase03_custodio_05_apertura_precisa_320x180.manifest.json) y [fase03_custodio_corte_tira_comparativa.manifest.json](assets/previews/fase03_custodio_corte_tira_comparativa.manifest.json).
+- **Lectura sin audio ni color:** círculo sólido sobre la zona = origen en **Manifiesta**; marca discontinua (`Aviso`) vs. media luna llena y barra continua en el suelo (`Impacto`) vs. marca apagada con postura cerrada (`Recuperación normal`) vs. contorno hueco sin relleno bajo corchetes punteados (`Eco desde Oculta`) vs. silueta abierta hacia atrás + núcleo expuesto luminoso + retícula/rombo superior + destello junto al guerrero (`Apertura por cambio preciso`).
+
+### Sprites runtime · Fase 3 (`integrated`, Custodio del Tributo y corte local)
+
+| Recurso | Ruta de entrega | Dimensiones | Pivote | Anclaje en `room_03_custodio.tscn` | Estado |
+| --- | --- | --- | --- | --- | --- |
+| Custodio · Aviso (`650 ms`) | `assets/sprites/bosses/custodio/custodio_warning.png` | `48 × 48` (`PNG RGBA`, `1×`) | `bottom_center` (`24, 48`) | `CustodianAnchor (176, 144)` (`offset = (0, -24)` o `centered = true` en `(176, 120)`) | `integrated` |
+| Custodio · Impacto (`100 ms`) | `assets/sprites/bosses/custodio/custodio_impact.png` | `48 × 48` (`PNG RGBA`, `1×`) | `bottom_center` (`24, 48`) | `CustodianAnchor (176, 144)` (`offset = (0, -24)` o `centered = true` en `(176, 120)`) | `integrated` |
+| Custodio · Recuperación (`450 ms`) | `assets/sprites/bosses/custodio/custodio_recovery.png` | `48 × 48` (`PNG RGBA`, `1×`) | `bottom_center` (`24, 48`) | `CustodianAnchor (176, 144)` (`offset = (0, -24)` o `centered = true` en `(176, 120)`) | `integrated` |
+| Custodio · Apertura (`800 ms`) | `assets/sprites/bosses/custodio/custodio_opening.png` | `48 × 48` (`PNG RGBA`, `1×`) | `bottom_center` (`24, 48`) | `CustodianAnchor (176, 144)` (`offset = (0, -24)` o `centered = true` en `(176, 120)`) | `integrated` |
+| Corte · Aviso | `assets/vfx/custodio/custodio_cut_warning.png` | `96 × 32` (`PNG RGBA`, `1×`) | `top_left` (`0, 0`) | `Sprite2D` (`centered = false`) en `(80, 112)` (o `centered = true` en `(128, 128)`) | `integrated` |
+| Corte · Impacto | `assets/vfx/custodio/custodio_cut_impact.png` | `96 × 32` (`PNG RGBA`, `1×`) | `top_left` (`0, 0`) | `Sprite2D` (`centered = false`) en `(80, 112)` (o `centered = true` en `(128, 128)`), filo opaco y relleno tenue | `integrated` |
+| Corte · Eco desde Oculta | `assets/vfx/custodio/custodio_cut_echo.png` | `96 × 32` (`PNG RGBA`, `1×`) | `top_left` (`0, 0`) | `Sprite2D` (`centered = false`) en `(80, 112)` (o `centered = true` en `(128, 128)`), contorno hueco sin relleno | `integrated` |
+
+- **Manifiestos JSON:** [custodio_warning.manifest.json](assets/sprites/bosses/custodio/custodio_warning.manifest.json), [custodio_impact.manifest.json](assets/sprites/bosses/custodio/custodio_impact.manifest.json), [custodio_recovery.manifest.json](assets/sprites/bosses/custodio/custodio_recovery.manifest.json), [custodio_opening.manifest.json](assets/sprites/bosses/custodio/custodio_opening.manifest.json), [custodio_cut_warning.manifest.json](assets/vfx/custodio/custodio_cut_warning.manifest.json), [custodio_cut_impact.manifest.json](assets/vfx/custodio/custodio_cut_impact.manifest.json) y [custodio_cut_echo.manifest.json](assets/vfx/custodio/custodio_cut_echo.manifest.json).
+- **Notas de integración para Codex:** `custodio_recovery.png` sirve también para `Phase.WAIT`; en `custodio_cut_impact.png`, el filo es 100 % opaco hasta `x = 0` mientras el barrido interior usa alfa ≤ `0.20` para mantener visible al guerrero `(96, 144)` durante el impacto.
+
+Integrados en `room_03_custodio.tscn`. Las poses y los efectos son provisionales.

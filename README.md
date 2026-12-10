@@ -26,6 +26,10 @@ godot --headless --path . --editor --import
 godot --headless --path . --script res://tests/verify_prototype.gd
 ```
 
+## Fase 2 en pruebas
+
+La escena de [Revelación](docs/FASE_02.md) permite observar y atravesar Oculta. Ábrela con **F6** para probarla.
+
 ## Reparto de trabajo
 
 - **Diomar** decide el alcance y revisa la experiencia.

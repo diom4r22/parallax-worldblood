@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_01_llegada.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/rooms/room_02_revelacion.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/core/reality_controller.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/occult/occult_bridge_solid.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/occult/occult_pillar_solid.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/occult/occult_bridge_observe.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/occult/occult_pillar_observe.png" id="7"]
+
+[node name="Room02Revelacion" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Controls" parent="Interface" index="1"]
+text = "A/D Mover · Espacio Saltar · E Observar · L Cambiar · R Reiniciar"
+
+[node name="Reality" type="Label" parent="Interface" index="2"]
+offset_left = 8.0
+offset_top = 21.0
+offset_right = 312.0
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+
+[node name="OccultTerrain" type="StaticBody2D" parent="."]
+visible = false
+collision_layer = 2
+collision_mask = 0
+
+[node name="Bridge" type="CollisionPolygon2D" parent="OccultTerrain"]
+polygon = PackedVector2Array(144, 144, 184, 144, 184, 156, 144, 156)
+
+[node name="BridgeSurface" type="Sprite2D" parent="OccultTerrain"]
+position = Vector2(164, 150)
+texture = ExtResource("4")
+
+[node name="Pillar" type="CollisionPolygon2D" parent="OccultTerrain"]
+polygon = PackedVector2Array(28, 112, 44, 112, 44, 144, 28, 144)
+
+[node name="PillarSurface" type="Sprite2D" parent="OccultTerrain"]
+position = Vector2(36, 128)
+texture = ExtResource("5")
+
+[node name="OccultPreview" type="Node2D" parent="."]
+visible = false
+
+[node name="BridgeOutline" type="Sprite2D" parent="OccultPreview"]
+position = Vector2(164, 150)
+texture = ExtResource("6")
+
+[node name="PillarOutline" type="Sprite2D" parent="OccultPreview"]
+position = Vector2(36, 128)
+texture = ExtResource("7")
+
+[node name="RealityController" type="Node" parent="."]
+script = ExtResource("3")

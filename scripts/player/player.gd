@@ -1,6 +1,8 @@
 class_name Player
 extends CharacterBody2D
 
+signal motion_resolved
+
 @export_group("Movimiento")
 @export var move_speed: float = 108.0
 @export var acceleration: float = 1200.0
@@ -40,6 +42,7 @@ func _physics_process(delta: float) -> void:
 		_coyote_time = 0.0
 
 	move_and_slide()
+	motion_resolved.emit()
 
 
 func respawn_at(pos: Vector2) -> void:
