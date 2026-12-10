@@ -73,4 +73,8 @@ La prueba de Diomar identificó dos problemas: el aviso estático no indicaba cu
 2. Si el guerrero esquiva desde la zona del corte antes de la indicación, el impacto muestra **Cambio temprano · esquiva sin apertura**. Si cambia durante la indicación, el núcleo se abre al impacto.
 3. Tras la apertura, el HUD muestra **acércate al Custodio** hasta que el guerrero entra en alcance. Entonces indica **J / X ahora**. La apertura dura 800 ms.
 
-Las 52 comprobaciones automatizadas pasaron en Godot 4.7.2, incluidas las del inicio de la señal, el cambio temprano y la indicación de alcance. Diomar puede comparar varias repeticiones con teclado y mando. La decisión sobre una pose de punto crítico se toma tras esa prueba.
+Las 52 comprobaciones automatizadas pasaron en Godot 4.7.2, incluidas las del inicio de la señal, el cambio temprano y la indicación de alcance. 
+
+Diomar probó `cb88ad8` con teclado y registró `Contraataques 1`. Reportó que cuesta acertar al principio, pero que el ritmo le parece razonable para una etapa inicial. El primer corte queda validado con teclado y los 180 ms quedan como referencia provisional. Falta repetir con mando físico. Si en esa prueba cuesta detectar el momento de cambiar, se evaluará una pose de punto crítico antes de ajustar otra vez la duración.
+
+El siguiente ataque del Custodio es la [ola baja](FASE_03_OLA_BAJA.md). Su prueba debe distinguir el salto del cambio preciso que enseña el corte local.
