@@ -16,7 +16,7 @@
   "loop": null,
   "scroll_scale": 1.0,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Fase 3, VFX provisional de aviso en el suelo de la ola baja alineado con docs/FASE_03_OLA_BAJA.md; sin material externo ni simbolos culturales reales)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "Aviso fijo en el suelo (550 ms) de 16x8 con pivote top_left (0, 0). Anclar con Sprite2D centered=false en (160, 136) (o centered=true en (168, 140)), rasante sobre y=144. Fisura luminosa en la base, marcas discontinuas de origen y doble cheuron hacia la izquierda manteniendo despejado el aire superior.",
   "art_profile": "A",
   "model_version": "fase03_custodio_ola_v01",

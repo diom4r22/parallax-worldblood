@@ -100,16 +100,16 @@ Tira conceptual de 4 viñetas en perfil **A** (`320 × 180`), alineada con [FASE
 - **Manifiestos JSON:** [fase03_custodio_ola_01_aviso_oculta_320x180.manifest.json](assets/previews/fase03_custodio_ola_01_aviso_oculta_320x180.manifest.json), [fase03_custodio_ola_02_salida_x160_320x180.manifest.json](assets/previews/fase03_custodio_ola_02_salida_x160_320x180.manifest.json), [fase03_custodio_ola_03_salto_x92_320x180.manifest.json](assets/previews/fase03_custodio_ola_03_salto_x92_320x180.manifest.json), [fase03_custodio_ola_04_eco_manifiesta_x72_320x180.manifest.json](assets/previews/fase03_custodio_ola_04_eco_manifiesta_x72_320x180.manifest.json) y [fase03_custodio_ola_baja_tira_comparativa.manifest.json](assets/previews/fase03_custodio_ola_baja_tira_comparativa.manifest.json).
 - **Lectura sin rótulos ni audio:** postura agachada golpeando al suelo + cresta afilada de `16 × 8` a ras de `y = 144` con aire completamente despejado encima (`«salta»`); icono de **ojo abstracto** identifica **Oculta** como plano de origen; desde **Manifiesta** (HUD circular sólido) la ola se dibuja como contorno hueco discontinuo con el ojo entre corchetes.
 
-### Sprites runtime · Fase 3 (`draft`, ola baja del Custodio del Tributo)
+### Sprites runtime · Fase 3 (`integrated`, ola baja del Custodio del Tributo)
 
-Sprites provisionales (`art_profile: "A"`, `status: "draft"`, `native_pixel_grid: true`) listos para integrar en `scenes/rooms/room_03_custodio_ola.tscn`, siguiendo `docs/FASE_03_OLA_BAJA.md`:
+Sprites provisionales (`art_profile: "A"`, `status: "integrated"`, `native_pixel_grid: true`) integrados en `scenes/rooms/room_03_custodio_ola.tscn`, siguiendo `docs/FASE_03_OLA_BAJA.md`:
 
 | Pieza | Archivo | Dimensiones | Pivote / Anclaje Godot | Estado |
 | --- | --- | --- | --- | --- |
-| Pose baja del Custodio | `assets/sprites/bosses/custodio/custodio_wave_warning.png` | `48 × 48` | `bottom_center (24, 48)` → base en `(176, 144)` | `draft` |
-| Aviso en el suelo (550 ms) | `assets/vfx/custodio/custodio_wave_warning_ground.png` | `16 × 8` | `top_left (0, 0)` → fijo en `(160, 136)` | `draft` |
-| Ola sólida (Oculta) | `assets/vfx/custodio/custodio_wave_solid.png` | `16 × 8` | `top_left (0, 0)` → nace en `(160, 136)`, avanza a `-156 px/s` | `draft` |
-| Eco hueco (Manifiesta) | `assets/vfx/custodio/custodio_wave_echo.png` | `16 × 8` | `top_left (0, 0)` → mismo anclaje móvil que `custodio_wave_solid.png` | `draft` |
+| Pose baja del Custodio | `assets/sprites/bosses/custodio/custodio_wave_warning.png` | `48 × 48` | `bottom_center (24, 48)` → base en `(176, 144)` | `integrated` |
+| Aviso en el suelo (550 ms) | `assets/vfx/custodio/custodio_wave_warning_ground.png` | `16 × 8` | `top_left (0, 0)` → fijo en `(160, 136)` | `integrated` |
+| Ola sólida (Oculta) | `assets/vfx/custodio/custodio_wave_solid.png` | `16 × 8` | `top_left (0, 0)` → nace en `(160, 136)`, avanza a `-156 px/s` | `integrated` |
+| Eco hueco (Manifiesta) | `assets/vfx/custodio/custodio_wave_echo.png` | `16 × 8` | `top_left (0, 0)` → mismo anclaje móvil que `custodio_wave_solid.png` | `integrated` |
 
 - **Manifiestos JSON:** [custodio_wave_warning.manifest.json](assets/sprites/bosses/custodio/custodio_wave_warning.manifest.json), [custodio_wave_warning_ground.manifest.json](assets/vfx/custodio/custodio_wave_warning_ground.manifest.json), [custodio_wave_solid.manifest.json](assets/vfx/custodio/custodio_wave_solid.manifest.json) y [custodio_wave_echo.manifest.json](assets/vfx/custodio/custodio_wave_echo.manifest.json).
 

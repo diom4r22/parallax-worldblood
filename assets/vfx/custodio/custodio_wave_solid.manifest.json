@@ -16,7 +16,7 @@
   "loop": null,
   "scroll_scale": 1.0,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Fase 3, VFX provisional de ola solida alineado con docs/FASE_03_OLA_BAJA.md; sin material externo ni simbolos culturales reales)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "Ola solida activa en Oculta de 16x8 con pivote top_left (0, 0). Nace en (160, 136) y avanza hacia la izquierda a 156 px/s con Sprite2D centered=false en (front_x, 136). Cresta baja afilada con filo izquierdo blanco de alto contraste en x=0..1, cuerpo turquesa y base oscura en y=7 a ras de y=144.",
   "art_profile": "A",
   "model_version": "fase03_custodio_ola_v01",

@@ -16,7 +16,7 @@
   "loop": null,
   "scroll_scale": 1.0,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Fase 3, sprite runtime provisional de ola baja alineado con docs/FASE_03_OLA_BAJA.md; sin material externo ni simbolos culturales reales)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "Pose baja de aviso para ola rasante (550 ms) en celda 48x48 con pivote bottom_center (24, 48). Apoyo en fila inferior y=47 sobre CustodianAnchor=(176, 144) (Sprite2D position=(176, 144) con offset=(0, -24), o position=(176, 120) si centered=true). Postura agachada claramente distinta de custodio_warning.png, brazo bajado y cuchilla apuntando al suelo cerca de (160, 140) con visor cian de Oculta.",
   "art_profile": "A",
   "model_version": "fase03_custodio_ola_v01",

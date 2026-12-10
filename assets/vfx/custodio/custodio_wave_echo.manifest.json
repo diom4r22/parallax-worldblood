@@ -16,7 +16,7 @@
   "loop": null,
   "scroll_scale": 1.0,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Fase 3, VFX provisional de eco hueco de la ola alineado con docs/FASE_03_OLA_BAJA.md; sin material externo ni simbolos culturales reales)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "Eco hueco visto desde Manifiesta de 16x8 con pivote top_left (0, 0). Comparte el anclaje movil (front_x, 136) con la ola solida (Sprite2D centered=false). Interior 100% transparente con contorno discontinuo cian/blanco para indicar amenaza no colisionante originada en Oculta.",
   "art_profile": "A",
   "model_version": "fase03_custodio_ola_v01",
