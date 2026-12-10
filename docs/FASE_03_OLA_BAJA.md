@@ -21,3 +21,33 @@ Con el salto actual, los pies superan y = 136 aproximadamente entre los pasos 3 
 - Entregar la tira como `concept_only` en `assets/previews/` con [manifiesto](asset_manifest.example.json), `art_profile: A`, dimensiones y procedencia. La evaluación consiste en identificar **qué se acerca, por dónde pasa y hacia dónde esquivarlo** sin rótulos ni audio.
 
 Referencias: [primer corte](FASE_03_COMBATE.md) y [GDD Maestro, p. 52](Parallax_Worldblood_GDD_Maestro_v1.0.pdf).
+
+## Aprobación y calibración en Godot
+
+Diomar aprobó la lectura de la tira de [`4e81093`](../assets/previews/fase03_custodio_ola_baja_tira_comparativa.png), con la cresta bajo el guerrero cerca de x = 92. El arte sigue siendo provisional.
+
+Abrir [room_03_custodio_ola.tscn](../scenes/rooms/room_03_custodio_ola.tscn) con **F6** para repetir la ola en el laboratorio de la arena del Custodio. Esta variante empieza en Oculta. **Espacio/A** salta, **L/LB** cambia el plano y **R/Select** reinicia la prueba. La escena original conserva el ejercicio del primer corte.
+
+- Godot confirmó un aviso de **33 pasos a 60 Hz (550 ms)** y **68 pasos de recorrido** a 156 px/s hasta salir de pantalla.
+- Desde x = 96, el salto evitó la ola en Oculta al pulsar con el frente cerca de **x = 128** y **x = 112**. Son dos puntos comprobados, con el guerrero quieto en horizontal.
+- En Oculta, quedarse en el suelo causa **un punto de daño por ola**. En Manifiesta, el eco cruza sin causar daño ni abrir el núcleo.
+
+## Sprites de juego para Gemini
+
+Entregar cuatro PNG RGBA a escala nativa, perfil A, con su manifiesto y estado `draft`. Usar las coordenadas de esta prueba y mantener el espacio por encima de la cresta despejado.
+
+| Entrega | Ruta | Celda y pivote | Anclaje en Godot |
+| --- | --- | --- | --- |
+| Pose baja del Custodio | `assets/sprites/bosses/custodio/custodio_wave_warning.png` | **48 × 48**, inferior central **(24, 48)** | Base fija **(176, 144)**. |
+| Aviso en el suelo | `assets/vfx/custodio/custodio_wave_warning_ground.png` | **16 × 8**, superior izquierda **(0, 0)** | Fijo en **(160, 136)** durante el aviso. |
+| Ola sólida | `assets/vfx/custodio/custodio_wave_solid.png` | **16 × 8**, superior izquierda **(0, 0)** | Nace en **(160, 136)** y se desplaza con el frente. Mantener el filo izquierdo reconocible. |
+| Eco hueco | `assets/vfx/custodio/custodio_wave_echo.png` | **16 × 8**, superior izquierda **(0, 0)** | Comparte el anclaje móvil de la ola sólida. Mantener el centro transparente y el contorno discontinuo. |
+
+El aviso del punto de salida es independiente de la ola en movimiento. El icono de origen puede ir en la interfaz, fuera de la celda de la cresta.
+
+```sh
+godot --headless --path . --editor --import
+godot --headless --path . --script res://tests/verify_custodio_ola.gd
+```
+
+Queda por comprobar a mano qué tan fácil es anticipar el salto con el aviso visual, una vez integrados los sprites.

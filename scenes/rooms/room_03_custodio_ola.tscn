@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_03_custodio.tscn" id="1"]
+
+[node name="Room03CustodioOla" instance=ExtResource("1")]
+wave_drill = true
+
+[node name="Controls" parent="Interface" index="1"]
+text = "A/D Mover · Espacio Saltar · L Cambiar · R Reiniciar"
