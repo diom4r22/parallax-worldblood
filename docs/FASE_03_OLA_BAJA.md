@@ -50,4 +50,6 @@ godot --headless --path . --editor --import
 godot --headless --path . --script res://tests/verify_custodio_ola.gd
 ```
 
-Queda por comprobar a mano qué tan fácil es anticipar el salto con el aviso visual, una vez integrados los sprites.
+La entrega `ad2ba3c` quedó integrada en la variante de la arena. La pose baja y el aviso fijo se muestran durante la carga. Al salir, la cresta sólida o el eco siguen el mismo rectángulo de colisión a lo largo del recorrido. Los PNG conservan las medidas del laboratorio.
+
+Queda por comprobar a mano con teclado y mando qué tan fácil es anticipar el salto con el aviso visual.

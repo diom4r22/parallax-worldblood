@@ -26,6 +26,11 @@ const CUT_WARNING := preload("res://assets/vfx/custodio/custodio_cut_warning.png
 const CUT_IMPACT := preload("res://assets/vfx/custodio/custodio_cut_impact.png")
 const CUT_ECHO := preload("res://assets/vfx/custodio/custodio_cut_echo.png")
 
+const WAVE_POSE := preload("res://assets/sprites/bosses/custodio/custodio_wave_warning.png")
+const WAVE_WARNING := preload("res://assets/vfx/custodio/custodio_wave_warning_ground.png")
+const WAVE_SOLID := preload("res://assets/vfx/custodio/custodio_wave_solid.png")
+const WAVE_ECHO := preload("res://assets/vfx/custodio/custodio_wave_echo.png")
+
 @export var wave_drill := false
 
 var phase := Phase.WAIT
@@ -193,14 +198,11 @@ func _update_display() -> void:
 	combat_label.text = "%s  |  Vida %d/%d  |  Contraataques %d\n%s" % [
 		reality_name, health, PLAYER_HEALTH, counters, cue]
 	_update_sprites()
-	if wave_drill:
-		queue_redraw()
 
 
 func _update_sprites() -> void:
 	if wave_drill:
-		custodian_pose.texture = RECOVERY_POSE
-		custodian_pose.modulate.a = 1.0 if reality.in_occult else 0.55
+		_update_wave_sprites()
 		return
 	custodian_pose.texture = POSES.get(phase, RECOVERY_POSE)
 	custodian_pose.modulate.a = 0.55 if reality.in_occult and phase != Phase.OPENING else 1.0
@@ -219,22 +221,16 @@ func _update_sprites() -> void:
 	cut_vfx.visible = effect != null
 
 
-func _draw() -> void:
-	if not wave_drill or not is_instance_valid(reality):
-		return
-	var bounds := _wave_bounds()
-	var wave_color := Color("91e4da")
-	if phase == Phase.WARNING:
-		draw_dashed_line(bounds.position, Vector2(bounds.end.x, bounds.position.y), wave_color, 1.0, 2.0)
-		return
-	if phase != Phase.IMPACT:
-		return
-	var front := bounds.position
-	var crest := front + Vector2(4, 0)
-	var tail := bounds.end - Vector2(0, 1)
-	var base := front + Vector2(0, bounds.size.y - 1)
-	if reality.in_occult:
-		draw_colored_polygon(PackedVector2Array([base, front, crest, tail]), wave_color)
-	else:
-		draw_dashed_line(front, tail, wave_color, 1.0, 2.0)
-		draw_dashed_line(base, tail, wave_color, 1.0, 2.0)
+func _update_wave_sprites() -> void:
+	custodian_pose.texture = WAVE_POSE if phase == Phase.WARNING else RECOVERY_POSE
+	custodian_pose.modulate.a = 1.0 if reality.in_occult else 0.55
+
+	var effect: Texture2D
+	match phase:
+		Phase.WARNING:
+			effect = WAVE_WARNING
+		Phase.IMPACT:
+			effect = WAVE_SOLID if reality.in_occult else WAVE_ECHO
+	cut_vfx.position = _wave_bounds().position
+	cut_vfx.texture = effect
+	cut_vfx.visible = effect != null
