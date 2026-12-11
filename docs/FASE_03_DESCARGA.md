@@ -48,4 +48,12 @@ Mantener los bordes continuos del impacto y atenuar el relleno central para que 
 
 Los cuatro sprites de `977f23a` están integrados en la variante de la descarga. La pose y la franja discontinua aparecen durante el aviso, junto con los cheurones exteriores. La columna activa y la placa de ambos planos conservan la misma posición al cambiar de realidad. Los efectos desaparecen al entrar en recuperación. El HUD baja seis píxeles para dejar espacio debajo de la placa.
 
-Queda la revisión manual en movimiento: comprobar si se entienden las salidas laterales y si se ve la reacción del guerrero cuando recibe el golpe dentro de la columna.
+## Resultado manual
+
+Diomar probó `4bb4858` con teclado. Confirmó que el aviso y los cheurones le dieron tiempo de salir por los lados y que el guerrero sigue visible al recibir el impacto. La validación reportada en Godot 4.7.2 fue de **86/86** comprobaciones, incluidas **16/16** de la descarga. La prueba con mando físico queda pendiente.
+
+## Relevo a la etapa 04
+
+El primer bloque de la sección jugable conecta **Llegada → Revelación → Custodio**. En Revelación, observar Oculta revela el camino. Cambiar de plano permite atravesarlo y recoger el sello. Volver a Manifiesta permite abrir el portón hacia el Custodio. El sello y el estado del portón deben sobrevivir a una caída y al regreso a la sala. La primera prueba comprueba el recorrido desde el arranque hasta la entrada al combate sin abrir escenas a mano.
+
+Para Gemini, preparar una muestra `concept_only` a **320 × 180**, en color y grises. Mostrar el sello recogible en Oculta y el mismo portón en Manifiesta cerrado, con el sello colocado y con el paso abierto. Mantener un hito común en el encuadre y distinguir cada estado por silueta y contraste. Codex fijará coordenadas y pivotes de los PNG de juego cuando el recorrido esté montado en Godot. Los tres ataques del Custodio ya tienen arte provisional integrado.
