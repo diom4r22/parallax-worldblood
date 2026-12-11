@@ -16,7 +16,7 @@
   "loop": null,
   "scroll_scale": 1.0,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Etapa 04, sprite runtime provisional del porton con el sello colocado alineado con docs/FASE_04_UMBRAL.md; sin material externo ni simbolos culturales reales)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "Porton durante el estado 'sello colocado' (250 ms) de 40x68 con pivote top_left (0, 0) en (264, 76). Conserva la hoja visiblemente cerrada hasta y=67 (mundo y=143, sin abertura inferior), con el sello romboidal encendido en el centro, conductos iluminados y trabas retraidas.",
   "art_profile": "A",
   "model_version": "fase04_sello_porton_v01",

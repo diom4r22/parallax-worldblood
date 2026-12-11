@@ -16,7 +16,7 @@
   "loop": null,
   "scroll_scale": 1.0,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Etapa 04, sprite runtime provisional del sello flotante en Oculta alineado con docs/FASE_04_UMBRAL.md; sin material externo ni simbolos culturales reales)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "Sello flotante recogible en Oculta de 12x12 con pivote center (6, 6). Anclar con Sprite2D centered=true en (236, 119). Rombo con borde blanco, halo cian claro y nucleo luminoso sobre fondo transparente.",
   "art_profile": "A",
   "model_version": "fase04_sello_porton_v01",

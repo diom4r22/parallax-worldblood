@@ -11,6 +11,9 @@ const ROOMS := {
 const LEFT_EXIT := 12.0
 const RIGHT_EXIT := 308.0
 const SEAL_X := 236.0
+const GATE_CLOSED := preload("res://assets/sprites/umbral/revelacion/gate_closed.png")
+const GATE_SEAL_PLACED := preload("res://assets/sprites/umbral/revelacion/gate_seal_placed.png")
+const GATE_OPEN := preload("res://assets/sprites/umbral/revelacion/gate_open.png")
 
 var current_stop := Stop.LLEGADA
 var seal_state := SealState.ON_PEDESTAL
@@ -99,20 +102,22 @@ func _update_route() -> void:
 
 func _update_puzzle_display() -> void:
 	var in_occult: bool = room.reality.in_occult
-	var gate: Node2D = room.get_node("Gate")
-	var leaf: Polygon2D = gate.get_node("Door/Leaf")
+	var gate: Sprite2D = room.get_node("Gate")
 	var blocker: CollisionPolygon2D = gate.get_node("Door/LeafCollision")
-	var socket: Polygon2D = gate.get_node("Socket")
-	var seal: Polygon2D = room.get_node("Seal")
+	var seal: Sprite2D = room.get_node("Seal")
 	var open := seal_state == SealState.GATE_OPEN
 
 	seal.visible = in_occult and seal_state == SealState.ON_PEDESTAL
-	leaf.visible = not open
 	if blocker.disabled != open:
 		blocker.set_deferred("disabled", open)
 	gate.modulate.a = 0.55 if in_occult else 1.0
-	socket.position.y = 10.0 if open else 39.0
-	socket.color = Color("bafae8") if seal_state >= SealState.PLACED else Color("171a1c")
+	match seal_state:
+		SealState.PLACED:
+			gate.texture = GATE_SEAL_PLACED
+		SealState.GATE_OPEN:
+			gate.texture = GATE_OPEN
+		_:
+			gate.texture = GATE_CLOSED
 
 	match seal_state:
 		SealState.ON_PEDESTAL:

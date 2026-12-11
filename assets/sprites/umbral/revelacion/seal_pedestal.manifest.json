@@ -16,7 +16,7 @@
   "loop": null,
   "scroll_scale": 1.0,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Etapa 04, sprite runtime provisional del pedestal del sello alineado con docs/FASE_04_UMBRAL.md; sin material externo ni simbolos culturales reales)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "Pedestal del sello de 16x8 con pivote top_left (0, 0). Anclar con Sprite2D centered=false en (228, 136) (base apoyada en fila y=7 sobre el suelo y=144).",
   "art_profile": "A",
   "model_version": "fase04_sello_porton_v01",

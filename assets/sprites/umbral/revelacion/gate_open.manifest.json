@@ -16,7 +16,7 @@
   "loop": null,
   "scroll_scale": 1.0,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Etapa 04, sprite runtime provisional del porton abierto al Custodio alineado con docs/FASE_04_UMBRAL.md; sin material externo ni simbolos culturales reales)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "Porton abierto de 40x68 con pivote top_left (0, 0) en (264, 76). Hoja retraida sobre el dintel y sello encendido incrustado arriba; vano local x=8..31 e y=20..67 100% transparente (alpha=0) para mostrar el paso y al guerrero cruzando.",
   "art_profile": "A",
   "model_version": "fase04_sello_porton_v01",

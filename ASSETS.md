@@ -156,18 +156,18 @@ Tira conceptual de 4 viñetas en perfil **A** (`320 × 180`), alineada con el re
 - **Manifiestos JSON:** [fase04_revelacion_01_sello_oculta_320x180.manifest.json](assets/previews/fase04_revelacion_01_sello_oculta_320x180.manifest.json), [fase04_revelacion_02_porton_cerrado_320x180.manifest.json](assets/previews/fase04_revelacion_02_porton_cerrado_320x180.manifest.json), [fase04_revelacion_03_porton_sello_colocado_320x180.manifest.json](assets/previews/fase04_revelacion_03_porton_sello_colocado_320x180.manifest.json), [fase04_revelacion_04_porton_abierto_320x180.manifest.json](assets/previews/fase04_revelacion_04_porton_abierto_320x180.manifest.json) y [fase04_revelacion_sello_porton_tira_comparativa.manifest.json](assets/previews/fase04_revelacion_sello_porton_tira_comparativa.manifest.json).
 - **Lectura en grises y hitos comunes:** en Oculta el sello romboidal flota sobre el pedestal `(228..244)` mientras el portón queda atenuado; en Manifiesta la estela `(196..210)` y el marco `(264..304)` conservan coordenadas exactas y diferencian los tres estados del portón por valor y silueta (cavidad negra cerrada → rombo blanco con traba retraída y rendija luminosa → vano oscuro abierto con sello activo arriba en el dintel).
 
-### Sprites runtime · Etapa 04 (`draft`, sello y portón de Revelación)
+### Sprites runtime · Etapa 04 (`integrated`, sello y portón de Revelación)
 
-Sprites provisionales (`art_profile: "A"`, `status: "draft"`, `native_pixel_grid: true`) listos para integrar en `scenes/rooms/room_02_revelacion.tscn`, siguiendo `docs/FASE_04_UMBRAL.md`:
+Sprites provisionales (`art_profile: "A"`, `status: "integrated"`, `native_pixel_grid: true`) integrados en `scenes/rooms/room_02_porton.tscn`, siguiendo `docs/FASE_04_UMBRAL.md`:
 
 | Pieza | Archivo | Dimensiones | Pivote / Anclaje Godot | Estado |
 | --- | --- | --- | --- | --- |
-| Sello flotante | `assets/sprites/umbral/revelacion/seal_oculta.png` | `12 × 12` | `center (6, 6)` → `(236, 119)` | `draft` |
-| Pedestal del sello | `assets/sprites/umbral/revelacion/seal_pedestal.png` | `16 × 8` | `top_left (0, 0)` → `(228, 136)` | `draft` |
-| Portón cerrado | `assets/sprites/umbral/revelacion/gate_closed.png` | `40 × 68` | `top_left (0, 0)` → `(264, 76)` | `draft` |
-| Portón con sello colocado (`250 ms`) | `assets/sprites/umbral/revelacion/gate_seal_placed.png` | `40 × 68` | `top_left (0, 0)` → `(264, 76)` (hoja cerrada hasta `y = 67`) | `draft` |
-| Portón abierto | `assets/sprites/umbral/revelacion/gate_open.png` | `40 × 68` | `top_left (0, 0)` → `(264, 76)` (vano `x = 8..31, y = 20..67` transparente) | `draft` |
-| Estela común | `assets/sprites/umbral/revelacion/landmark_stela.png` | `14 × 48` | `top_left (0, 0)` → `(196, 96)` | `draft` |
+| Sello flotante | `assets/sprites/umbral/revelacion/seal_oculta.png` | `12 × 12` | `center (6, 6)` → `(236, 119)` | `integrated` |
+| Pedestal del sello | `assets/sprites/umbral/revelacion/seal_pedestal.png` | `16 × 8` | `top_left (0, 0)` → `(228, 136)` | `integrated` |
+| Portón cerrado | `assets/sprites/umbral/revelacion/gate_closed.png` | `40 × 68` | `top_left (0, 0)` → `(264, 76)` | `integrated` |
+| Portón con sello colocado (`250 ms`) | `assets/sprites/umbral/revelacion/gate_seal_placed.png` | `40 × 68` | `top_left (0, 0)` → `(264, 76)` (hoja cerrada hasta `y = 67`) | `integrated` |
+| Portón abierto | `assets/sprites/umbral/revelacion/gate_open.png` | `40 × 68` | `top_left (0, 0)` → `(264, 76)` (vano `x = 8..31, y = 20..67` transparente) | `integrated` |
+| Estela común | `assets/sprites/umbral/revelacion/landmark_stela.png` | `14 × 48` | `top_left (0, 0)` → `(196, 96)` | `integrated` |
 
 - **Manifiestos JSON:** [seal_oculta.manifest.json](assets/sprites/umbral/revelacion/seal_oculta.manifest.json), [seal_pedestal.manifest.json](assets/sprites/umbral/revelacion/seal_pedestal.manifest.json), [gate_closed.manifest.json](assets/sprites/umbral/revelacion/gate_closed.manifest.json), [gate_seal_placed.manifest.json](assets/sprites/umbral/revelacion/gate_seal_placed.manifest.json), [gate_open.manifest.json](assets/sprites/umbral/revelacion/gate_open.manifest.json) y [landmark_stela.manifest.json](assets/sprites/umbral/revelacion/landmark_stela.manifest.json).
 

@@ -44,3 +44,7 @@ Preparar estos PNG RGBA a escala nativa, perfil A, con manifiesto `draft` por re
 | Estela común | `assets/sprites/umbral/revelacion/landmark_stela.png` |
 
 Mantener la hoja visible durante el estado de sello colocado. En el sprite abierto, dejar transparente el vano en las columnas locales 8–31, filas 20–67, para que se vea el paso y el guerrero.
+
+## Integración del sello y el portón
+
+Los seis PNG provisionales de `f84ec2b` se integraron en [room_02_porton.tscn](../scenes/rooms/room_02_porton.tscn). El sello aparece en Oculta y desaparece al recogerlo. El portón muestra la hoja cerrada durante la colocación del sello y el vano transparente al habilitar el paso. Al regresar a Revelación, el sprite y la colisión conservan el estado abierto. La revisión visual del recorrido con los sprites integrados y la prueba con mando físico quedan pendientes.

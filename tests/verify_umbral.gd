@@ -24,12 +24,20 @@ func _run() -> void:
 	Input.action_release("move_right")
 	_check(_demo.current_stop == Route.Stop.REVELACION, "El salto y la salida conectan Llegada con Revelación")
 
+	_check(_has_gate_art("closed")
+		and _sprite_matches("Landmark", "landmark_stela.png", Vector2(196, 96), false)
+		and _sprite_matches("Pedestal", "seal_pedestal.png", Vector2(228, 136), false),
+		"La estela, el pedestal y el portón respetan sus anclajes")
+
 	Input.action_press("observe_reality")
 	await _frames(3)
 	_check(_demo.room.reality.observing and _demo.player.collision_mask == 1
 		and not _demo.room.get_node("Seal").visible, "Observar revela el puente sin habilitar el sello ni su colisión")
 	Input.action_release("observe_reality")
 	await _tap("shift_reality")
+	_check(_demo.room.get_node("Seal").visible
+		and _sprite_matches("Seal", "seal_oculta.png", Vector2(236, 119), true),
+		"El sello visible en Oculta conserva su pivote central")
 	Input.action_press("move_right")
 	await _walk_to(210.0)
 	await _tap("shift_reality")
@@ -59,9 +67,11 @@ func _run() -> void:
 	await _tap("use_seal")
 	_check(_demo.seal_state == Route.SealState.PLACED and not _demo.room.get_node("Gate/Door/LeafCollision").disabled,
 		"El sello colocado inicia la apertura con el paso aún bloqueado")
+	_check(_has_gate_art("seal_placed"), "El aviso usa la hoja cerrada con el sello colocado")
 	await _frames(18)
 	_check(_demo.seal_state == Route.SealState.GATE_OPEN and _demo.room.get_node("Gate/Door/LeafCollision").disabled,
 		"El estado abierto habilita el paso")
+	_check(_has_gate_art("open"), "La hoja abierta aparece al quedar libre la colisión")
 	Input.action_press("move_right")
 	await _until_stop(Route.Stop.CUSTODIO)
 	Input.action_release("move_right")
@@ -73,10 +83,21 @@ func _run() -> void:
 	_check(_demo.current_stop == Route.Stop.REVELACION and _demo.seal_state == Route.SealState.GATE_OPEN
 		and _demo.room.get_node("Gate/Door/LeafCollision").disabled
 		and not _demo.room.get_node("Seal").visible, "El portón sigue abierto al regresar a Revelación")
+	_check(_has_gate_art("open"), "Al regresar se conserva el sprite de portón abierto")
 
 	await _tap("reset_room")
 	_check(_demo.seal_state == Route.SealState.GATE_OPEN, "Reiniciar la sala conserva el avance de la ruta")
 	quit(1 if _failed else 0)
+
+
+func _has_gate_art(state: String) -> bool:
+	return _sprite_matches("Gate", "gate_%s.png" % state, Vector2(264, 76), false)
+
+
+func _sprite_matches(node: NodePath, file: String, at: Vector2, centered: bool) -> bool:
+	var sprite := _demo.room.get_node(node) as Sprite2D
+	return (sprite.texture != null and sprite.texture.resource_path.get_file() == file
+		and sprite.position == at and sprite.centered == centered)
 
 
 func _walk_to(x: float) -> void:
