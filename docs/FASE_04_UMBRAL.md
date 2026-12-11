@@ -6,7 +6,7 @@ La primera pasada conecta Llegada, Revelación y la arena existente del Custodio
 
 ## Referencia de arte
 
-La [tira de `5ab48b3`](../assets/previews/fase04_revelacion_sello_porton_tira_comparativa.png) propone el sello romboidal, la traba, el sello encajado y el vano abierto. La silueta de la hoja y la lectura del hueco se distinguen en grises. Queda el visto bueno de Diomar sobre la comparativa.
+La [tira de `5ab48b3`](../assets/previews/fase04_revelacion_sello_porton_tira_comparativa.png) propone el sello romboidal, la traba, el sello encajado y el vano abierto. La silueta de la hoja y la lectura del hueco se distinguen en grises. Diomar aprobó la lectura de la comparativa en grises, incluida la diferencia entre el sello colocado con la hoja cerrada y el vano abierto. El visto bueno cubre la lectura de los estados. La paleta y el acabado siguen siendo provisionales.
 
 | Pieza | Área lógica provisional | Pivote y anclaje |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Diomar confirmó que el recorrido de Llegada a Revelación y al Custodio funcion
 
 ## Rutas para la entrega de arte
 
-Preparar estos PNG RGBA a escala nativa, perfil A, con manifiesto `draft` por recurso cuando Diomar apruebe la lectura de la comparativa. Las celdas y pivotes corresponden a la tabla anterior.
+Preparar estos PNG RGBA a escala nativa, perfil A, con manifiesto `draft` por recurso. Diomar dio el visto bueno para preparar esta entrega provisional. Las celdas y pivotes corresponden a la tabla anterior.
 
 | Recurso | Ruta |
 | --- | --- |
