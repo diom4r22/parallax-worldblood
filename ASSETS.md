@@ -141,5 +141,21 @@ Sprites provisionales (`art_profile: "A"`, `status: "integrated"`, `native_pixel
 
 - **Manifiestos JSON:** [custodio_discharge_warning.manifest.json](assets/sprites/bosses/custodio/custodio_discharge_warning.manifest.json), [custodio_discharge_warning_zone.manifest.json](assets/vfx/custodio/custodio_discharge_warning_zone.manifest.json), [custodio_discharge_impact.manifest.json](assets/vfx/custodio/custodio_discharge_impact.manifest.json) y [custodio_discharge_planes.manifest.json](assets/vfx/custodio/custodio_discharge_planes.manifest.json).
 
+### Entrega · Etapa 04 (`concept_only`, sello en Oculta y portón en Manifiesta)
+
+Tira conceptual de 4 viñetas en perfil **A** (`320 × 180`), alineada con el relevo de etapa 04 en [FASE_03_DESCARGA.md](docs/FASE_03_DESCARGA.md) (suelo `y = 144`, brecha en `x = 144..184`, hito común en `x = 196..210` y marco del portón en `x = 264..304`):
+
+| Recurso | Ruta de entrega | Dimensiones | Pivote | Estado |
+| --- | --- | --- | --- | --- |
+| Viñeta 1 · Sello recogible en Oculta | `assets/previews/fase04_revelacion_01_sello_oculta_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 2 · Portón en Manifiesta: cerrado | `assets/previews/fase04_revelacion_02_porton_cerrado_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 3 · Portón en Manifiesta: sello colocado | `assets/previews/fase04_revelacion_03_porton_sello_colocado_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 4 · Portón en Manifiesta: paso abierto | `assets/previews/fase04_revelacion_04_porton_abierto_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Tira comparativa (color + escala de grises) | `assets/previews/fase04_revelacion_sello_porton_tira_comparativa.png` | `1336 × 1556` (`PNG RGBA`, `2×` nearest) | `—` | `concept_only` |
+
+- **Manifiestos JSON:** [fase04_revelacion_01_sello_oculta_320x180.manifest.json](assets/previews/fase04_revelacion_01_sello_oculta_320x180.manifest.json), [fase04_revelacion_02_porton_cerrado_320x180.manifest.json](assets/previews/fase04_revelacion_02_porton_cerrado_320x180.manifest.json), [fase04_revelacion_03_porton_sello_colocado_320x180.manifest.json](assets/previews/fase04_revelacion_03_porton_sello_colocado_320x180.manifest.json), [fase04_revelacion_04_porton_abierto_320x180.manifest.json](assets/previews/fase04_revelacion_04_porton_abierto_320x180.manifest.json) y [fase04_revelacion_sello_porton_tira_comparativa.manifest.json](assets/previews/fase04_revelacion_sello_porton_tira_comparativa.manifest.json).
+- **Lectura en grises y hitos comunes:** en Oculta el sello romboidal flota sobre el pedestal `(228..244)` mientras el portón queda atenuado; en Manifiesta la estela `(196..210)` y el marco `(264..304)` conservan coordenadas exactas y diferencian los tres estados del portón por valor y silueta (cavidad negra cerrada → rombo blanco con traba retraída y rendija luminosa → vano oscuro abierto con sello activo arriba en el dintel).
+
+
 
 
