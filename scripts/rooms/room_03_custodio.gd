@@ -35,6 +35,11 @@ const WAVE_WARNING := preload("res://assets/vfx/custodio/custodio_wave_warning_g
 const WAVE_SOLID := preload("res://assets/vfx/custodio/custodio_wave_solid.png")
 const WAVE_ECHO := preload("res://assets/vfx/custodio/custodio_wave_echo.png")
 
+const DISCHARGE_POSE := preload("res://assets/sprites/bosses/custodio/custodio_discharge_warning.png")
+const DISCHARGE_WARNING := preload("res://assets/vfx/custodio/custodio_discharge_warning_zone.png")
+const DISCHARGE_IMPACT := preload("res://assets/vfx/custodio/custodio_discharge_impact.png")
+const DISCHARGE_PLANES := preload("res://assets/vfx/custodio/custodio_discharge_planes.png")
+
 @export var drill: Drill = Drill.CUT
 
 var phase := Phase.WAIT
@@ -52,6 +57,7 @@ var _counter_used := false
 @onready var custodian_anchor: Marker2D = $CustodianAnchor
 @onready var custodian_pose: Sprite2D = $CustodianAnchor/Pose
 @onready var cut_vfx: Sprite2D = $CutVfx
+@onready var discharge_planes: Sprite2D = $DischargePlanes
 @onready var precise_prompt: Label = $CustodianAnchor/PrecisePrompt
 @onready var player_collider: CollisionShape2D = $Player/CollisionShape2D
 
@@ -236,8 +242,7 @@ func _update_sprites() -> void:
 		_update_wave_sprites()
 		return
 	if drill == Drill.DISCHARGE:
-		custodian_pose.texture = RECOVERY_POSE
-		custodian_pose.modulate.a = 1.0
+		_update_discharge_sprites()
 		return
 	custodian_pose.texture = POSES.get(phase, RECOVERY_POSE)
 	custodian_pose.modulate.a = 0.55 if reality.in_occult and phase != Phase.OPENING else 1.0
@@ -271,16 +276,34 @@ func _update_wave_sprites() -> void:
 	cut_vfx.visible = effect != null
 
 
+func _update_discharge_sprites() -> void:
+	custodian_pose.texture = DISCHARGE_POSE if phase == Phase.WARNING else RECOVERY_POSE
+	custodian_pose.modulate.a = 1.0
+	var effect: Texture2D
+	match phase:
+		Phase.WARNING:
+			effect = DISCHARGE_WARNING
+		Phase.IMPACT:
+			effect = DISCHARGE_IMPACT
+	cut_vfx.position = DISCHARGE_ZONE.position
+	cut_vfx.texture = effect
+	cut_vfx.visible = effect != null
+	discharge_planes.texture = DISCHARGE_PLANES
+	discharge_planes.visible = cut_vfx.visible
+
+
 func _draw() -> void:
-	if drill != Drill.DISCHARGE:
+	if drill != Drill.DISCHARGE or phase != Phase.WARNING:
 		return
-	var edge := Color("ead6a7")
-	var zone := DISCHARGE_ZONE
-	if phase == Phase.WARNING:
-		for x: float in [zone.position.x, zone.end.x - 1.0]:
-			draw_dashed_line(Vector2(x, 0), Vector2(x, zone.end.y - 1.0), edge, 1.0, 5.0)
-		# Solid floor marks keep the bounds legible when the vertical lines cross the HUD.
-		draw_line(Vector2(zone.position.x, 142), Vector2(zone.end.x - 1.0, 142), edge)
-	elif phase == Phase.IMPACT:
-		draw_rect(zone, Color(0.95, 0.8, 0.52, 0.27))
-		draw_rect(zone.grow(-0.5), edge, false, 1.0)
+	var color := Color("ead6a7")
+	var left := Vector2(DISCHARGE_ZONE.position.x - 10.0, DISCHARGE_ZONE.end.y - 12.0)
+	var right := Vector2(DISCHARGE_ZONE.end.x + 10.0, left.y)
+	_draw_exit_chevrons(left, -1.0, color)
+	_draw_exit_chevrons(right, 1.0, color)
+
+
+func _draw_exit_chevrons(tip: Vector2, direction: float, color: Color) -> void:
+	for offset in [0.0, 4.0]:
+		var point := tip + Vector2(direction * offset, 0)
+		var back := point - Vector2(direction * 3.0, 0)
+		draw_polyline(PackedVector2Array([back + Vector2.UP * 3, point, back + Vector2.DOWN * 3]), color, 1.0)

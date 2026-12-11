@@ -7,3 +7,6 @@ drill = 2
 
 [node name="Controls" parent="Interface" index="1"]
 text = "A/D Salir de la zona · L Cambiar · R Reiniciar"
+
+[node name="Combat" parent="Interface" index="2"]
+offset_top = 27.0

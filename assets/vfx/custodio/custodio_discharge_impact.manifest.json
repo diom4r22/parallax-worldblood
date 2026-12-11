@@ -16,7 +16,7 @@
   "loop": null,
   "scroll_scale": 1.0,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Fase 3, VFX provisional de columna activa compartida de descarga resonante alineado con docs/FASE_03_DESCARGA.md; sin material externo ni simbolos culturales reales)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "Columna activa compartida por Manifiesta y Oculta (150 ms) de 64x144 con pivote top_left (0, 0). Anclar con Sprite2D centered=false en (64, 0). Bordes verticales continuos opacos, bandas laterales resonantes y centro atenuado semitransparente para conservar legible al guerrero si recibe el golpe dentro de la franja.",
   "art_profile": "A",
   "model_version": "fase03_custodio_descarga_v01",

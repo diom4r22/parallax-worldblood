@@ -16,7 +16,7 @@
   "loop": null,
   "scroll_scale": 1.0,
   "source_license": "Pixel art original creado para Parallax: Worldblood (Fase 3, VFX provisional de insignia de ambos planos en la descarga resonante alineado con docs/FASE_03_DESCARGA.md; sin material externo ni simbolos culturales reales)",
-  "status": "draft",
+  "status": "integrated",
   "notes": "Placa de ambos planos 32x14 con pivote top_left (0, 0). Posicion propuesta Sprite2D centered=false en (80, 10), centrada sobre la franja x=64..128 fuera del cuerpo del guerrero. Contiene el circulo solido de Manifiesta, separador '+' y el ojo de Oculta sobre fondo oscuro contrastado.",
   "art_profile": "A",
   "model_version": "fase03_custodio_descarga_v01",

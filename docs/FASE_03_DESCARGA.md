@@ -43,3 +43,9 @@ Entregar PNG RGBA a escala nativa, perfil A, con manifiesto por archivo y estado
 | Señal de ambos planos | `assets/vfx/custodio/custodio_discharge_planes.png` | **32 × 14**, superior izquierda **(0, 0)** | Propuesta de posición **(80, 10)**, centrada sobre la franja. Círculo y ojo en la misma placa. |
 
 Mantener los bordes continuos del impacto y atenuar el relleno central para que se vea al guerrero si recibe el golpe dentro de la zona. Codex añadirá los cheurones fuera de la franja durante el aviso. La zona de daño queda en el código de la arena.
+
+## Integración en Godot
+
+Los cuatro sprites de `977f23a` están integrados en la variante de la descarga. La pose y la franja discontinua aparecen durante el aviso, junto con los cheurones exteriores. La columna activa y la placa de ambos planos conservan la misma posición al cambiar de realidad. Los efectos desaparecen al entrar en recuperación. El HUD baja seis píxeles para dejar espacio debajo de la placa.
+
+Queda la revisión manual en movimiento: comprobar si se entienden las salidas laterales y si se ve la reacción del guerrero cuando recibe el golpe dentro de la columna.
