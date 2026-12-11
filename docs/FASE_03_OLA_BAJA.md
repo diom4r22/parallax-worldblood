@@ -52,4 +52,7 @@ godot --headless --path . --script res://tests/verify_custodio_ola.gd
 
 La entrega `ad2ba3c` quedó integrada en la variante de la arena. La pose baja y el aviso fijo se muestran durante la carga. Al salir, la cresta sólida o el eco siguen el mismo rectángulo de colisión a lo largo del recorrido. Los PNG conservan las medidas del laboratorio.
 
-Queda por comprobar a mano con teclado y mando qué tan fácil es anticipar el salto con el aviso visual.
+
+## Resultado manual
+
+Diomar probó la ola con teclado en `47f87a6` y confirmó que la postura y el aviso se leen bien y que el ritmo permite saltarla. La entrega visual provisional queda cerrada. Se reportaron 70/70 comprobaciones automatizadas en Godot 4.7.2. La prueba con mando físico sigue pendiente.

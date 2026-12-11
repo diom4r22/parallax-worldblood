@@ -78,3 +78,5 @@ Las 52 comprobaciones automatizadas pasaron en Godot 4.7.2, incluidas las del in
 Diomar probó `cb88ad8` con teclado y registró `Contraataques 1`. Reportó que cuesta acertar al principio, pero que el ritmo le parece razonable para una etapa inicial. El primer corte queda validado con teclado y los 180 ms quedan como referencia provisional. Falta repetir con mando físico. Si en esa prueba cuesta detectar el momento de cambiar, se evaluará una pose de punto crítico antes de ajustar otra vez la duración.
 
 El siguiente ataque del Custodio es la [ola baja](FASE_03_OLA_BAJA.md). Su prueba debe distinguir el salto del cambio preciso que enseña el corte local.
+
+Las variantes de laboratorio de los otros ataques son la [ola baja](FASE_03_OLA_BAJA.md) y la [descarga resonante](FASE_03_DESCARGA.md).

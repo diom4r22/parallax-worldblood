@@ -1,6 +1,7 @@
 extends "res://scripts/rooms/room_01_llegada.gd"
 
 enum Phase { WAIT, WARNING, IMPACT, RECOVERY, OPENING }
+enum Drill { CUT, WAVE, DISCHARGE }
 
 const START_DELAY := 0.50
 const WARNING_TIME := 0.65
@@ -15,6 +16,9 @@ const WAVE_ORIGIN := Vector2(160, 136)
 const WAVE_SIZE := Vector2(16, 8)
 const WAVE_SPEED := 156.0
 const WAVE_TRAVEL_TIME := (WAVE_ORIGIN.x + WAVE_SIZE.x) / WAVE_SPEED
+const DISCHARGE_ZONE := Rect2(64, 0, 64, 144)
+const DISCHARGE_WARNING_TIME := 0.70
+const DISCHARGE_IMPACT_TIME := 0.15
 
 const RECOVERY_POSE := preload("res://assets/sprites/bosses/custodio/custodio_recovery.png")
 const POSES := {
@@ -31,7 +35,7 @@ const WAVE_WARNING := preload("res://assets/vfx/custodio/custodio_wave_warning_g
 const WAVE_SOLID := preload("res://assets/vfx/custodio/custodio_wave_solid.png")
 const WAVE_ECHO := preload("res://assets/vfx/custodio/custodio_wave_echo.png")
 
-@export var wave_drill := false
+@export var drill: Drill = Drill.CUT
 
 var phase := Phase.WAIT
 var phase_left := START_DELAY
@@ -54,7 +58,7 @@ var _counter_used := false
 
 func _ready() -> void:
 	reality.setup(player)
-	reality.reset(wave_drill)
+	reality.reset(drill == Drill.WAVE)
 	cut_vfx.position = ATTACK_ZONE.position
 	player.motion_resolved.connect(_resolve_after_movement)
 	_update_display()
@@ -70,7 +74,7 @@ func _physics_process(delta: float) -> void:
 	phase_left = maxf(0.0, phase_left - delta)
 	var was_in_occult := reality.in_occult
 	reality.step(delta)
-	if not wave_drill and phase == Phase.WARNING and was_in_occult != reality.in_occult:
+	if drill == Drill.CUT and phase == Phase.WARNING and was_in_occult != reality.in_occult:
 		var escaped_zone := reality.in_occult and _in_attack_zone()
 		_precise_candidate = escaped_zone and _is_precise_window()
 		_early_shift = escaped_zone and not _precise_candidate
@@ -79,9 +83,9 @@ func _physics_process(delta: float) -> void:
 		return
 	match phase:
 		Phase.WAIT:
-			_set_phase(Phase.WARNING, WAVE_WARNING_TIME if wave_drill else WARNING_TIME)
+			_set_phase(Phase.WARNING, _warning_duration())
 		Phase.WARNING:
-			_set_phase(Phase.IMPACT, WAVE_TRAVEL_TIME if wave_drill else IMPACT_TIME)
+			_set_phase(Phase.IMPACT, _impact_duration())
 			if _early_shift and reality.in_occult:
 				status.text = "Cambio temprano · esquiva sin apertura"
 		Phase.IMPACT:
@@ -92,6 +96,24 @@ func _physics_process(delta: float) -> void:
 			_early_shift = false
 			_counter_used = false
 			_set_phase(Phase.WAIT, START_DELAY)
+
+
+func _warning_duration() -> float:
+	match drill:
+		Drill.WAVE:
+			return WAVE_WARNING_TIME
+		Drill.DISCHARGE:
+			return DISCHARGE_WARNING_TIME
+	return WARNING_TIME
+
+
+func _impact_duration() -> float:
+	match drill:
+		Drill.WAVE:
+			return WAVE_TRAVEL_TIME
+		Drill.DISCHARGE:
+			return DISCHARGE_IMPACT_TIME
+	return IMPACT_TIME
 
 
 func _resolve_after_movement() -> void:
@@ -112,9 +134,12 @@ func _resolve_after_movement() -> void:
 func _resolve_attack() -> void:
 	if _hurt_this_attack:
 		return
-	if wave_drill:
+	if drill == Drill.WAVE:
 		if reality.in_occult and _wave_bounds().intersects(_player_bounds()):
 			_take_hit("Golpe de la ola")
+	elif drill == Drill.DISCHARGE:
+		if DISCHARGE_ZONE.intersects(_player_bounds()):
+			_take_hit("Golpe de descarga resonante")
 	elif reality.in_occult and _precise_candidate:
 		_set_phase(Phase.OPENING, OPENING_TIME)
 	elif not reality.in_occult and _in_attack_zone():
@@ -134,7 +159,7 @@ func _wave_bounds() -> Rect2:
 
 func reset_room(message: String = "") -> void:
 	super.reset_room(message)
-	reality.reset(wave_drill)
+	reality.reset(drill == Drill.WAVE)
 	health = PLAYER_HEALTH
 	counters = 0
 	_hurt_this_attack = false
@@ -162,7 +187,7 @@ func _counter_zone() -> Rect2:
 
 
 func _is_precise_window() -> bool:
-	return not wave_drill and phase == Phase.WARNING and phase_left <= PRECISE_WINDOW
+	return drill == Drill.CUT and phase == Phase.WARNING and phase_left <= PRECISE_WINDOW
 
 
 func _in_attack_zone() -> bool:
@@ -175,13 +200,17 @@ func _update_display() -> void:
 	precise_prompt.visible = _is_precise_window() and not reality.in_occult
 	match phase:
 		Phase.WARNING:
-			if wave_drill:
+			if drill == Drill.WAVE:
 				cue = "Aviso · ola baja en Oculta"
+			elif drill == Drill.DISCHARGE:
+				cue = "Resonante · sal de la zona hacia un lado"
 			else:
 				cue = "Cambia ahora · L / LB" if precise_prompt.visible else "Aviso · corte en Manifiesta"
 		Phase.IMPACT:
-			if wave_drill:
+			if drill == Drill.WAVE:
 				cue = "Ola baja · salta" if reality.in_occult else "Eco · origen Oculta"
+			elif drill == Drill.DISCHARGE:
+				cue = "Descarga · Manifiesta y Oculta"
 			else:
 				cue = "Eco · origen Manifiesta" if reality.in_occult else "Impacto · Manifiesta"
 		Phase.RECOVERY:
@@ -198,11 +227,17 @@ func _update_display() -> void:
 	combat_label.text = "%s  |  Vida %d/%d  |  Contraataques %d\n%s" % [
 		reality_name, health, PLAYER_HEALTH, counters, cue]
 	_update_sprites()
+	if drill == Drill.DISCHARGE:
+		queue_redraw()
 
 
 func _update_sprites() -> void:
-	if wave_drill:
+	if drill == Drill.WAVE:
 		_update_wave_sprites()
+		return
+	if drill == Drill.DISCHARGE:
+		custodian_pose.texture = RECOVERY_POSE
+		custodian_pose.modulate.a = 1.0
 		return
 	custodian_pose.texture = POSES.get(phase, RECOVERY_POSE)
 	custodian_pose.modulate.a = 0.55 if reality.in_occult and phase != Phase.OPENING else 1.0
@@ -234,3 +269,18 @@ func _update_wave_sprites() -> void:
 	cut_vfx.position = _wave_bounds().position
 	cut_vfx.texture = effect
 	cut_vfx.visible = effect != null
+
+
+func _draw() -> void:
+	if drill != Drill.DISCHARGE:
+		return
+	var edge := Color("ead6a7")
+	var zone := DISCHARGE_ZONE
+	if phase == Phase.WARNING:
+		for x: float in [zone.position.x, zone.end.x - 1.0]:
+			draw_dashed_line(Vector2(x, 0), Vector2(x, zone.end.y - 1.0), edge, 1.0, 5.0)
+		# Solid floor marks keep the bounds legible when the vertical lines cross the HUD.
+		draw_line(Vector2(zone.position.x, 142), Vector2(zone.end.x - 1.0, 142), edge)
+	elif phase == Phase.IMPACT:
+		draw_rect(zone, Color(0.95, 0.8, 0.52, 0.27))
+		draw_rect(zone.grow(-0.5), edge, false, 1.0)
