@@ -26,3 +26,20 @@ Para repetir la validación en Godot 4.7.2:
 godot --headless --path . --editor --import
 godot --headless --path . --script res://tests/verify_custodio_descarga.gd
 ```
+
+## Visto bueno de Diomar
+
+Diomar aprobó la lectura de la [tira conceptual de `4d097f8`](../assets/previews/fase03_custodio_descarga_tira_comparativa.png). El visto bueno cubre las salidas laterales y la lectura del impacto en ambos planos. La paleta y el acabado siguen siendo provisionales. Queda la prueba manual de visibilidad y ritmo en la arena.
+
+## Sprites provisionales para Gemini
+
+Entregar PNG RGBA a escala nativa, perfil A, con manifiesto por archivo y estado `draft`.
+
+| Recurso | Ruta | Celda y pivote | Anclaje y uso |
+| --- | --- | --- | --- |
+| Pose de canalización | `assets/sprites/bosses/custodio/custodio_discharge_warning.png` | **48 × 48**, inferior central **(24, 48)** | Base en **(176, 144)** durante los 700 ms del aviso. |
+| Franja de aviso | `assets/vfx/custodio/custodio_discharge_warning_zone.png` | **64 × 144**, superior izquierda **(0, 0)** | Fija en **(64, 0)** con bordes discontinuos y centro transparente. |
+| Columna activa | `assets/vfx/custodio/custodio_discharge_impact.png` | **64 × 144**, superior izquierda **(0, 0)** | Fija en **(64, 0)** durante los 150 ms del impacto. Una textura compartida por ambos planos. |
+| Señal de ambos planos | `assets/vfx/custodio/custodio_discharge_planes.png` | **32 × 14**, superior izquierda **(0, 0)** | Propuesta de posición **(80, 10)**, centrada sobre la franja. Círculo y ojo en la misma placa. |
+
+Mantener los bordes continuos del impacto y atenuar el relleno central para que se vea al guerrero si recibe el golpe dentro de la zona. Codex añadirá los cheurones fuera de la franja durante el aviso. La zona de daño queda en el código de la arena.
