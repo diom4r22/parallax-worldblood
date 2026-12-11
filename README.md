@@ -35,3 +35,7 @@ La escena de [Revelación](docs/FASE_02.md) permite observar y atravesar Oculta.
 - **Diomar** decide el alcance y revisa la experiencia.
 - **Codex** implementa el código y las escenas, integra los recursos y ejecuta las pruebas.
 - **Gemini** prepara los recursos visuales de la fase en curso según [ASSETS.md](ASSETS.md).
+
+## Recorrido de etapa 04
+
+En esta rama, **F5** inicia la prueba [Llegada → Revelación → Custodio](docs/FASE_04_UMBRAL.md). Las escenas de laboratorio siguen disponibles con **F6**.
