@@ -128,4 +128,18 @@ Tira conceptual de 4 viñetas en perfil **A** (`320 × 180`), alineada con [FASE
 - **Manifiestos JSON:** [fase03_custodio_descarga_01_aviso_320x180.manifest.json](assets/previews/fase03_custodio_descarga_01_aviso_320x180.manifest.json), [fase03_custodio_descarga_02_salida_lateral_320x180.manifest.json](assets/previews/fase03_custodio_descarga_02_salida_lateral_320x180.manifest.json), [fase03_custodio_descarga_03_impacto_manifiesta_320x180.manifest.json](assets/previews/fase03_custodio_descarga_03_impacto_manifiesta_320x180.manifest.json), [fase03_custodio_descarga_04_impacto_oculta_320x180.manifest.json](assets/previews/fase03_custodio_descarga_04_impacto_oculta_320x180.manifest.json) y [fase03_custodio_descarga_tira_comparativa.manifest.json](assets/previews/fase03_custodio_descarga_tira_comparativa.manifest.json).
 - **Lectura sin rótulos ni audio:** bordes discontinuos en `x = 64` y `x = 128` con cheurones hacia ambos corredores laterales + iconos juntos de **Manifiesta y Oculta** arriba (`«sal por un lado»`); en impacto (`150 ms`), los dos planos muestran bordes continuos y relleno activo idéntico sin eco ni núcleo expuesto.
 
+### Sprites runtime · Fase 3 (`draft`, descarga resonante del Custodio del Tributo)
+
+Sprites provisionales (`art_profile: "A"`, `status: "draft"`, `native_pixel_grid: true`) listos para integrar en `scenes/rooms/room_03_custodio_descarga.tscn`, siguiendo `docs/FASE_03_DESCARGA.md`:
+
+| Pieza | Archivo | Dimensiones | Pivote / Anclaje Godot | Estado |
+| --- | --- | --- | --- | --- |
+| Pose de canalización | `assets/sprites/bosses/custodio/custodio_discharge_warning.png` | `48 × 48` | `bottom_center (24, 48)` → base en `(176, 144)` | `draft` |
+| Franja de aviso (`700 ms`) | `assets/vfx/custodio/custodio_discharge_warning_zone.png` | `64 × 144` | `top_left (0, 0)` → fija en `(64, 0)` | `draft` |
+| Columna activa compartida (`150 ms`) | `assets/vfx/custodio/custodio_discharge_impact.png` | `64 × 144` | `top_left (0, 0)` → fija en `(64, 0)` en ambos planos | `draft` |
+| Señal de ambos planos | `assets/vfx/custodio/custodio_discharge_planes.png` | `32 × 14` | `top_left (0, 0)` → propuesta en `(80, 10)` | `draft` |
+
+- **Manifiestos JSON:** [custodio_discharge_warning.manifest.json](assets/sprites/bosses/custodio/custodio_discharge_warning.manifest.json), [custodio_discharge_warning_zone.manifest.json](assets/vfx/custodio/custodio_discharge_warning_zone.manifest.json), [custodio_discharge_impact.manifest.json](assets/vfx/custodio/custodio_discharge_impact.manifest.json) y [custodio_discharge_planes.manifest.json](assets/vfx/custodio/custodio_discharge_planes.manifest.json).
+
+
 
