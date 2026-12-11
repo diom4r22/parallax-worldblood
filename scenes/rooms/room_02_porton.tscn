@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_02_revelacion.tscn" id="1"]
+
+[node name="Room02Porton" instance=ExtResource("1")]
+save_path = ""
+
+[node name="Controls" parent="Interface" index="1"]
+text = "E Observar · L Cambiar · F Usar sello · R Reiniciar"
+
+[node name="Landmark" type="Polygon2D" parent="."]
+color = Color(0.42, 0.43, 0.41, 1)
+polygon = PackedVector2Array(196, 144, 196, 139, 199, 139, 199, 96, 207, 96, 207, 139, 210, 139, 210, 144)
+
+[node name="Pedestal" type="Polygon2D" parent="."]
+color = Color(0.43, 0.43, 0.42, 1)
+polygon = PackedVector2Array(228, 144, 228, 139, 230, 137, 242, 137, 244, 139, 244, 144)
+
+[node name="Seal" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(236, 119)
+color = Color(0.73, 0.98, 0.91, 1)
+polygon = PackedVector2Array(0, -6, 6, 0, 0, 6, -6, 0)
+
+[node name="Gate" type="Node2D" parent="."]
+position = Vector2(264, 76)
+
+[node name="Frame" type="Polygon2D" parent="Gate"]
+color = Color(0.46, 0.43, 0.38, 1)
+polygon = PackedVector2Array(0, 0, 40, 0, 40, 68, 32, 68, 32, 20, 8, 20, 8, 68, 0, 68)
+
+[node name="Door" type="StaticBody2D" parent="Gate"]
+collision_mask = 0
+
+[node name="LeafCollision" type="CollisionPolygon2D" parent="Gate/Door"]
+polygon = PackedVector2Array(8, 20, 32, 20, 32, 68, 8, 68)
+
+[node name="Leaf" type="Polygon2D" parent="Gate/Door"]
+color = Color(0.23, 0.23, 0.23, 1)
+polygon = PackedVector2Array(8, 20, 32, 20, 32, 68, 8, 68)
+
+[node name="Socket" type="Polygon2D" parent="Gate"]
+position = Vector2(20, 39)
+color = Color(0.09, 0.10, 0.11, 1)
+polygon = PackedVector2Array(0, -5, 5, 0, 0, 5, -5, 0)

@@ -16,16 +16,34 @@ func _run() -> void:
 	root.add_child(_arena)
 	await _until_phase(Combat.Phase.WARNING)
 	_check(Combat.DISCHARGE_ZONE == Rect2(64, 0, 64, 144)
-		and not _arena.precise_prompt.visible and not _arena.cut_vfx.visible,
+		and not _arena.precise_prompt.visible,
 		"La zona resonante cubre el salto y da su propio aviso")
+	_check(_arena.custodian_pose.texture.resource_path.ends_with("/custodio_discharge_warning.png")
+		and _arena.custodian_pose.global_position == Vector2(176, 144)
+		and _arena.custodian_pose.offset == Vector2(0, -24),
+		"La pose de canalización conserva el apoyo del Custodio")
+	_check(_has_discharge_vfx("warning_zone") and _arena.cut_vfx.position == Vector2(64, 0)
+		and not _arena.cut_vfx.centered, "La franja de aviso coincide con la zona de daño")
+	_check(_arena.discharge_planes.visible
+		and _arena.discharge_planes.position == Vector2(80, 10)
+		and _arena.discharge_planes.texture.resource_path.ends_with("/custodio_discharge_planes.png"),
+		"La placa de ambos planos aparece en su anclaje")
 	_check(await _count_phase(Combat.Phase.WARNING) == 42, "Aviso de 700 ms a 60 Hz")
 	_check(_arena.health == 3, "Quedarse dentro causa daño en Manifiesta")
+	_check(_has_discharge_vfx("impact") and _arena.discharge_planes.visible,
+		"El impacto activo reemplaza el aviso y mantiene la placa")
+	var impact_texture := _arena.cut_vfx.texture
 	await _tap("shift_reality")
 	_check(_arena.reality.in_occult and _arena.phase == Combat.Phase.IMPACT,
 		"Se puede cambiar de plano con la descarga activa")
+	_check(_has_discharge_vfx("impact") and _arena.cut_vfx.texture == impact_texture
+		and _arena.discharge_planes.visible, "Oculta conserva la misma columna y la placa")
 	_check(2 + await _count_phase(Combat.Phase.IMPACT) == 9, "Impacto de 150 ms a 60 Hz")
 	_check(_arena.health == 3 and _arena.counters == 0,
 		"La misma descarga no vuelve a dañar al cambiar de plano")
+
+	_check(not _arena.cut_vfx.visible and not _arena.discharge_planes.visible,
+		"La columna y la placa desaparecen al terminar el impacto")
 
 	_arena.reset_room()
 	await _until_phase(Combat.Phase.WARNING)
@@ -51,6 +69,11 @@ func _run() -> void:
 	_check(_arena.phase == Combat.Phase.WAIT and not _arena.reality.in_occult and _arena.health == 4,
 		"Reiniciar durante la descarga limpia el ataque")
 	quit(1 if _failed else 0)
+
+
+func _has_discharge_vfx(variant: String) -> bool:
+	return (_arena.cut_vfx.visible and _arena.cut_vfx.texture != null
+		and _arena.cut_vfx.texture.resource_path.get_file() == "custodio_discharge_%s.png" % variant)
 
 
 func _until_phase(expected: Combat.Phase) -> void:

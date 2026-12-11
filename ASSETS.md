@@ -128,4 +128,34 @@ Tira conceptual de 4 viñetas en perfil **A** (`320 × 180`), alineada con [FASE
 - **Manifiestos JSON:** [fase03_custodio_descarga_01_aviso_320x180.manifest.json](assets/previews/fase03_custodio_descarga_01_aviso_320x180.manifest.json), [fase03_custodio_descarga_02_salida_lateral_320x180.manifest.json](assets/previews/fase03_custodio_descarga_02_salida_lateral_320x180.manifest.json), [fase03_custodio_descarga_03_impacto_manifiesta_320x180.manifest.json](assets/previews/fase03_custodio_descarga_03_impacto_manifiesta_320x180.manifest.json), [fase03_custodio_descarga_04_impacto_oculta_320x180.manifest.json](assets/previews/fase03_custodio_descarga_04_impacto_oculta_320x180.manifest.json) y [fase03_custodio_descarga_tira_comparativa.manifest.json](assets/previews/fase03_custodio_descarga_tira_comparativa.manifest.json).
 - **Lectura sin rótulos ni audio:** bordes discontinuos en `x = 64` y `x = 128` con cheurones hacia ambos corredores laterales + iconos juntos de **Manifiesta y Oculta** arriba (`«sal por un lado»`); en impacto (`150 ms`), los dos planos muestran bordes continuos y relleno activo idéntico sin eco ni núcleo expuesto.
 
+### Sprites runtime · Fase 3 (`integrated`, descarga resonante del Custodio del Tributo)
+
+Sprites provisionales (`art_profile: "A"`, `status: "integrated"`, `native_pixel_grid: true`) integrados en `scenes/rooms/room_03_custodio_descarga.tscn`, siguiendo `docs/FASE_03_DESCARGA.md`:
+
+| Pieza | Archivo | Dimensiones | Pivote / Anclaje Godot | Estado |
+| --- | --- | --- | --- | --- |
+| Pose de canalización | `assets/sprites/bosses/custodio/custodio_discharge_warning.png` | `48 × 48` | `bottom_center (24, 48)` → base en `(176, 144)` | `integrated` |
+| Franja de aviso (`700 ms`) | `assets/vfx/custodio/custodio_discharge_warning_zone.png` | `64 × 144` | `top_left (0, 0)` → fija en `(64, 0)` | `integrated` |
+| Columna activa compartida (`150 ms`) | `assets/vfx/custodio/custodio_discharge_impact.png` | `64 × 144` | `top_left (0, 0)` → fija en `(64, 0)` en ambos planos | `integrated` |
+| Señal de ambos planos | `assets/vfx/custodio/custodio_discharge_planes.png` | `32 × 14` | `top_left (0, 0)` → fija en `(80, 10)` | `integrated` |
+
+- **Manifiestos JSON:** [custodio_discharge_warning.manifest.json](assets/sprites/bosses/custodio/custodio_discharge_warning.manifest.json), [custodio_discharge_warning_zone.manifest.json](assets/vfx/custodio/custodio_discharge_warning_zone.manifest.json), [custodio_discharge_impact.manifest.json](assets/vfx/custodio/custodio_discharge_impact.manifest.json) y [custodio_discharge_planes.manifest.json](assets/vfx/custodio/custodio_discharge_planes.manifest.json).
+
+### Entrega · Etapa 04 (`concept_only`, sello en Oculta y portón en Manifiesta)
+
+Tira conceptual de 4 viñetas en perfil **A** (`320 × 180`), alineada con el relevo de etapa 04 en [FASE_03_DESCARGA.md](docs/FASE_03_DESCARGA.md) (suelo `y = 144`, brecha en `x = 144..184`, hito común en `x = 196..210` y marco del portón en `x = 264..304`):
+
+| Recurso | Ruta de entrega | Dimensiones | Pivote | Estado |
+| --- | --- | --- | --- | --- |
+| Viñeta 1 · Sello recogible en Oculta | `assets/previews/fase04_revelacion_01_sello_oculta_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 2 · Portón en Manifiesta: cerrado | `assets/previews/fase04_revelacion_02_porton_cerrado_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 3 · Portón en Manifiesta: sello colocado | `assets/previews/fase04_revelacion_03_porton_sello_colocado_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 4 · Portón en Manifiesta: paso abierto | `assets/previews/fase04_revelacion_04_porton_abierto_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Tira comparativa (color + escala de grises) | `assets/previews/fase04_revelacion_sello_porton_tira_comparativa.png` | `1336 × 1556` (`PNG RGBA`, `2×` nearest) | `—` | `concept_only` |
+
+- **Manifiestos JSON:** [fase04_revelacion_01_sello_oculta_320x180.manifest.json](assets/previews/fase04_revelacion_01_sello_oculta_320x180.manifest.json), [fase04_revelacion_02_porton_cerrado_320x180.manifest.json](assets/previews/fase04_revelacion_02_porton_cerrado_320x180.manifest.json), [fase04_revelacion_03_porton_sello_colocado_320x180.manifest.json](assets/previews/fase04_revelacion_03_porton_sello_colocado_320x180.manifest.json), [fase04_revelacion_04_porton_abierto_320x180.manifest.json](assets/previews/fase04_revelacion_04_porton_abierto_320x180.manifest.json) y [fase04_revelacion_sello_porton_tira_comparativa.manifest.json](assets/previews/fase04_revelacion_sello_porton_tira_comparativa.manifest.json).
+- **Lectura en grises y hitos comunes:** en Oculta el sello romboidal flota sobre el pedestal `(228..244)` mientras el portón queda atenuado; en Manifiesta la estela `(196..210)` y el marco `(264..304)` conservan coordenadas exactas y diferencian los tres estados del portón por valor y silueta (cavidad negra cerrada → rombo blanco con traba retraída y rendija luminosa → vano oscuro abierto con sello activo arriba en el dintel).
+
+
+
 
