@@ -25,3 +25,22 @@ godot --headless --path . --script res://tests/verify_umbral.gd
 ```
 
 La prueba cubre el recorrido, qué sucede al probar el sello en el plano incorrecto y la conservación del progreso al caer o regresar. La validación visual en movimiento y el encuentro con los tres ataques en secuencia pertenecen a las siguientes iteraciones.
+
+## Prueba manual
+
+Diomar confirmó que el recorrido de Llegada a Revelación y al Custodio funcionó de corrido con F5 y teclado en `0eaac61`. La verificación reportada en Godot 4.7.2 fue de **99/99** comprobaciones, incluidas **13/13** del recorrido. La prueba con mando físico sigue pendiente.
+
+## Rutas para la entrega de arte
+
+Preparar estos PNG RGBA a escala nativa, perfil A, con manifiesto `draft` por recurso cuando Diomar apruebe la lectura de la comparativa. Las celdas y pivotes corresponden a la tabla anterior.
+
+| Recurso | Ruta |
+| --- | --- |
+| Sello flotante | `assets/sprites/umbral/revelacion/seal_oculta.png` |
+| Pedestal | `assets/sprites/umbral/revelacion/seal_pedestal.png` |
+| Portón cerrado | `assets/sprites/umbral/revelacion/gate_closed.png` |
+| Portón con el sello colocado | `assets/sprites/umbral/revelacion/gate_seal_placed.png` |
+| Portón abierto | `assets/sprites/umbral/revelacion/gate_open.png` |
+| Estela común | `assets/sprites/umbral/revelacion/landmark_stela.png` |
+
+Mantener la hoja visible durante el estado de sello colocado. En el sprite abierto, dejar transparente el vano en las columnas locales 8–31, filas 20–67, para que se vea el paso y el guerrero.
