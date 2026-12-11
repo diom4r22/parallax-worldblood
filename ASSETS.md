@@ -113,3 +113,19 @@ Sprites provisionales (`art_profile: "A"`, `status: "integrated"`, `native_pixel
 
 - **Manifiestos JSON:** [custodio_wave_warning.manifest.json](assets/sprites/bosses/custodio/custodio_wave_warning.manifest.json), [custodio_wave_warning_ground.manifest.json](assets/vfx/custodio/custodio_wave_warning_ground.manifest.json), [custodio_wave_solid.manifest.json](assets/vfx/custodio/custodio_wave_solid.manifest.json) y [custodio_wave_echo.manifest.json](assets/vfx/custodio/custodio_wave_echo.manifest.json).
 
+### Entrega · Fase 3 (`concept_only`, descarga resonante del Custodio del Tributo)
+
+Tira conceptual de 4 viñetas en perfil **A** (`320 × 180`), alineada con [FASE_03_DESCARGA.md](docs/FASE_03_DESCARGA.md) (`suelo y = 144`, guerrero inicial en `(96, 144)`, Custodio en `(176, 144)` y franja fija de `64 × 144` con límites en `x = 64` y `x = 128`):
+
+| Recurso | Ruta de entrega | Dimensiones | Pivote | Estado |
+| --- | --- | --- | --- | --- |
+| Viñeta 1 · Aviso (`700 ms`, `x = 64..128`) | `assets/previews/fase03_custodio_descarga_01_aviso_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 2 · Salida lateral (`x = 48`) | `assets/previews/fase03_custodio_descarga_02_salida_lateral_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 3 · Impacto en Manifiesta (`150 ms`) | `assets/previews/fase03_custodio_descarga_03_impacto_manifiesta_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Viñeta 4 · Impacto en Oculta (`150 ms`) | `assets/previews/fase03_custodio_descarga_04_impacto_oculta_320x180.png` | `320 × 180` (`PNG RGBA`, `1×`) | `—` | `concept_only` |
+| Tira comparativa (color + escala de grises) | `assets/previews/fase03_custodio_descarga_tira_comparativa.png` | `1336 × 1556` (`PNG RGBA`, `2×` nearest) | `—` | `concept_only` |
+
+- **Manifiestos JSON:** [fase03_custodio_descarga_01_aviso_320x180.manifest.json](assets/previews/fase03_custodio_descarga_01_aviso_320x180.manifest.json), [fase03_custodio_descarga_02_salida_lateral_320x180.manifest.json](assets/previews/fase03_custodio_descarga_02_salida_lateral_320x180.manifest.json), [fase03_custodio_descarga_03_impacto_manifiesta_320x180.manifest.json](assets/previews/fase03_custodio_descarga_03_impacto_manifiesta_320x180.manifest.json), [fase03_custodio_descarga_04_impacto_oculta_320x180.manifest.json](assets/previews/fase03_custodio_descarga_04_impacto_oculta_320x180.manifest.json) y [fase03_custodio_descarga_tira_comparativa.manifest.json](assets/previews/fase03_custodio_descarga_tira_comparativa.manifest.json).
+- **Lectura sin rótulos ni audio:** bordes discontinuos en `x = 64` y `x = 128` con cheurones hacia ambos corredores laterales + iconos juntos de **Manifiesta y Oculta** arriba (`«sal por un lado»`); en impacto (`150 ms`), los dos planos muestran bordes continuos y relleno activo idéntico sin eco ni núcleo expuesto.
+
+
